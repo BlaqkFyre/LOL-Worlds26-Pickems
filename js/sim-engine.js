@@ -201,6 +201,24 @@ class Sim {
        shifts added to its terms (take or reset; which option). The per-minute base push and monster draws then skip the chain's minutes
        and use FW.outside's tables, refitted without them. Needs the fight window. */
     const FWO = (SR && FW && FW.outside) ? FW.outside : null;
+    /* open-base finishing v1 (29 Nov, v58; research/memory/open-base-plan.md, fitted by research/memory/m42_open_base_fit.py, tables
+       SIM_TABLES.open; on by default, Luke: new versions go into the app switched on). A: a window after a won fight that starts with 0-1
+       structures left to the enemy Nexus uses the window model plus a fitted shift (stage 1 take or reset, stage 2 which), fitted on real
+       0-1-left won fights and shrunk toward the window model. B: the follow-up draw (v57) also reads slices with nobody more dead and a lane
+       open for the better-placed side, with a fitted open-base fight chance; today's fights in those slices are dropped, as for v57's
+       follow-ups. cal.open_window / cal.open_fights = "off" play v57 exactly. */
+    const OT = (typeof window !== "undefined" && window.SIM_TABLES && window.SIM_TABLES.open) || null;
+    const WOa = (FW && OT && g0(cal, "open_window", "v1") === "v1") ? OT.window_open : null;
+    const WO = WOa ? {left_max: WOa.left_max, S1: Object.fromEntries(Object.keys(FW.stage1).map(k => [k, FW.stage1[k] + (WOa.stage1_shift[k] || 0)])),
+      S2: Object.fromEntries(Object.keys(FW.stage2).map(o => [o, Object.fromEntries(Object.keys(FW.stage2[o]).map(k => [k, FW.stage2[o][k] + ((WOa.stage2_shift[o] || {})[k] || 0)]))]))} : null;
+    const HO = (OT && g0(cal, "open_fights", "v1") === "v1") ? OT.hazard_open : null;
+    /* take rules v1 (29 Nov, v58; research/memory/kill-shape-plan.md, the sim audit m49): nothing is taken by a side with nobody alive at
+       that second (the per-minute lane-tower, base push and monster draws, and windows), and a window takes a monster only at or after
+       it spawns (its take time is drawn from the part of the real take-time table at or after the spawn). cal.take_rules = "off" plays v57
+       exactly. */
+    const TR = !!MT && g0(cal, "take_rules", "v1") === "v1";
+    const allDeadAt = (sd, t) => DI.filter(d => d[0] === sd && d[1] <= t && t < d[2]).length >= 5;
+    const monSpawn = k => k === "dragon" || k === "elder" ? nxt.dragon : k === "baron" ? nxt.baron : k === "herald" ? SPAWN.herald : k === "grub" ? SPAWN.grub : null;
     const spans = [[], []], t3T = [[-1, -1, -1], [-1, -1, -1]];   /* windows and chains as [start, end] per side; each lane's T3 fall time */
     const inSpan = (s, t) => spans[s].some(([a, b]) => a <= t && t <= b);
     let curK = null, curS = null;
@@ -282,7 +300,7 @@ class Sim {
     /* the window after a won fight: w won, the fight started at tf, its last kill at t1 */
     /* outside = 1: an outside-window chain from a base structure taken at t1 (= tf), steps from j0 = 1, the outside shifts added */
     const fwRun = (w, tf, t1, outside = 0, j0 = 0) => {
-      const o = 1 - w, sg = sd(w), S1 = FW.stage1, S2 = FW.stage2, rec = log ? {f: outside ? null : fid - 1, t0: Math.floor(tf), t1: Math.floor(t1), w: ["blue", "red"][w]} : null;
+      const OPEN = !!WO && !outside && (fwAvail(w, tf)[1] ?? 9) <= WO.left_max, o = 1 - w, sg = sd(w), S1 = OPEN ? WO.S1 : FW.stage1, S2 = OPEN ? WO.S2 : FW.stage2, rec = log ? {f: outside ? null : fid - 1, t0: Math.floor(tf), t1: Math.floor(t1), w: ["blue", "red"][w]} : null;
       if(rec && outside) rec.outside = true;
       if(rec){ const [A0, left0] = fwAvail(w, tf); rec.left = left0; rec.up = A0; }
       let ta = t1; const took = [];
@@ -302,13 +320,14 @@ class Sim {
         const u = up.map(k => outside ? L2(S2, k) + L2(FWO.stage2, k) : L2(S2, k)), mx = Math.max(...u);
         const k = rng.pick(up, norm(u.map(v => Math.exp(v - mx))));
         const d = ownA - enA, TQ = FW.take_q[k] || {}, q = TQ[d >= 3 ? "ahead 3+" : d >= 1 ? "ahead 1-2" : "even or behind"] || TQ.pooled || FW.take_q.all;
-        const u0 = rng.random(), lo = (SR && (took.length || outside)) ? qcdf(q, 0) : 0;   /* structure rules v1: after a take (an outside chain's anchor is one), only times at or after it */
+        const u0 = rng.random(), spT = TR ? monSpawn(k) : null, lo0 = (SR && (took.length || outside)) ? qcdf(q, 0) : 0, lo = spT != null ? Math.max(lo0, qcdf(q, spT - ta)) : lo0;   /* take rules v1: a monster at or after it spawns */   /* structure rules v1: after a take (an outside chain's anchor is one), only times at or after it */
         let tk = ta + quant(q, lo + u0 * (1 - lo));
         if(SR){   /* structure rules v1: the structure must be hittable at the second it falls, else the window resets */
           const dnT = [0, 1, 2].some(li => inhibDown(w, li, tk));
           if(k === "nxt" && !(dnT && nxLeft(w, tk) > 0)) break;
           if(k === "nexus" && !(dnT && nxStanding(w, tk) === 0)) break;
           if(k === "inhib" && ![0, 1, 2].some(li => seg[w][li] >= 15 && t3T[w][li] <= tk && inhibBack[w][li] <= tk)) break; }
+        if(TR && allDeadAt(w, tk)) break;   /* take rules v1: nothing taken with nobody alive */
         if(k === "nexus"){ const allBack = back.length ? back[back.length - 1] : ta;
           if(tk >= allBack) break;
           if(cur > 0 && tk <= cur){ tk = EG ? gapAfter("structure", w) : cur + 1; if(tk >= allBack) break;
@@ -329,10 +348,18 @@ class Sim {
     const FF = (MT && KC2 && OPN && g0(cal, "fight_follow", "v1") === "v1" && window.SIM_TABLES.follow) ? window.SIM_TABLES.follow : null;
     const deadAt = (x, t) => DI.filter(d => d[0] === x && d[1] <= t && t < d[2]);
     const lastKill = t => killLog.reduce((a, e) => e[0] < t ? Math.max(a, e[0]) : a, -1e9);   /* the last kill before t (fights placed later in the minute don't count) */
-    const fuState = t => { const db = deadAt(0, t).length, dr = deadAt(1, t).length, e = Math.abs(db - dr); if(!e) return null;
+    const fuState = t => { const db = deadAt(0, t).length, dr = deadAt(1, t).length, e = Math.abs(db - dr);
+      if(!e){ if(!HO) return null; const rk = L => L == null ? 0 : L === 3 ? 1 : L === 2 ? 2 : 3, L0 = fwAvail(0, t)[1], L1 = fwAvail(1, t)[1], Lb = rk(L0) >= rk(L1) ? L0 : L1;   /* open-base fights v1 */
+        if(Lb == null) return null; return {e: 0, bs: Lb === 3 ? "3" : Lb === 2 ? "2" : "01", back: 0}; }
       const ah = db < dr ? 0 : 1, L = fwAvail(ah, t)[1], back = deadAt(1 - ah, t).map(d => d[2] - t);
       return {e: Math.min(e, 3), bs: L == null ? "none" : L === 3 ? "3" : L === 2 ? "2" : "01", back: back.length ? Math.max(...back) : 0}; };
-    const fuX = (t, st) => { const C = FF.hazard, mm = t / 60, e = st.e, B3 = st.bs === "3", B2 = st.bs === "2", B01 = st.bs === "01";
+    const fuX0 = (t, st) => { const C = HO, mm = t / 60;   /* open-base fights v1: nobody more dead, a lane open */
+      const monUp = (nxt.dragon != null && nxt.dragon <= t) || (nxt.baron != null && nxt.baron <= t), buffUp = baronUntil[0] > t || baronUntil[1] > t || elderUntil[0] > t || elderUntil[1] > t;
+      const k2 = killLog.filter(e_ => e_[0] >= t - 120 && e_[0] < t).length;
+      return C.intercept + C["minute 20-25"] * (mm >= 20 && mm < 25) + C["minute 25-30"] * (mm >= 25 && mm < 30) + C["minute 30-35"] * (mm >= 30 && mm < 35) + C["minute 35-999"] * (mm >= 35)
+        + C.per_1k_abs_lead * Math.min(Math.abs(gd) / 1000, 15) + C.monster_up * monUp + C.buff_up * buffUp + C.log1p_kills_last_2min * Math.log1p(k2) + C.pace_style * pace_s
+        + C["base 3 left"] * (st.bs === "3") + C["base 2 left"] * (st.bs === "2") + C["base 0-1 left"] * (st.bs === "01"); };
+    const fuX = (t, st) => { if(st.e === 0) return fuX0(t, st); const C = FF.hazard, mm = t / 60, e = st.e, B3 = st.bs === "3", B2 = st.bs === "2", B01 = st.bs === "01";
       const monUp = (nxt.dragon != null && nxt.dragon <= t) || (nxt.baron != null && nxt.baron <= t), buffUp = baronUntil[0] > t || baronUntil[1] > t || elderUntil[0] > t || elderUntil[1] > t;
       const k2 = killLog.filter(e_ => e_[0] >= t - 120 && e_[0] < t).length;
       return C.intercept + C["minute 20-25"] * (mm >= 20 && mm < 25) + C["minute 25-30"] * (mm >= 25 && mm < 30) + C["minute 30-35"] * (mm >= 30 && mm < 35) + C["minute 35-999"] * (mm >= 35)
@@ -501,7 +528,8 @@ class Sim {
             s = rng.random() < sig(xb_) ? 0 : 1; }
           else s = taker(P.taker[kind] ? kind : "dragon", feats);
           const tt = at(Math.max(t0, nxt.dragon) + rng.uniform(0, 50), "monster", s);
-          if(kind === "elder"){ elderN[s]++; elderUntil[s] = tt + ELDER_BUFF; nxt.dragon = tt + 360; setd(first, "elder", s); note(tt, s, "elder", "Elder Dragon"); }
+          if(TR && allDeadAt(s, tt)){}   /* take rules v1: nobody alive to take it */
+          else if(kind === "elder"){ elderN[s]++; elderUntil[s] = tt + ELDER_BUFF; nxt.dragon = tt + 360; setd(first, "elder", s); note(tt, s, "elder", "Elder Dragon"); }
           else {
             let ty;
             if(dragSeq.length < 2){ const opts = this.dtypes.map((t, i) => i).filter(i => !dragSeq.includes(this.dtypes[i])); ty = this.dtypes[rng.pick(opts, norm(opts.map(i => this.dprob[i])))]; }
@@ -516,7 +544,9 @@ class Sim {
       for(const kind of ["grub", "herald"]){
         if(!fwSkip && !takenOnce[kind] && nxt[kind] < t0 + 60 && P.monsters[kind] && rng.random() < takeChance(kind)){
           const s = taker(kind, pickF(["gd", "jng", "top", "mid", "net60k", "objk"]));
-          const tt = at(Math.max(t0, nxt[kind]) + rng.uniform(0, 50), "monster", s); takenOnce[kind] = true;
+          const tt = at(Math.max(t0, nxt[kind]) + rng.uniform(0, 50), "monster", s);
+          if(TR && allDeadAt(s, tt)) continue;   /* take rules v1: nobody alive to take it */
+          takenOnce[kind] = true;
           if(kind === "grub"){ const nOwn = rng.random() < P.grubs_split.one_team_all ? 3 : 2;
             grubs[s] += nOwn; grubs[1 - s] += 3 - nOwn; setd(first, "grub", s); addGold(s, val.grub * nOwn); addGold(1 - s, val.grub * (3 - nOwn)); note(tt, s, "grubs", `${nOwn} void grubs`); }
           else { heralds[s]++; heraldT[s] = tt; setd(first, "herald", s); addGold(s, val.herald); note(tt, s, "herald", "Rift Herald"); }
@@ -524,8 +554,9 @@ class Sim {
       }
       if(!fwSkip && nxt.baron != null && nxt.baron < t0 + 60 && rng.random() < takeChance("baron")){
         const s = taker("baron", pickF(["gd", "net60k", "objk"])), tt = at(Math.max(t0, nxt.baron) + rng.uniform(0, 50), "monster", s);
+        if(!(TR && allDeadAt(s, tt))){   /* take rules v1: nobody alive to take it */
         barons[s]++; baronUntil[s] = tt + BARON_BUFF; nxt.baron = tt + 360; addGold(s, val.baron);
-        setd(first, "baron", s); setd(ftime, "baron", tt); note(tt, s, "baron", "Baron Nashor");
+        setd(first, "baron", s); setd(ftime, "baron", tt); note(tt, s, "baron", "Baron Nashor"); }
       }
       /* towers: segments lane by lane, then base */
       const sc = SEGC, segPh = g0(cal, "seg_phase", "own") === "own" ? (k => g0(sc, "phase " + k, 0)) : (k => this.segPh[k]);
@@ -559,14 +590,17 @@ class Sim {
           if(SPC != null){ if(rng.random() < sig(xb)){ const [sz, pz] = this.spush[tier === 0 && m < 14 ? "0_early" : String(tier)]; n = rng.pick(sz, pz); } }
           else n = this.count(rng, Math.exp(xb), "segments", m);
           n = Math.min(n, 15 - seg[s][li]); prevseg[s][li] = n;
+          const TWT = t3 => (PC && fromFight) ? at(pcNext(MT.struct_gap, t3), "structure", s, true) : (MT && pt != null) ? at(pt += quant(MT.struct_gap, rng.random()), "structure", s, true) : at(t0 + rng.uniform(0, 59), "structure", s);
           for(let q = 0; q < n; q++){
+            let twtP = null;   /* take rules v1: the tower's second first (the same draw, earlier in the loop: no random draw in between), nobody alive -> no tower */
+            if(TR && (seg[s][li] + 1) % 5 === 0){ twtP = TWT(seg[s][li] + 1 === 15); if(allDeadAt(s, twtP)) break; }
             seg[s][li]++;
             addGold(s, m < 14 ? val.plate_early : val.plate);
             if(LL && LL.ev){
               if(LL.ev.own_lane_plate){ if(m < 15){ const own = [...LANE_ROLES[L], 1]; for(let i = 0; i < 5; i++) gold[i] += sg * (own.includes(i) ? LL.ev.own_lane_plate[i] : LL.ev.other_lane_plate[i]); } }
               else if(m < 14){ for(let i = 0; i < 5; i++) gold[i] += sg * LL.ev.team_plate[i]; }
             }
-            if(seg[s][li] % 5 === 0){ towers[s]++; addGold(s, val.tower); setd(first, "tower", s); const twt = (PC && fromFight) ? at(pcNext(MT.struct_gap, seg[s][li] === 15), "structure", s, true) : (MT && pt != null) ? at(pt += quant(MT.struct_gap, rng.random()), "structure", s, true) : at(t0 + rng.uniform(0, 59), "structure", s); setd(ftime, "tower", EO ? twt : t0 + 30); setd(firstLane, "tower", L);
+            if(seg[s][li] % 5 === 0){ towers[s]++; addGold(s, val.tower); setd(first, "tower", s); const twt = twtP != null ? twtP : TWT(seg[s][li] === 15); setd(ftime, "tower", EO ? twt : t0 + 30); setd(firstLane, "tower", L);
               note(twt, s, "tower", `T${seg[s][li] / 5} ${L}`);
               if(seg[s][li] === 15){ t3T[s][li] = twt; t3a.push(twt); } }
           }
@@ -599,6 +633,7 @@ class Sim {
         for(let q = 0; q < npush && SR; q++){   /* structure rules v1: the take time first, then the state at that second */
           const TT = () => (PC && fromFight) ? at(pcNext(MT.base_gap, true), "structure", s, true) : at(pt += quant(MT.base_gap, rng.random()), "structure", s, fromFight);
           const tt = TT(), dn = [0, 1, 2].filter(li => inhibDown(s, li, tt)), upI = opn.filter(li => inhibBack[s][li] <= tt && t3T[s][li] <= tt);
+          if(TR && allDeadAt(s, tt)) break;   /* take rules v1: nobody alive to push */
           if(dn.length && (!upI.length || rng.random() < P.nexus_tier_share)){
             if(nxLeft(s, tt) > 0){ nxTowers[s]--; towers[s]++; addGold(s, val.tower); nxDown[s].push(tt); nxHist[s].push(tt); note(tt, s, "tower", "nexus tower");
               if(FWO && !inSpan(s, tt)){ fwRun(s, tt, tt, 1, 1); break; }   /* part 3: the outside model runs the rest of the push */

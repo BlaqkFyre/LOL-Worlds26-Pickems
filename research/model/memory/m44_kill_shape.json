@@ -1,0 +1,324 @@
+{
+ "source": "research/memory/m44_kill_shape.py (29 Nov 2026 AEST)",
+ "Worlds 2026": {
+  "games": 98,
+  "kills per game (10/25/50/75/90%)": [
+   18.7,
+   22.0,
+   26.0,
+   30.75,
+   34.3
+  ],
+  "kills per game (mean)": 26.224,
+  "games with 15 or fewer kills": 0.051,
+  "games with 40 or more kills": 0.01,
+  "kill margin (10/25/50/75/90%)": [
+   2.0,
+   6.0,
+   10.0,
+   13.0,
+   16.0
+  ],
+  "loser kills (10/25/50/75/90%)": [
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   13.0
+  ],
+  "winner kills (10/25/50/75/90%)": [
+   12.0,
+   15.0,
+   18.0,
+   21.0,
+   22.3
+  ],
+  "games with the loser on 3 kills or fewer": 0.071,
+  "games with the loser on 1 kill or fewer": 0.01,
+  "games won by 15+ kills": 0.194,
+  "winner's share of kills (mean)": 0.684,
+  "games the loser had more kills": 0.041,
+  "kill share by role, winners": {
+   "top": 0.186,
+   "jng": 0.218,
+   "mid": 0.25,
+   "bot": 0.299,
+   "sup": 0.046
+  },
+  "kill participation by role, winners": {
+   "top": 0.556,
+   "jng": 0.731,
+   "mid": 0.685,
+   "bot": 0.694,
+   "sup": 0.761
+  },
+  "death share by role, winners": {
+   "top": 0.216,
+   "jng": 0.187,
+   "mid": 0.175,
+   "bot": 0.184,
+   "sup": 0.239
+  },
+  "assists per team kill, winners": 2.419,
+  "kill share by role, losers": {
+   "top": 0.18,
+   "jng": 0.205,
+   "mid": 0.283,
+   "bot": 0.281,
+   "sup": 0.051
+  },
+  "kill participation by role, losers": {
+   "top": 0.479,
+   "jng": 0.724,
+   "mid": 0.621,
+   "bot": 0.653,
+   "sup": 0.744
+  },
+  "death share by role, losers": {
+   "top": 0.212,
+   "jng": 0.212,
+   "mid": 0.189,
+   "bot": 0.19,
+   "sup": 0.197
+  },
+  "assists per team kill, losers": 2.242,
+  "kill participation by role, games with 20 or fewer kills (both teams)": {
+   "games": 15,
+   "top": 0.424,
+   "jng": 0.746,
+   "mid": 0.591,
+   "bot": 0.705,
+   "sup": 0.749
+  },
+  "kill participation by role, games with 21-34 kills (both teams)": {
+   "games": 73,
+   "top": 0.535,
+   "jng": 0.734,
+   "mid": 0.663,
+   "bot": 0.665,
+   "sup": 0.755
+  },
+  "kill participation by role, games with 35 or more kills (both teams)": {
+   "games": 10,
+   "top": 0.533,
+   "jng": 0.649,
+   "mid": 0.673,
+   "bot": 0.691,
+   "sup": 0.74
+  }
+ },
+ "majors from 1 Sep (not Worlds)": {
+  "games": 256,
+  "kills per game (10/25/50/75/90%)": [
+   18.0,
+   22.0,
+   27.0,
+   32.0,
+   39.0
+  ],
+  "kills per game (mean)": 27.719,
+  "games with 15 or fewer kills": 0.039,
+  "games with 40 or more kills": 0.094,
+  "kill margin (10/25/50/75/90%)": [
+   4.0,
+   7.0,
+   10.0,
+   14.0,
+   17.0
+  ],
+  "loser kills (10/25/50/75/90%)": [
+   3.0,
+   5.0,
+   8.0,
+   12.0,
+   16.0
+  ],
+  "winner kills (10/25/50/75/90%)": [
+   13.0,
+   15.0,
+   18.0,
+   22.0,
+   25.0
+  ],
+  "games with the loser on 3 kills or fewer": 0.129,
+  "games with the loser on 1 kill or fewer": 0.027,
+  "games won by 15+ kills": 0.219,
+  "winner's share of kills (mean)": 0.698,
+  "games the loser had more kills": 0.043,
+  "kill share by role, winners": {
+   "top": 0.185,
+   "jng": 0.211,
+   "mid": 0.261,
+   "bot": 0.305,
+   "sup": 0.039
+  },
+  "kill participation by role, winners": {
+   "top": 0.554,
+   "jng": 0.697,
+   "mid": 0.66,
+   "bot": 0.682,
+   "sup": 0.778
+  },
+  "death share by role, winners": {
+   "top": 0.208,
+   "jng": 0.22,
+   "mid": 0.182,
+   "bot": 0.198,
+   "sup": 0.191
+  },
+  "assists per team kill, winners": 2.351,
+  "kill share by role, losers": {
+   "top": 0.2,
+   "jng": 0.223,
+   "mid": 0.26,
+   "bot": 0.269,
+   "sup": 0.047
+  },
+  "kill participation by role, losers": {
+   "top": 0.494,
+   "jng": 0.708,
+   "mid": 0.649,
+   "bot": 0.615,
+   "sup": 0.723
+  },
+  "death share by role, losers": {
+   "top": 0.207,
+   "jng": 0.225,
+   "mid": 0.19,
+   "bot": 0.19,
+   "sup": 0.189
+  },
+  "assists per team kill, losers": 2.216,
+  "kill participation by role, games with 20 or fewer kills (both teams)": {
+   "games": 50,
+   "top": 0.563,
+   "jng": 0.705,
+   "mid": 0.616,
+   "bot": 0.626,
+   "sup": 0.721
+  },
+  "kill participation by role, games with 21-34 kills (both teams)": {
+   "games": 155,
+   "top": 0.518,
+   "jng": 0.709,
+   "mid": 0.676,
+   "bot": 0.663,
+   "sup": 0.767
+  },
+  "kill participation by role, games with 35 or more kills (both teams)": {
+   "games": 51,
+   "top": 0.504,
+   "jng": 0.681,
+   "mid": 0.628,
+   "bot": 0.627,
+   "sup": 0.727
+  }
+ },
+ "majors 2026": {
+  "games": 2888,
+  "kills per game (10/25/50/75/90%)": [
+   19.0,
+   23.0,
+   28.0,
+   34.0,
+   40.0
+  ],
+  "kills per game (mean)": 28.82,
+  "games with 15 or fewer kills": 0.037,
+  "games with 40 or more kills": 0.107,
+  "kill margin (10/25/50/75/90%)": [
+   4.0,
+   7.0,
+   10.0,
+   14.0,
+   17.0
+  ],
+  "loser kills (10/25/50/75/90%)": [
+   4.0,
+   6.0,
+   9.0,
+   12.0,
+   16.0
+  ],
+  "winner kills (10/25/50/75/90%)": [
+   13.0,
+   16.0,
+   19.0,
+   23.0,
+   26.0
+  ],
+  "games with the loser on 3 kills or fewer": 0.093,
+  "games with the loser on 1 kill or fewer": 0.017,
+  "games won by 15+ kills": 0.212,
+  "winner's share of kills (mean)": 0.69,
+  "games the loser had more kills": 0.033,
+  "kill share by role, winners": {
+   "top": 0.176,
+   "jng": 0.22,
+   "mid": 0.249,
+   "bot": 0.307,
+   "sup": 0.047
+  },
+  "kill participation by role, winners": {
+   "top": 0.542,
+   "jng": 0.722,
+   "mid": 0.665,
+   "bot": 0.685,
+   "sup": 0.762
+  },
+  "death share by role, winners": {
+   "top": 0.204,
+   "jng": 0.205,
+   "mid": 0.183,
+   "bot": 0.184,
+   "sup": 0.224
+  },
+  "assists per team kill, winners": 2.366,
+  "kill share by role, losers": {
+   "top": 0.187,
+   "jng": 0.228,
+   "mid": 0.251,
+   "bot": 0.276,
+   "sup": 0.057
+  },
+  "kill participation by role, losers": {
+   "top": 0.491,
+   "jng": 0.709,
+   "mid": 0.627,
+   "bot": 0.617,
+   "sup": 0.711
+  },
+  "death share by role, losers": {
+   "top": 0.198,
+   "jng": 0.221,
+   "mid": 0.188,
+   "bot": 0.185,
+   "sup": 0.208
+  },
+  "assists per team kill, losers": 2.186,
+  "kill participation by role, games with 20 or fewer kills (both teams)": {
+   "games": 442,
+   "top": 0.515,
+   "jng": 0.72,
+   "mid": 0.632,
+   "bot": 0.639,
+   "sup": 0.733
+  },
+  "kill participation by role, games with 21-34 kills (both teams)": {
+   "games": 1765,
+   "top": 0.515,
+   "jng": 0.718,
+   "mid": 0.651,
+   "bot": 0.65,
+   "sup": 0.741
+  },
+  "kill participation by role, games with 35 or more kills (both teams)": {
+   "games": 681,
+   "top": 0.522,
+   "jng": 0.708,
+   "mid": 0.644,
+   "bot": 0.662,
+   "sup": 0.73
+  }
+ }
+}

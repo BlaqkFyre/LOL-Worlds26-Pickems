@@ -1,0 +1,54 @@
+{
+ "name": "memory_kill_shape",
+ "started_utc": "2026-11-29T05:57:08",
+ "script": {
+  "path": "research/memory/m44_kill_shape.py",
+  "sha256": "f878483d6e1a04e927c8bd730ac7174f58d962f5604fe0f70d54b98e9a3fbbff",
+  "git_commit": "4b425ba",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "major": [
+   "CBLOL",
+   "EWC",
+   "FST",
+   "LCK",
+   "LCP",
+   "LCS",
+   "LEC",
+   "LPL",
+   "MSI",
+   "WLDs"
+  ],
+  "worlds_from": "2026-10-01",
+  "split": "2026-09-01"
+ },
+ "inputs": [
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  }
+ ],
+ "record": "20261129T055710Z_memory_kill_shape.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 2.2,
+ "results": {
+  "Worlds kill participation, winners": {
+   "top": 0.556,
+   "jng": 0.731,
+   "mid": 0.685,
+   "bot": 0.694,
+   "sup": 0.761
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m44_kill_shape.json",
+   "sha256": "22ae86b67f3056c572f7b863fafb616ffcf0ec7a44f8516970fdf7202365f799"
+  }
+ ],
+ "not_written_because_failed": []
+}

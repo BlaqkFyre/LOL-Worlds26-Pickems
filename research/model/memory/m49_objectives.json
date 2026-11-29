@@ -1,0 +1,43 @@
+{
+ "source": "research/memory/m49_objectives.py (29 Nov 2026 AEST)",
+ "Worlds 2026": {
+  "games": 98,
+  "dragons per game": 4.939,
+  "elders per game": 0.204,
+  "barons per game": 1.439,
+  "heralds per game": 0.99,
+  "void_grubs per game": 3.0,
+  "towers per game": 12.0,
+  "inhibitors per game": 1.551,
+  "games with a soul (a team on 4+ dragons)": 0.52,
+  "games with an elder": 0.184,
+  "games with 2+ Barons": 0.418,
+  "length min (10/25/50/75/90%)": [
+   26.7,
+   28.7,
+   33.2,
+   37.5,
+   40.0
+  ]
+ },
+ "majors 2026": {
+  "games": 2888,
+  "dragons per game": 4.585,
+  "elders per game": 0.09,
+  "barons per game": 1.386,
+  "heralds per game": 0.979,
+  "void_grubs per game": 2.94,
+  "towers per game": 11.54,
+  "inhibitors per game": 1.608,
+  "games with a soul (a team on 4+ dragons)": 0.453,
+  "games with an elder": 0.083,
+  "games with 2+ Barons": 0.356,
+  "length min (10/25/50/75/90%)": [
+   26.1,
+   28.9,
+   31.9,
+   35.7,
+   39.5
+  ]
+ }
+}

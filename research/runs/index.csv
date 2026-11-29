@@ -98,3 +98,10 @@ run,name,status,seconds,script,git_commit,uncommitted_edits,outputs
 20261129T024544Z_memory_fight_follow.json,memory_fight_follow,failed,467.1,research/memory/m37_fight_follow.py,f98982e,True,
 20261129T025706Z_memory_fight_follow.json,memory_fight_follow,ok,631.9,research/memory/m37_fight_follow.py,f98982e,True,research/model/memory/m37_fight_follow.json
 20261129T033617Z_memory_fight_follow_app.json,memory_fight_follow_app,ok,925.6,research/memory/m39_fight_follow_app.py,f98982e,True,research/model/memory/m39_fight_follow_app.json
+20261129T043344Z_memory_follow_inputs.json,memory_follow_inputs,ok,470.9,research/memory/m41_follow_inputs.py,4b425ba,True,research/model/memory/m41_follow_inputs.json
+20261129T052446Z_memory_open_base_fit.json,memory_open_base_fit,ok,914.8,research/memory/m42_open_base_fit.py,4b425ba,True,research/model/memory/m42_open_base_fit.json
+20261129T055710Z_memory_kill_shape.json,memory_kill_shape,ok,2.2,research/memory/m44_kill_shape.py,4b425ba,True,research/model/memory/m44_kill_shape.json
+20261129T060325Z_memory_fight_rate.json,memory_fight_rate,ok,1.4,research/memory/m45_fight_rate.py,4b425ba,True,research/model/memory/m45_fight_rate.json
+20261129T061926Z_memory_fight_size_state.json,memory_fight_size_state,failed,26.6,research/memory/m46_fight_size_state.py,4b425ba,True,
+20261129T062116Z_memory_fight_size_state.json,memory_fight_size_state,ok,62.5,research/memory/m46_fight_size_state.py,4b425ba,True,research/model/memory/m46_fight_size_state.json
+20261129T062752Z_memory_objectives.json,memory_objectives,ok,0.2,research/memory/m49_objectives.py,4b425ba,True,research/model/memory/m49_objectives.json

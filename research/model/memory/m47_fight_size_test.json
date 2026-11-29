@@ -1,0 +1,288 @@
+{
+ "run": "research/memory/m47_fight_size_test.js in a new local tab of the app (v57, 4b425ba), 29 Nov 2026 AEST; m46 app block (run record 20261129T062116Z); plus two diagnostics run in the same tab",
+ "drafts": 72,
+ "seeds": 50,
+ "test copy with fight_size off = app engine v57 (games)": [
+  60,
+  60
+ ],
+ "rule breaks": {
+  "v57": 0,
+  "fight size v1": 0
+ },
+ "bar (kill-shape-plan.md)": "40+ kill games and the kills-per-fight-by-lead gap both closer to real by half or more, kills per game closer to real, length and blue win not worse",
+ "passes": false,
+ "v57": {
+  "length min (10/25/50/75/90%)": [
+   27.1,
+   31.1,
+   36.2,
+   42.5,
+   48.6
+  ],
+  "45+ min": 0.175,
+  "blue win": 0.587,
+  "kills per game (mean)": 31.083,
+  "games with 40 or more kills": 0.21,
+  "games with 15 or fewer kills": 0.05,
+  "loser kills (10/25/50/75/90%)": [
+   4,
+   6,
+   9,
+   14,
+   19
+  ],
+  "kills per fight by gold lead (fights, kills per fight, 1-kill share)": {
+   "0-2k": [
+    24183,
+    2.08,
+    0.532
+   ],
+   "2-5k": [
+    13997,
+    2.34,
+    0.469
+   ],
+   "5-10k": [
+    9189,
+    2.5,
+    0.418
+   ],
+   "10k+": [
+    2283,
+    2.55,
+    0.399
+   ]
+  },
+  "by game length (games, kills per game, kills per minute, 40+ share)": {
+   "under 28": [
+    471,
+    21.229,
+    0.837,
+    0.004
+   ],
+   "28-33": [
+    762,
+    25.377,
+    0.827,
+    0.031
+   ],
+   "33-38": [
+    824,
+    28.839,
+    0.815,
+    0.093
+   ],
+   "38-45": [
+    914,
+    34.72,
+    0.843,
+    0.291
+   ],
+   "45+": [
+    629,
+    43.027,
+    0.847,
+    0.617
+   ]
+  }
+ },
+ "fight size v1": {
+  "length min (10/25/50/75/90%)": [
+   27.4,
+   31.1,
+   36.2,
+   42.7,
+   49
+  ],
+  "45+ min": 0.183,
+  "blue win": 0.588,
+  "kills per game (mean)": 31.248,
+  "games with 40 or more kills": 0.216,
+  "games with 15 or fewer kills": 0.049,
+  "loser kills (10/25/50/75/90%)": [
+   4,
+   6,
+   9,
+   14,
+   20
+  ],
+  "kills per fight by gold lead (fights, kills per fight, 1-kill share)": {
+   "0-2k": [
+    24389,
+    2.07,
+    0.536
+   ],
+   "2-5k": [
+    13998,
+    2.37,
+    0.459
+   ],
+   "5-10k": [
+    9054,
+    2.54,
+    0.408
+   ],
+   "10k+": [
+    2247,
+    2.64,
+    0.376
+   ]
+  },
+  "by game length (games, kills per game, kills per minute, 40+ share)": {
+   "under 28": [
+    439,
+    21.073,
+    0.83,
+    0.005
+   ],
+   "28-33": [
+    809,
+    25.42,
+    0.829,
+    0.026
+   ],
+   "33-38": [
+    797,
+    29.043,
+    0.822,
+    0.107
+   ],
+   "38-45": [
+    895,
+    34.603,
+    0.84,
+    0.282
+   ],
+   "45+": [
+    660,
+    43.27,
+    0.853,
+    0.633
+   ]
+  }
+ },
+ "diagnostic: kills drawn v landed per fight (v57 copy, 72 drafts x 30 seeds; fights as the engine draws them)": {
+  "by type": {
+   "small": [
+    7020,
+    1.09,
+    1.04,
+    0.036
+   ],
+   "skirmish": [
+    6127,
+    1.31,
+    1.23,
+    0.039
+   ],
+   "teamfight": [
+    18744,
+    3.12,
+    2.78,
+    0.026
+   ]
+  },
+  "by phase": {
+   "0-13": [
+    8813,
+    1.64,
+    1.56,
+    0.009
+   ],
+   "14-24": [
+    10478,
+    2.2,
+    2.03,
+    0.026
+   ],
+   "25-34": [
+    7798,
+    2.82,
+    2.49,
+    0.041
+   ],
+   "35+": [
+    4802,
+    3.07,
+    2.62,
+    0.063
+   ]
+  },
+  "by abs gold lead": {
+   "0-2k": [
+    14710,
+    2.05,
+    1.9,
+    0.019
+   ],
+   "2-5k": [
+    9348,
+    2.45,
+    2.2,
+    0.033
+   ],
+   "5-10k": [
+    6262,
+    2.67,
+    2.34,
+    0.045
+   ],
+   "10k+": [
+    1571,
+    2.82,
+    2.4,
+    0.057
+   ]
+  },
+  "follow-up v count fights": {
+   "count": [
+    27532,
+    2.27,
+    2.09,
+    0.021
+   ],
+   "follow-up": [
+    4359,
+    2.68,
+    2.17,
+    0.09
+   ]
+  },
+  "columns": "fights, kills drawn (mean), kills landed (mean), share landing no kill"
+ },
+ "diagnostic: mean abs gold lead (k) by game length and minute": {
+  "sim (v57, 72 x 50)": {
+   "under 28 | 15-19": 4.36,
+   "under 28 | 25-29": 8.82,
+   "28-33 | 15-19": 3.09,
+   "28-33 | 25-29": 7.04,
+   "28-33 | 30-34": 7.7,
+   "33-38 | 15-19": 2.51,
+   "33-38 | 25-29": 5.07,
+   "33-38 | 30-34": 6.53,
+   "38-45 | 15-19": 2.14,
+   "38-45 | 25-29": 3.82,
+   "38-45 | 30-34": 4.64,
+   "45+ | 15-19": 1.89,
+   "45+ | 25-29": 2.86,
+   "45+ | 30-34": 3.1
+  },
+  "real (gol.gg timelines, 640 games)": {
+   "under 28 | 15-19": 3.77,
+   "under 28 | 25-29": 9.23,
+   "28-33 | 15-19": 2.45,
+   "28-33 | 25-29": 6.03,
+   "28-33 | 30-34": 7.36,
+   "33-38 | 15-19": 1.88,
+   "33-38 | 25-29": 3.59,
+   "33-38 | 30-34": 4.95,
+   "38-45 | 15-19": 1.54,
+   "38-45 | 25-29": 2.67,
+   "38-45 | 30-34": 3.09,
+   "45+ | 15-19": 2.06,
+   "45+ | 25-29": 3.3,
+   "45+ | 30-34": 4.15
+  }
+ }
+}

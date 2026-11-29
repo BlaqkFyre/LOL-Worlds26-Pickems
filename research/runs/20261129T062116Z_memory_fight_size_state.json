@@ -1,0 +1,171 @@
+{
+ "name": "memory_fight_size_state",
+ "started_utc": "2026-11-29T06:20:14",
+ "script": {
+  "path": "research/memory/m46_fight_size_state.py",
+  "sha256": "2107ddc39e3c2fb19b580785c41fe569687c55191b44cf0a7e55178f17977b1f",
+  "git_commit": "4b425ba",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "bands": [
+   "0-2k",
+   "2-5k",
+   "5-10k",
+   "10k+"
+  ],
+  "k_grid": [
+   0,
+   10,
+   30,
+   100,
+   300,
+   1000,
+   1000000000.0
+  ],
+  "folds": 5,
+  "app_cut": "2026-11-10"
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/sim3/s3_fighttypes.py",
+   "bytes": 11657,
+   "modified": "2026-11-13T11:55:54",
+   "sha256": "614eb2bed02759584f00a2455b2f3d4048281e25fad94db743ef0aae2e5db8cf"
+  },
+  {
+   "path": "research/local/sim4/app_params/fighttypes.json",
+   "bytes": 7324,
+   "modified": "2026-11-13T20:27:36",
+   "sha256": "ab9732df08f3a4276d703f685c024a43b4d7510f2cca0ec23ba39bc364d2ef26"
+  },
+  {
+   "path": "research/model/sim2/v1_games.csv",
+   "bytes": 491255,
+   "modified": "2026-11-11T12:31:26",
+   "sha256": "635bb8bb28db2ff92d419ade178dbc3a4c7da498c2e7b4c8f7c1f8ccb2af050c"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/comp3_games.csv",
+   "bytes": 222950,
+   "modified": "2026-11-11T13:55:29",
+   "sha256": "238fe347bc8e33a977c5aaa89f635de814963e899a952ec0a9494ca7e6de5946"
+  },
+  {
+   "path": "research/local/sim1/v1_all/v1_games_all_fresh.csv",
+   "bytes": 491169,
+   "modified": "2026-11-13T10:41:20",
+   "sha256": "f697e9af2ec29c20bea9b9e0762eb34149d5b96eeff8c333e13118dc56a5bb81"
+  },
+  {
+   "path": "research/local/sim3/refit_1110_v1fresh/fit/comp3_games.csv",
+   "bytes": 223498,
+   "modified": "2026-11-26T15:42:39",
+   "sha256": "f89be7cef683c8316d976cc3c56d6e79d2affecc5bba5ffc7927c11a25b9a5a6"
+  }
+ ],
+ "record": "20261129T062116Z_memory_fight_size_state.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 62.5,
+ "results": {
+  "port": {
+   "type_early largest difference": 4.8e-05,
+   "size tables identical": true,
+   "identical": true
+  },
+  "research held-out": {
+   "test": {
+    "fights": 1790,
+    "type log loss (new | today's form)": [
+     0.8736,
+     0.87367
+    ],
+    "size log loss (lead-split | today's tables)": [
+     1.2329,
+     1.2338
+    ],
+    "kills per fight by lead band (real | new | today's)": {
+     "0-2k": [
+      1.89,
+      1.95,
+      1.97
+     ],
+     "2-5k": [
+      2.43,
+      2.4,
+      2.38
+     ],
+     "5-10k": [
+      2.81,
+      2.67,
+      2.68
+     ],
+     "10k+": [
+      2.88,
+      2.87,
+      2.79
+     ]
+    }
+   },
+   "worlds": {
+    "fights": 1095,
+    "type log loss (new | today's form)": [
+     0.90073,
+     0.89646
+    ],
+    "size log loss (lead-split | today's tables)": [
+     1.25744,
+     1.25672
+    ],
+    "kills per fight by lead band (real | new | today's)": {
+     "0-2k": [
+      1.98,
+      1.91,
+      1.93
+     ],
+     "2-5k": [
+      2.32,
+      2.41,
+      2.38
+     ],
+     "5-10k": [
+      2.89,
+      2.68,
+      2.68
+     ],
+     "10k+": [
+      2.74,
+      2.84,
+      2.78
+     ]
+    }
+   }
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m46_fight_size_state.json",
+   "sha256": "d75cc520d93a0f8d0921ce8f58a55e6ceb2b2979daec39f8c3ac441c1403036d"
+  }
+ ],
+ "not_written_because_failed": []
+}

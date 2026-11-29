@@ -1,0 +1,248 @@
+{
+ "source": "research/memory/m45_fight_rate.py (29 Nov 2026 AEST)",
+ "games": 640,
+ "by game length x minute": {
+  "28-33 | 0-14": {
+   "game-minutes": 3318,
+   "fights per minute": 0.3,
+   "kills per minute": 0.489,
+   "kills per fight": 1.63,
+   "1-kill share": 0.653,
+   "5+ kill share": 0.028
+  },
+  "28-33 | 14-20": {
+   "game-minutes": 1422,
+   "fights per minute": 0.433,
+   "kills per minute": 0.861,
+   "kills per fight": 1.99,
+   "1-kill share": 0.542,
+   "5+ kill share": 0.078
+  },
+  "28-33 | 20-25": {
+   "game-minutes": 1185,
+   "fights per minute": 0.425,
+   "kills per minute": 1.055,
+   "kills per fight": 2.48,
+   "1-kill share": 0.437,
+   "5+ kill share": 0.163
+  },
+  "28-33 | 25-30": {
+   "game-minutes": 1101,
+   "fights per minute": 0.489,
+   "kills per minute": 1.441,
+   "kills per fight": 2.95,
+   "1-kill share": 0.335,
+   "5+ kill share": 0.234
+  },
+  "28-33 | 30-35": {
+   "game-minutes": 237,
+   "fights per minute": 0.87,
+   "kills per minute": 2.825,
+   "kills per fight": 3.25,
+   "1-kill share": 0.248,
+   "5+ kill share": 0.296
+  },
+  "33-38 | 0-14": {
+   "game-minutes": 2422,
+   "fights per minute": 0.299,
+   "kills per minute": 0.48,
+   "kills per fight": 1.61,
+   "1-kill share": 0.643,
+   "5+ kill share": 0.024
+  },
+  "33-38 | 14-20": {
+   "game-minutes": 1038,
+   "fights per minute": 0.395,
+   "kills per minute": 0.734,
+   "kills per fight": 1.86,
+   "1-kill share": 0.6,
+   "5+ kill share": 0.068
+  },
+  "33-38 | 20-25": {
+   "game-minutes": 865,
+   "fights per minute": 0.375,
+   "kills per minute": 0.843,
+   "kills per fight": 2.25,
+   "1-kill share": 0.525,
+   "5+ kill share": 0.133
+  },
+  "33-38 | 25-30": {
+   "game-minutes": 865,
+   "fights per minute": 0.372,
+   "kills per minute": 0.917,
+   "kills per fight": 2.46,
+   "1-kill share": 0.46,
+   "5+ kill share": 0.149
+  },
+  "33-38 | 30-35": {
+   "game-minutes": 783,
+   "fights per minute": 0.503,
+   "kills per minute": 1.449,
+   "kills per fight": 2.88,
+   "1-kill share": 0.353,
+   "5+ kill share": 0.216
+  },
+  "33-38 | 35+": {
+   "game-minutes": 123,
+   "fights per minute": 0.867,
+   "kills per minute": 2.723,
+   "kills per fight": 3.14,
+   "1-kill share": 0.271,
+   "5+ kill share": 0.28
+  },
+  "38-45 | 0-14": {
+   "game-minutes": 1204,
+   "fights per minute": 0.265,
+   "kills per minute": 0.409,
+   "kills per fight": 1.54,
+   "1-kill share": 0.652,
+   "5+ kill share": 0.025
+  },
+  "38-45 | 14-20": {
+   "game-minutes": 516,
+   "fights per minute": 0.384,
+   "kills per minute": 0.727,
+   "kills per fight": 1.89,
+   "1-kill share": 0.581,
+   "5+ kill share": 0.061
+  },
+  "38-45 | 20-25": {
+   "game-minutes": 430,
+   "fights per minute": 0.412,
+   "kills per minute": 0.844,
+   "kills per fight": 2.05,
+   "1-kill share": 0.508,
+   "5+ kill share": 0.068
+  },
+  "38-45 | 25-30": {
+   "game-minutes": 430,
+   "fights per minute": 0.374,
+   "kills per minute": 0.891,
+   "kills per fight": 2.38,
+   "1-kill share": 0.429,
+   "5+ kill share": 0.118
+  },
+  "38-45 | 30-35": {
+   "game-minutes": 430,
+   "fights per minute": 0.405,
+   "kills per minute": 0.942,
+   "kills per fight": 2.33,
+   "1-kill share": 0.448,
+   "5+ kill share": 0.115
+  },
+  "38-45 | 35+": {
+   "game-minutes": 461,
+   "fights per minute": 0.499,
+   "kills per minute": 1.544,
+   "kills per fight": 3.09,
+   "1-kill share": 0.317,
+   "5+ kill share": 0.296
+  },
+  "45+ | 0-14": {
+   "game-minutes": 252,
+   "fights per minute": 0.234,
+   "kills per minute": 0.413,
+   "kills per fight": 1.76,
+   "1-kill share": 0.576,
+   "5+ kill share": 0.017
+  },
+  "45+ | 14-20": {
+   "game-minutes": 108,
+   "fights per minute": 0.398,
+   "kills per minute": 0.694,
+   "kills per fight": 1.74,
+   "1-kill share": 0.535,
+   "5+ kill share": 0.047
+  },
+  "45+ | 20-25": {
+   "game-minutes": 90,
+   "fights per minute": 0.378,
+   "kills per minute": 0.878,
+   "kills per fight": 2.32,
+   "1-kill share": 0.412,
+   "5+ kill share": 0.118
+  },
+  "45+ | 25-30": {
+   "game-minutes": 90,
+   "fights per minute": 0.278,
+   "kills per minute": 0.589,
+   "kills per fight": 2.12,
+   "1-kill share": 0.52,
+   "5+ kill share": 0.12
+  },
+  "45+ | 30-35": {
+   "game-minutes": 90,
+   "fights per minute": 0.322,
+   "kills per minute": 0.711,
+   "kills per fight": 2.21,
+   "1-kill share": 0.483,
+   "5+ kill share": 0.103
+  },
+  "45+ | 35+": {
+   "game-minutes": 221,
+   "fights per minute": 0.394,
+   "kills per minute": 1.129,
+   "kills per fight": 2.86,
+   "1-kill share": 0.345,
+   "5+ kill share": 0.218
+  },
+  "under 28 | 0-14": {
+   "game-minutes": 1764,
+   "fights per minute": 0.307,
+   "kills per minute": 0.535,
+   "kills per fight": 1.74,
+   "1-kill share": 0.627,
+   "5+ kill share": 0.048
+  },
+  "under 28 | 14-20": {
+   "game-minutes": 755,
+   "fights per minute": 0.458,
+   "kills per minute": 0.974,
+   "kills per fight": 2.13,
+   "1-kill share": 0.494,
+   "5+ kill share": 0.081
+  },
+  "under 28 | 20-25": {
+   "game-minutes": 592,
+   "fights per minute": 0.522,
+   "kills per minute": 1.517,
+   "kills per fight": 2.91,
+   "1-kill share": 0.369,
+   "5+ kill share": 0.239
+  },
+  "under 28 | 25-30": {
+   "game-minutes": 166,
+   "fights per minute": 0.883,
+   "kills per minute": 2.799,
+   "kills per fight": 3.17,
+   "1-kill share": 0.218,
+   "5+ kill share": 0.245
+  }
+ },
+ "by gold lead": {
+  "0-2k": {
+   "game-minutes": 12697,
+   "fights per minute": 0.334,
+   "kills per fight": 1.9,
+   "1-kill share": 0.582
+  },
+  "2-5k": {
+   "game-minutes": 5206,
+   "fights per minute": 0.426,
+   "kills per fight": 2.38,
+   "1-kill share": 0.456
+  },
+  "5-10k": {
+   "game-minutes": 2798,
+   "fights per minute": 0.453,
+   "kills per fight": 2.74,
+   "1-kill share": 0.375
+  },
+  "10k+": {
+   "game-minutes": 576,
+   "fights per minute": 0.512,
+   "kills per fight": 2.99,
+   "1-kill share": 0.332
+  }
+ }
+}

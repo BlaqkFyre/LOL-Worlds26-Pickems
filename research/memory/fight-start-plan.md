@@ -217,3 +217,31 @@ exactly (and with the older settings off, v55 / v54 as before).
   (no sideways scroll), console clean. Cleanup: test run cleared (localhost storage back to the Data Dragon cache only), viewport reset,
   server stopped, tab closed, `.claude/launch.json` deleted. The test browser served a cached v57 engine once; refreshed before the checks.
 - **Still open:** follow-up fights at an open base are a third of real's rate; length is still well above real.
+
+## Why follow-ups seemed to fire at a third of the real rate (m41, 29 Nov; Luke: "Main sim first")
+
+Real: `m41_follow_inputs.py` (app copy, run record `20261129T043344Z`; `m41_follow_inputs.json`). Sim: `m41_follow_inputs_sim.js` (v57 copy
+recording every slice the follow-up draw reads; = app engine on 60 of 60; `m41_follow_inputs_sim.json`).
+
+| Cell (dead edge, ahead side's base) | Real: slices a game | Real: rate | Hazard on real slices | Sim: slices a game | Sim: fired | Hazard on sim slices |
+|---|---|---|---|---|---|---|
+| edge 1, 0–1 left | 0.10 | 42% | 46% | 0.62 | 38% | 39% |
+| edge 1, 2 left | 0.73 | 15% | 24% | 1.04 | 24% | 23% |
+| edge 2, 2 left | 0.22 | 30% | 23% | 0.29 | 22% | 21% |
+| edge 2, 0–1 left | 0.08 | 62% | 49% | 0.25 | 39% | 40% |
+| edge 3+, 2 left | 0.29 | 42% | 26% | 0.18 | 23% | 20% |
+| edge 3+, 0–1 left | 0.11 | 45% | 50% | 0.22 | 38% | 41% |
+
+- **The engine fires as fitted:** in every cell the sim's fired rate matches the hazard's chance on the slices it reads.
+- **m40's "17% v 62%" was mostly a reading effect:** 12% of the slices the play-by-play counts are never read by the engine, mostly
+  because a window or push has already set the winner with the Nexus scheduled up to a couple of minutes later (nothing happens in those
+  slices), and some because the play-by-play floors kill seconds. The base state the engine reads matches the play-by-play on 97% of slices.
+- **What is really off:**
+  1. **The sim sits in these states far longer:** edge 1 at 0–1 left 0.62 slices a game v real 0.10, edge 2 at 0–1 left 0.25 v 0.08.
+     Real games end within a few slices of reaching them; the sim's follow-ups fire, but the windows after them don't finish.
+  2. **The hazard is a little lower on sim states** at 0–1 left (39–41% v 46–50% on real slices): the sim reaches them later (minute
+     35–38 v 31–32) with fewer monsters up.
+  3. Small real cells (52–187 slices) make the real rates noisy; the hazard smooths them.
+- **Next:** the finishing gap is the window at an open base (step-0 take chance 81% fitted v 93–100% real, m35) — a sub-model for
+  exposed-base windows, fitted on 0–1-left won fights and shrunk toward the pooled model, tested in an engine copy. And m40-style checks
+  should drop slices after the winner is set.

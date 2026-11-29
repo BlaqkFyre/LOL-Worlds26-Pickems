@@ -1,0 +1,171 @@
+{
+ "run": "research/memory/m41_follow_inputs_sim.js in a new local tab of the app (v57, 4b425ba), 29 Nov 2026 AEST",
+ "engine": "v57 copy in page memory (follow-up slices recorded)",
+ "drafts": 72,
+ "seeds": 50,
+ "copy = app engine (games)": [
+  60,
+  60
+ ],
+ "games": 3600,
+ "edge 1+ slices per game": 17.73,
+ "edge 1, none": {
+  "slices": 33771,
+  "per game": 9.3808,
+  "fired rate": 0.084,
+  "hazard mean": 0.0832,
+  "back s": 12.4,
+  "minute": 25.9,
+  "abs lead k": 3.78,
+  "monster up": 0.3903,
+  "buff up": 0.3337,
+  "log1p kills 2 min": 1.215
+ },
+ "edge 1, 3": {
+  "slices": 3325,
+  "per game": 0.9236,
+  "fired rate": 0.1071,
+  "hazard mean": 0.1067,
+  "back s": 17.7,
+  "minute": 35.3,
+  "abs lead k": 5.41,
+  "monster up": 0.2983,
+  "buff up": 0.5991,
+  "log1p kills 2 min": 1.2361
+ },
+ "edge 1, 2": {
+  "slices": 3741,
+  "per game": 1.0392,
+  "fired rate": 0.2374,
+  "hazard mean": 0.2275,
+  "back s": 18.1,
+  "minute": 35.4,
+  "abs lead k": 5.55,
+  "monster up": 0.2764,
+  "buff up": 0.5309,
+  "log1p kills 2 min": 1.1829
+ },
+ "edge 1, 01": {
+  "slices": 2226,
+  "per game": 0.6183,
+  "fired rate": 0.3819,
+  "hazard mean": 0.3909,
+  "back s": 17.8,
+  "minute": 35.2,
+  "abs lead k": 6.51,
+  "monster up": 0.2421,
+  "buff up": 0.5305,
+  "log1p kills 2 min": 1.2843
+ },
+ "edge 2, none": {
+  "slices": 8905,
+  "per game": 2.4736,
+  "fired rate": 0.0661,
+  "hazard mean": 0.0668,
+  "back s": 16.5,
+  "minute": 28.4,
+  "abs lead k": 4.19,
+  "monster up": 0.3342,
+  "buff up": 0.4556,
+  "log1p kills 2 min": 1.5775
+ },
+ "edge 2, 3": {
+  "slices": 1105,
+  "per game": 0.3069,
+  "fired rate": 0.1068,
+  "hazard mean": 0.0953,
+  "back s": 22,
+  "minute": 36.7,
+  "abs lead k": 6.14,
+  "monster up": 0.2371,
+  "buff up": 0.676,
+  "log1p kills 2 min": 1.5694
+ },
+ "edge 2, 2": {
+  "slices": 1049,
+  "per game": 0.2914,
+  "fired rate": 0.2193,
+  "hazard mean": 0.2103,
+  "back s": 21.5,
+  "minute": 36.3,
+  "abs lead k": 5.91,
+  "monster up": 0.3127,
+  "buff up": 0.5157,
+  "log1p kills 2 min": 1.5298
+ },
+ "edge 2, 01": {
+  "slices": 903,
+  "per game": 0.2508,
+  "fired rate": 0.3887,
+  "hazard mean": 0.3984,
+  "back s": 21.5,
+  "minute": 36,
+  "abs lead k": 6.74,
+  "monster up": 0.3455,
+  "buff up": 0.4684,
+  "log1p kills 2 min": 1.5532
+ },
+ "edge 3+, none": {
+  "slices": 6627,
+  "per game": 1.8408,
+  "fired rate": 0.0732,
+  "hazard mean": 0.0699,
+  "back s": 22.1,
+  "minute": 31,
+  "abs lead k": 4.72,
+  "monster up": 0.2482,
+  "buff up": 0.5817,
+  "log1p kills 2 min": 1.7698
+ },
+ "edge 3+, 3": {
+  "slices": 762,
+  "per game": 0.2117,
+  "fired rate": 0.1076,
+  "hazard mean": 0.099,
+  "back s": 26,
+  "minute": 37.2,
+  "abs lead k": 6.87,
+  "monster up": 0.2585,
+  "buff up": 0.6496,
+  "log1p kills 2 min": 1.7684
+ },
+ "edge 3+, 2": {
+  "slices": 641,
+  "per game": 0.1781,
+  "fired rate": 0.2278,
+  "hazard mean": 0.2044,
+  "back s": 25.2,
+  "minute": 37.3,
+  "abs lead k": 6.03,
+  "monster up": 0.3838,
+  "buff up": 0.4009,
+  "log1p kills 2 min": 1.7657
+ },
+ "edge 3+, 01": {
+  "slices": 789,
+  "per game": 0.2192,
+  "fired rate": 0.3752,
+  "hazard mean": 0.4103,
+  "back s": 25.2,
+  "minute": 37.7,
+  "abs lead k": 6.86,
+  "monster up": 0.3536,
+  "buff up": 0.3802,
+  "log1p kills 2 min": 1.7727
+ },
+ "checks in the same tab (72 drafts x 20 seeds)": {
+  "base state the engine saw v the play-by-play at the same second (evaluated slices)": {
+   "slices": 25203,
+   "same": 24438,
+   "engine none, play-by-play 3": 469,
+   "other differences": 296
+  },
+  "eligible slices by the play-by-play reading (edge 1+, 20 s after the last kill, from minute 14)": 28674,
+  "evaluated by the engine": 25130,
+  "not evaluated": {
+   "a death under 20 s before (the play-by-play floors kill seconds)": 1208,
+   "minute never scanned (the winner already set by a window or push, the Nexus scheduled later)": 1911,
+   "minute scanned, slice skipped": 425
+  }
+ }
+}

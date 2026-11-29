@@ -1,0 +1,703 @@
+{
+ "source": "research/memory/m42_open_base_fit.py (29 Nov 2026 AEST)",
+ "research": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "steps": 11516,
+  "0-1-left steps (all splits)": 328,
+  "A": {
+   "ridge (stage 1, stage 2)": [
+    100,
+    100
+   ],
+   "CV": {
+    "stage 1": {
+     "0.3": 0.30738,
+     "1": 0.26575,
+     "3": 0.24481,
+     "10": 0.23303,
+     "30": 0.22786,
+     "100": 0.22751,
+     "300": 0.22933,
+     "1000": 0.23468
+    },
+    "stage 2": {
+     "0.3": 0.20928,
+     "1": 0.19838,
+     "3": 0.19229,
+     "10": 0.18662,
+     "30": 0.18217,
+     "100": 0.18018,
+     "300": 0.18185,
+     "1000": 0.18535
+    }
+   },
+   "0-1-left training steps": 201,
+   "test": {
+    "steps": 81,
+    "stage 1 log loss (shifted | today's)": [
+     0.1403,
+     0.19639
+    ],
+    "stage 2 log loss (shifted | today's)": [
+     0.16514,
+     0.16367
+    ]
+   },
+   "worlds": {
+    "steps": 46,
+    "stage 1 log loss (shifted | today's)": [
+     0.08132,
+     0.17216
+    ],
+    "stage 2 log loss (shifted | today's)": [
+     0.02305,
+     0.03364
+    ]
+   },
+   "step-0 calibration (today's)": {
+    "test": {
+     "0 left": {
+      "fights": 29,
+      "take at step 0 (real | fitted)": [
+       0.931,
+       0.814
+      ],
+      "first take Nexus (real | fitted)": [
+       0.931,
+       0.788
+      ]
+     },
+     "1 left": {
+      "fights": 23,
+      "take at step 0 (real | fitted)": [
+       1.0,
+       0.891
+      ],
+      "first take Nexus (real | fitted)": null
+     }
+    },
+    "worlds": {
+     "0 left": {
+      "fights": 13,
+      "take at step 0 (real | fitted)": [
+       1.0,
+       0.834
+      ],
+      "first take Nexus (real | fitted)": [
+       1.0,
+       0.81
+      ]
+     },
+     "1 left": {
+      "fights": 17,
+      "take at step 0 (real | fitted)": [
+       0.941,
+       0.848
+      ],
+      "first take Nexus (real | fitted)": null
+     }
+    }
+   },
+   "step-0 calibration (shifted)": {
+    "test": {
+     "0 left": {
+      "fights": 29,
+      "take at step 0 (real | fitted)": [
+       0.931,
+       0.901
+      ],
+      "first take Nexus (real | fitted)": [
+       0.931,
+       0.876
+      ]
+     },
+     "1 left": {
+      "fights": 23,
+      "take at step 0 (real | fitted)": [
+       1.0,
+       0.951
+      ],
+      "first take Nexus (real | fitted)": null
+     }
+    },
+    "worlds": {
+     "0 left": {
+      "fights": 13,
+      "take at step 0 (real | fitted)": [
+       1.0,
+       0.94
+      ],
+      "first take Nexus (real | fitted)": [
+       1.0,
+       0.916
+      ]
+     },
+     "1 left": {
+      "fights": 17,
+      "take at step 0 (real | fitted)": [
+       0.941,
+       0.924
+      ],
+      "first take Nexus (real | fitted)": null
+     }
+    }
+   },
+   "no-sim replay, 0-1-left fights (today's)": {
+    "train": {
+     "Nexus, 0 left, ahead 3+": [
+      42,
+      1.0,
+      0.86
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      12,
+      0.75,
+      0.567
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      47,
+      0.936,
+      0.782
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      23,
+      0.652,
+      0.393
+     ],
+     "baron when up, ahead 3+": [
+      26,
+      0.0,
+      0.027
+     ],
+     "baron when up, ahead 1-2": [
+      9,
+      0.222,
+      0.256
+     ],
+     "dragon when up, ahead 3+": [
+      16,
+      0.0,
+      0.106
+     ],
+     "dragon when up, ahead 1-2": [
+      6,
+      0.167,
+      0.625
+     ],
+     "any objective": [
+      124,
+      0.952,
+      null
+     ]
+    },
+    "test": {
+     "Nexus, 0 left, ahead 3+": [
+      22,
+      0.955,
+      0.875
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      5,
+      1.0,
+      0.64
+     ],
+     "Nexus, 0 left, even or behind": [
+      2,
+      0.5,
+      0.6
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      17,
+      0.941,
+      0.759
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      6,
+      0.333,
+      0.342
+     ],
+     "baron when up, ahead 3+": [
+      7,
+      0.0,
+      0.007
+     ],
+     "baron when up, even or behind": [
+      1,
+      0.0,
+      0.1
+     ],
+     "dragon when up, ahead 3+": [
+      11,
+      0.0,
+      0.109
+     ],
+     "dragon when up, ahead 1-2": [
+      2,
+      0.5,
+      0.525
+     ],
+     "any objective": [
+      52,
+      0.962,
+      null
+     ]
+    },
+    "worlds": {
+     "Nexus, 0 left, ahead 3+": [
+      10,
+      1.0,
+      0.915
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      3,
+      1.0,
+      0.467
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      15,
+      1.0,
+      0.727
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      2,
+      0.5,
+      0.35
+     ],
+     "baron when up, ahead 3+": [
+      4,
+      0.0,
+      0.0
+     ],
+     "dragon when up, ahead 3+": [
+      3,
+      0.0,
+      0.117
+     ],
+     "any objective": [
+      30,
+      0.967,
+      null
+     ]
+    }
+   },
+   "no-sim replay, 0-1-left fights (shifted)": {
+    "train": {
+     "Nexus, 0 left, ahead 3+": [
+      42,
+      1.0,
+      0.963
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      12,
+      0.75,
+      0.696
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      47,
+      0.936,
+      0.903
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      23,
+      0.652,
+      0.598
+     ],
+     "baron when up, ahead 3+": [
+      26,
+      0.0,
+      0.025
+     ],
+     "baron when up, ahead 1-2": [
+      9,
+      0.222,
+      0.178
+     ],
+     "dragon when up, ahead 3+": [
+      16,
+      0.0,
+      0.044
+     ],
+     "dragon when up, ahead 1-2": [
+      6,
+      0.167,
+      0.475
+     ],
+     "any objective": [
+      124,
+      0.952,
+      null
+     ]
+    },
+    "test": {
+     "Nexus, 0 left, ahead 3+": [
+      22,
+      0.955,
+      0.936
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      5,
+      1.0,
+      0.79
+     ],
+     "Nexus, 0 left, even or behind": [
+      2,
+      0.5,
+      0.625
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      17,
+      0.941,
+      0.897
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      6,
+      0.333,
+      0.542
+     ],
+     "baron when up, ahead 3+": [
+      7,
+      0.0,
+      0.021
+     ],
+     "baron when up, even or behind": [
+      1,
+      0.0,
+      0.1
+     ],
+     "dragon when up, ahead 3+": [
+      11,
+      0.0,
+      0.045
+     ],
+     "dragon when up, ahead 1-2": [
+      2,
+      0.5,
+      0.375
+     ],
+     "any objective": [
+      52,
+      0.962,
+      null
+     ]
+    },
+    "worlds": {
+     "Nexus, 0 left, ahead 3+": [
+      10,
+      1.0,
+      0.955
+     ],
+     "Nexus, 0 left, ahead 1-2": [
+      3,
+      1.0,
+      0.85
+     ],
+     "Nexus, 1 left, ahead 3+": [
+      15,
+      1.0,
+      0.87
+     ],
+     "Nexus, 1 left, ahead 1-2": [
+      2,
+      0.5,
+      0.45
+     ],
+     "baron when up, ahead 3+": [
+      4,
+      0.0,
+      0.05
+     ],
+     "dragon when up, ahead 3+": [
+      3,
+      0.0,
+      0.05
+     ],
+     "any objective": [
+      30,
+      0.967,
+      null
+     ]
+    }
+   }
+  },
+  "B": {
+   "ridge": 10,
+   "slices (fit)": 3618,
+   "fights (fit)": 379,
+   "coef": {
+    "intercept": -2.5587,
+    "minute 20-25": -0.1369,
+    "minute 25-30": 0.0665,
+    "minute 30-35": 0.0257,
+    "minute 35-999": 0.0422,
+    "per_1k_abs_lead": 0.0391,
+    "monster_up": 0.5884,
+    "buff_up": 0.3555,
+    "log1p_kills_last_2min": -0.1585,
+    "pace_style": -0.032,
+    "base 3 left": -0.1267,
+    "base 2 left": -0.189,
+    "base 0-1 left": 0.3158
+   },
+   "test": {
+    "slices": 1266,
+    "log loss (base terms | without)": [
+     0.31998,
+     0.32309
+    ],
+    "cells (slices, real, fitted)": {
+     "3 left": [
+      397,
+      0.0856,
+      0.1018
+     ],
+     "2 left": [
+      763,
+      0.1009,
+      0.0954
+     ],
+     "0-1 left": [
+      106,
+      0.2075,
+      0.1465
+     ]
+    }
+   },
+   "worlds": {
+    "slices": 933,
+    "log loss (base terms | without)": [
+     0.29429,
+     0.29765
+    ],
+    "cells (slices, real, fitted)": {
+     "3 left": [
+      478,
+      0.0732,
+      0.1018
+     ],
+     "2 left": [
+      413,
+      0.1017,
+      0.0978
+     ],
+     "0-1 left": [
+      42,
+      0.2381,
+      0.1279
+     ]
+    }
+   }
+  }
+ },
+ "app": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "steps": 11516,
+  "0-1-left steps (all splits)": 328,
+  "A": {
+   "ridge (stage 1, stage 2)": [
+    10,
+    300
+   ],
+   "CV": {
+    "stage 1": {
+     "0.3": 0.19159,
+     "1": 0.17541,
+     "3": 0.16747,
+     "10": 0.16518,
+     "30": 0.168,
+     "100": 0.17567,
+     "300": 0.18276,
+     "1000": 0.1899
+    },
+    "stage 2": {
+     "0.3": 0.17792,
+     "1": 0.17318,
+     "3": 0.16944,
+     "10": 0.1645,
+     "30": 0.16011,
+     "100": 0.1569,
+     "300": 0.15621,
+     "1000": 0.15754
+    }
+   },
+   "0-1-left steps": 328,
+   "stage1 shift": {
+    "intercept": 0.0571,
+    "own_alive": 0.0917,
+    "enemy_alive": -0.4116,
+    "per_10s_until_first_back": -0.1898,
+    "per_10s_until_all_back": 0.2004,
+    "step 1": -0.1043,
+    "step 2+": 0.083,
+    "per_1k_lead": 0.1386,
+    "per_v1_logit": 0.062,
+    "baron_buff": 0.2,
+    "elder_buff": 0.1044,
+    "from 25": 0.0588,
+    "from 35": -0.0383,
+    "up_dragon": -0.1713,
+    "up_elder": -0.0665,
+    "up_baron": -0.2433,
+    "up_herald": 0.0,
+    "up_grub": 0.0,
+    "up_inhib": -0.1638,
+    "up_nxt": -0.1018,
+    "up_nexus": 0.159
+   },
+   "stage2 shift": {
+    "dragon": {
+     "intercept": -0.0112,
+     "per_alive_diff": -0.0278,
+     "per_10s_until_all_back": -0.0537
+    },
+    "elder": {
+     "intercept": 0.0013,
+     "per_alive_diff": -0.0001,
+     "per_10s_until_all_back": 0.0071
+    },
+    "baron": {
+     "intercept": 0.0021,
+     "per_alive_diff": -0.0,
+     "per_10s_until_all_back": 0.0044
+    },
+    "herald": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "grub": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "inhib": {
+     "intercept": -0.0011,
+     "per_alive_diff": -0.0048,
+     "per_10s_until_all_back": -0.0132
+    },
+    "nxt": {
+     "intercept": 0.0081,
+     "per_alive_diff": 0.0253,
+     "per_10s_until_all_back": 0.0523
+    },
+    "nexus": {
+     "intercept": 0.0008,
+     "per_alive_diff": 0.0074,
+     "per_10s_until_all_back": 0.0031
+    }
+   }
+  },
+  "B": {
+   "ridge": 3,
+   "slices (fit)": 5817,
+   "fights (fit)": 599,
+   "coef": {
+    "intercept": -2.6568,
+    "minute 20-25": -0.2262,
+    "minute 25-30": 0.0932,
+    "minute 30-35": -0.0724,
+    "minute 35-999": 0.0698,
+    "per_1k_abs_lead": 0.0531,
+    "monster_up": 0.8374,
+    "buff_up": 0.4902,
+    "log1p_kills_last_2min": -0.2925,
+    "pace_style": 0.3558,
+    "base 3 left": -0.2918,
+    "base 2 left": -0.2152,
+    "base 0-1 left": 0.507
+   }
+  }
+ },
+ "app block": {
+  "cutoff": "2026-11-10",
+  "source": "research/memory/m42_open_base_fit.py, gol.gg timelines before 2026-11-10",
+  "window_open": {
+   "left_max": 1,
+   "stage1_shift": {
+    "intercept": 0.0571,
+    "own_alive": 0.0917,
+    "enemy_alive": -0.4116,
+    "per_10s_until_first_back": -0.1898,
+    "per_10s_until_all_back": 0.2004,
+    "step 1": -0.1043,
+    "step 2+": 0.083,
+    "per_1k_lead": 0.1386,
+    "per_v1_logit": 0.062,
+    "baron_buff": 0.2,
+    "elder_buff": 0.1044,
+    "from 25": 0.0588,
+    "from 35": -0.0383,
+    "up_dragon": -0.1713,
+    "up_elder": -0.0665,
+    "up_baron": -0.2433,
+    "up_herald": 0.0,
+    "up_grub": 0.0,
+    "up_inhib": -0.1638,
+    "up_nxt": -0.1018,
+    "up_nexus": 0.159
+   },
+   "stage2_shift": {
+    "dragon": {
+     "intercept": -0.0112,
+     "per_alive_diff": -0.0278,
+     "per_10s_until_all_back": -0.0537
+    },
+    "elder": {
+     "intercept": 0.0013,
+     "per_alive_diff": -0.0001,
+     "per_10s_until_all_back": 0.0071
+    },
+    "baron": {
+     "intercept": 0.0021,
+     "per_alive_diff": -0.0,
+     "per_10s_until_all_back": 0.0044
+    },
+    "herald": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "grub": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "inhib": {
+     "intercept": -0.0011,
+     "per_alive_diff": -0.0048,
+     "per_10s_until_all_back": -0.0132
+    },
+    "nxt": {
+     "intercept": 0.0081,
+     "per_alive_diff": 0.0253,
+     "per_10s_until_all_back": 0.0523
+    },
+    "nexus": {
+     "intercept": 0.0008,
+     "per_alive_diff": 0.0074,
+     "per_10s_until_all_back": 0.0031
+    }
+   }
+  },
+  "hazard_open": {
+   "intercept": -2.6568,
+   "minute 20-25": -0.2262,
+   "minute 25-30": 0.0932,
+   "minute 30-35": -0.0724,
+   "minute 35-999": 0.0698,
+   "per_1k_abs_lead": 0.0531,
+   "monster_up": 0.8374,
+   "buff_up": 0.4902,
+   "log1p_kills_last_2min": -0.2925,
+   "pace_style": 0.3558,
+   "base 3 left": -0.2918,
+   "base 2 left": -0.2152,
+   "base 0-1 left": 0.507
+  }
+ }
+}

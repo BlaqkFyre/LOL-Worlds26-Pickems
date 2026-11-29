@@ -1,0 +1,104 @@
+{
+ "run": "research/memory/m50_app_check.js in a new local tab (v58 build), 29 Nov 2026 AEST",
+ "drafts": 72,
+ "seeds": 50,
+ "replay": {
+  "default": {
+   "v58 off = v57 (dd92a2b8)": true,
+   "= v56 (49dfd519)": true,
+   "= v55 (f86fb56)": true,
+   "= v54 (cb7225e9)": true,
+   "v58 on": "d62e645f"
+  },
+  "alt": {
+   "v58 off = v57 (2b334624)": true,
+   "= v56": true,
+   "= v55 (f19b0453)": true,
+   "= v54 (c993b12b)": true,
+   "v58 on": "c961fd3b"
+  }
+ },
+ "measuring copy = app engine (games)": [
+  60,
+  60
+ ],
+ "rules, strict reading (count)": {
+  "v57": {
+   "taken with all 5 dead: tower": 116,
+   "dragon / Elder inside respawn": 59,
+   "Baron inside respawn": 8,
+   "Baron before 20:00": 7,
+   "taken with all 5 dead: inhib": 9,
+   "taken with all 5 dead: baron": 1,
+   "taken with all 5 dead: elder": 2,
+   "Herald before 15:00": 2,
+   "taken with all 5 dead: dragon": 1,
+   "dragon before 5:00": 1,
+   "grubs before 8:00": 1
+  },
+  "v58": {}
+ },
+ "base rule breaks (m27)": {
+  "v57": 0,
+  "v58": 0
+ },
+ "shape": {
+  "v57": {
+   "length min (10/25/50/75/90%)": [
+    27.1,
+    31.1,
+    36.2,
+    42.5,
+    48.6
+   ],
+   "45+ min": 0.175,
+   "50+ min": 0.079,
+   "kills per game": 31.083,
+   "blue win": 0.587,
+   "inhibitors / nexus towers per game": [
+    2.293,
+    2.542
+   ],
+   "loser opens a lane back": 0.081,
+   "Nexus share open-base won fights 0/1 left": [
+    0.764,
+    0.495
+   ],
+   "40+ kill games": 0.21
+  },
+  "v58": {
+   "length min (10/25/50/75/90%)": [
+    26.4,
+    30.3,
+    35.4,
+    41.4,
+    47.1
+   ],
+   "45+ min": 0.143,
+   "50+ min": 0.055,
+   "kills per game": 30.743,
+   "blue win": 0.587,
+   "inhibitors / nexus towers per game": [
+    2.015,
+    2.363
+   ],
+   "loser opens a lane back": 0.079,
+   "Nexus share open-base won fights 0/1 left": [
+    0.817,
+    0.584
+   ],
+   "40+ kill games": 0.198
+  }
+ },
+ "Luke's games": {
+  "HLE v DK game 1": {
+   "v57": "red 42:53, 6-25",
+   "v58": "red 34:39, 2-20"
+  },
+  "T1 v TES game 2": {
+   "v57": "blue 42:16",
+   "v58": "blue 45:56"
+  }
+ },
+ "page": "the app loaded v58 (script tags ?v=58, SIM_TABLES.open present), all checks run in the page, console clean; a full AI tournament run and a played series with its export were NOT re-run for v58 (usage limit)"
+}

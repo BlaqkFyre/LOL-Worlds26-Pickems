@@ -1,0 +1,101 @@
+{
+ "run": "research/memory/m49_sim_audit.js in a new local tab of the app (v57, 4b425ba), 29 Nov 2026 AEST, plus a strict recheck and three traced examples in the same tab",
+ "drafts": 72,
+ "seeds": 50,
+ "games": 3600,
+ "copy = app engine (games)": [
+  60,
+  60
+ ],
+ "capped games": 1,
+ "first reading (kill times floored to the second; player counts were rounding)": {
+  "players: kill by a dead player": 465,
+  "players: player killed while dead": 49,
+  "players: assist by a player dead from before the fight": 58
+ },
+ "strict reading (dead for the whole second)": {
+  "kill by a dead player": 0,
+  "victim already dead": 0,
+  "assist by a player dead since before the fight": 0,
+  "taken with all 5 dead the whole second": {
+   "tower T1": 28,
+   "tower T2": 49,
+   "tower T3": 35,
+   "nexus tower": 4,
+   "inhibitor": 9,
+   "Baron": 1,
+   "Elder": 2,
+   "dragon": 1
+  }
+ },
+ "monster spawn breaks": {
+  "dragon / Elder respawn too soon (gaps 277-290 s)": 59,
+  "Baron respawn too soon": 8,
+  "Baron before 20:00": 7,
+  "Herald before 15:00": 2,
+  "dragon before 5:00": 1,
+  "grubs before 8:00": 1
+ },
+ "other": {
+  "Nexus count not 1": "1 game: the one capped game (no Nexus; the winner by gold at the cap)",
+  "box score, gold, tower order, inhibitors before T3, order of the play-by-play": "0"
+ },
+ "traced examples": {
+  "Baron before 20:00 (draft 6, seed 1192423879432)": "blue win a fight at 20:08 (window t0 = t1 = 1208, Baron up then); the window's first take time is drawn from the real take-time table, which allows takes before the fight's last kill, and lands at 19:40 (1180), before Baron spawns at 20:00",
+  "inhibitor with all 5 dead (draft 7, seed 1226932544328)": "blue ace red 5-0 at 45:15-45:21; red, all dead until 45:49+, take the bot inhibitor at 45:23 from the per-minute base push (outside chain record), which has no players-alive check",
+  "T1 tower with all 5 dead (draft 0, seed 1144638035716)": "red ace blue 4-0 at 25:53-26:02; blue (all dead until 26:19+) take the top T1 at 26:18 from the per-minute lane-tower draw",
+  "Elder with all 5 dead (draft 12, seed 1144650035752)": "blue ace red at 39:41-39:56; red (all dead until 40:33+) take the Elder at 40:28 from the per-minute monster draw (its taker model has no players-alive check)"
+ },
+ "objectives per game (both teams): sim | real Worlds 2026 (98) | real majors 2026 (2888)": {
+  "dragons": [
+   4.556,
+   4.939,
+   4.585
+  ],
+  "elders": [
+   0.334,
+   0.204,
+   0.09
+  ],
+  "barons": [
+   1.654,
+   1.439,
+   1.386
+  ],
+  "heralds": [
+   0.998,
+   0.99,
+   0.979
+  ],
+  "void grubs": [
+   3.0,
+   3.0,
+   2.94
+  ],
+  "towers": [
+   12.83,
+   12.0,
+   11.54
+  ],
+  "inhibitors": [
+   2.293,
+   1.551,
+   1.608
+  ],
+  "games with a soul": [
+   0.513,
+   0.52,
+   0.453
+  ],
+  "games with an elder": [
+   0.249,
+   0.184,
+   0.083
+  ],
+  "games with 2+ Barons": [
+   0.527,
+   0.418,
+   0.356
+  ]
+ }
+}

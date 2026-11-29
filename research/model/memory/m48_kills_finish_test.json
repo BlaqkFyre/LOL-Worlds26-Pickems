@@ -1,0 +1,226 @@
+{
+ "run": "research/memory/m48_kills_finish_test.js in a new local tab of the app (v57, 4b425ba), 29 Nov 2026 AEST; m42 app block for A + B",
+ "drafts": 72,
+ "seeds": 50,
+ "test copy with all off = app engine v57 (games)": [
+  60,
+  60
+ ],
+ "kill participation and role kill share": "unchanged in every version (within 0.5 points of v57)",
+ "kill-shape bar (kill-shape-plan.md)": "40+ kill games and the kills-per-fight-by-lead gap both closer to real by half or more: not met by any version (40+ 21% -> 18.7% at best; real majors 11%, Worlds 1%)",
+ "open-base bar (open-base-plan.md)": "A + B and fix + A + B both pass (45+ 17.5% -> 14.3% / 13.0%)",
+ "versions": {
+  "v57": {
+   "length min (10/25/50/75/90%)": [
+    27.1,
+    31.1,
+    36.2,
+    42.5,
+    48.6
+   ],
+   "45+ min": 0.175,
+   "50+ min": 0.079,
+   "kills per game": 31.083,
+   "blue win": 0.587,
+   "rule breaks": 0,
+   "Nexus share open-base won fights 0/1/2/3 left": [
+    0.764,
+    0.495,
+    0.321,
+    0.172
+   ],
+   "kills drawn | landed per fight by lead (0-2k, 2-5k, 5-10k, 10k+)": [
+    [
+     2.06,
+     1.9
+    ],
+    [
+     2.45,
+     2.2
+    ],
+    [
+     2.67,
+     2.34
+    ],
+    [
+     2.79,
+     2.37
+    ]
+   ],
+   "games with 40+ kills": 0.21,
+   "games with 15 or fewer kills": 0.05,
+   "kills per fight by lead (m45 reading)": [
+    2.08,
+    2.34,
+    2.5,
+    2.55
+   ],
+   "kills per game by length (under 28 .. 45+)": [
+    21.2,
+    25.4,
+    28.8,
+    34.7,
+    43.0
+   ]
+  },
+  "lost-kills fix": {
+   "length min (10/25/50/75/90%)": [
+    27.1,
+    31,
+    36.1,
+    42.5,
+    48.8
+   ],
+   "45+ min": 0.181,
+   "50+ min": 0.079,
+   "kills per game": 31.013,
+   "blue win": 0.582,
+   "rule breaks": 0,
+   "Nexus share open-base won fights 0/1/2/3 left": [
+    0.751,
+    0.472,
+    0.329,
+    0.162
+   ],
+   "kills drawn | landed per fight by lead (0-2k, 2-5k, 5-10k, 10k+)": [
+    [
+     2.05,
+     1.9
+    ],
+    [
+     2.42,
+     2.21
+    ],
+    [
+     2.66,
+     2.37
+    ],
+    [
+     2.78,
+     2.41
+    ]
+   ],
+   "games with 40+ kills": 0.208,
+   "games with 15 or fewer kills": 0.05,
+   "kills per fight by lead (m45 reading)": [
+    2.06,
+    2.3,
+    2.47,
+    2.48
+   ],
+   "kills per game by length (under 28 .. 45+)": [
+    21.0,
+    25.1,
+    29.4,
+    34.2,
+    43.1
+   ]
+  },
+  "A + B": {
+   "length min (10/25/50/75/90%)": [
+    26.4,
+    30.2,
+    35.3,
+    41.3,
+    46.9
+   ],
+   "45+ min": 0.143,
+   "50+ min": 0.053,
+   "kills per game": 30.66,
+   "blue win": 0.586,
+   "rule breaks": 0,
+   "Nexus share open-base won fights 0/1/2/3 left": [
+    0.816,
+    0.587,
+    0.304,
+    0.172
+   ],
+   "kills drawn | landed per fight by lead (0-2k, 2-5k, 5-10k, 10k+)": [
+    [
+     2.05,
+     1.9
+    ],
+    [
+     2.44,
+     2.2
+    ],
+    [
+     2.66,
+     2.35
+    ],
+    [
+     2.73,
+     2.37
+    ]
+   ],
+   "games with 40+ kills": 0.194,
+   "games with 15 or fewer kills": 0.052,
+   "kills per fight by lead (m45 reading)": [
+    2.06,
+    2.33,
+    2.51,
+    2.51
+   ],
+   "kills per game by length (under 28 .. 45+)": [
+    21.2,
+    25.4,
+    29.0,
+    35.2,
+    44.6
+   ]
+  },
+  "fix + A + B": {
+   "length min (10/25/50/75/90%)": [
+    26.5,
+    30.2,
+    35.3,
+    41,
+    46.9
+   ],
+   "45+ min": 0.13,
+   "50+ min": 0.057,
+   "kills per game": 30.59,
+   "blue win": 0.578,
+   "rule breaks": 0,
+   "Nexus share open-base won fights 0/1/2/3 left": [
+    0.827,
+    0.572,
+    0.299,
+    0.177
+   ],
+   "kills drawn | landed per fight by lead (0-2k, 2-5k, 5-10k, 10k+)": [
+    [
+     2.04,
+     1.9
+    ],
+    [
+     2.42,
+     2.21
+    ],
+    [
+     2.67,
+     2.39
+    ],
+    [
+     2.74,
+     2.41
+    ]
+   ],
+   "games with 40+ kills": 0.187,
+   "games with 15 or fewer kills": 0.052,
+   "kills per fight by lead (m45 reading)": [
+    2.05,
+    2.3,
+    2.47,
+    2.48
+   ],
+   "kills per game by length (under 28 .. 45+)": [
+    21.1,
+    25.5,
+    29.3,
+    34.9,
+    45.5
+   ]
+  }
+ }
+}
