@@ -1,0 +1,269 @@
+{
+ "source": "research/memory/m34_window_inputs.py (29 Nov 2026 AEST)",
+ "deaths matched": [
+  17192,
+  17665
+ ],
+ "games": 640,
+ "won fights": 7241,
+ "all won fights": {
+  "fights": 7241,
+  "mean own alive": 4.691,
+  "mean enemy alive": 2.989,
+  "mean s until first loser back": 26.543,
+  "mean s until all losers back": 36.06,
+  "s until all losers back (10/25/50/75/90%)": [
+   14.0,
+   25.0,
+   37.659,
+   47.557,
+   55.1
+  ],
+  "share with no loser dead": 0.0,
+  "mean lead (k, winner's side)": 1.48,
+  "mean v1 (winner's side)": 0.12,
+  "baron buff": 0.11,
+  "elder buff": 0.009,
+  "mean minute": 19.454,
+  "up (share)": {
+   "dragon": 0.217,
+   "elder": 0.013,
+   "baron": 0.247,
+   "herald": 0.04,
+   "grub": 0.016,
+   "inhib": 0.041,
+   "nxt": 0.068,
+   "nexus": 0.013
+  },
+  "app stage 1 take chance at step 0 (mean)": 0.334,
+  "real share taking something": 0.388,
+  "real first take (share of fights)": {
+   "dragon": 0.123,
+   "elder": 0.007,
+   "baron": 0.075,
+   "herald": 0.025,
+   "grub": 0.023,
+   "inhib": 0.084,
+   "nxt": 0.04,
+   "nexus": 0.012
+  },
+  "real Nexus in the window": 0.078
+ },
+ "no lane open": {
+  "fights": 6468,
+  "mean own alive": 4.713,
+  "mean enemy alive": 3.16,
+  "mean s until first loser back": 26.366,
+  "mean s until all losers back": 34.135,
+  "s until all losers back (10/25/50/75/90%)": [
+   14.0,
+   20.68,
+   35.149,
+   45.029,
+   52.755
+  ],
+  "share with no loser dead": 0.0,
+  "mean lead (k, winner's side)": 0.81,
+  "mean v1 (winner's side)": 0.104,
+  "baron buff": 0.075,
+  "elder buff": 0.003,
+  "mean minute": 17.951,
+  "up (share)": {
+   "dragon": 0.222,
+   "elder": 0.008,
+   "baron": 0.248,
+   "herald": 0.045,
+   "grub": 0.018,
+   "inhib": 0.0,
+   "nxt": 0.0,
+   "nexus": 0.0
+  },
+  "app stage 1 take chance at step 0 (mean)": 0.271,
+  "real share taking something": 0.328,
+  "real first take (share of fights)": {
+   "dragon": 0.131,
+   "elder": 0.005,
+   "baron": 0.078,
+   "herald": 0.028,
+   "grub": 0.026,
+   "inhib": 0.06,
+   "nxt": 0.0,
+   "nexus": 0.0
+  },
+  "real Nexus in the window": 0.018
+ },
+ "by structures left": {
+  "0": {
+   "fights": 96,
+   "mean own alive": 4.458,
+   "mean enemy alive": 1.177,
+   "mean s until first loser back": 18.875,
+   "mean s until all losers back": 51.827,
+   "s until all losers back (10/25/50/75/90%)": [
+    42.378,
+    47.738,
+    52.593,
+    57.055,
+    61.084
+   ],
+   "share with no loser dead": 0.0,
+   "mean lead (k, winner's side)": 8.346,
+   "mean v1 (winner's side)": 0.415,
+   "baron buff": 0.479,
+   "elder buff": 0.094,
+   "mean minute": 32.338,
+   "up (share)": {
+    "dragon": 0.156,
+    "elder": 0.021,
+    "baron": 0.219,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.083,
+    "nxt": 0.0,
+    "nexus": 1.0
+   },
+   "app stage 1 take chance at step 0 (mean)": 0.846,
+   "real share taking something": 0.958,
+   "real first take (share of fights)": {
+    "dragon": 0.0,
+    "elder": 0.0,
+    "baron": 0.0,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.031,
+    "nxt": 0.0,
+    "nexus": 0.927
+   },
+   "real Nexus in the window": 0.948
+  },
+  "1": {
+   "fights": 110,
+   "mean own alive": 4.464,
+   "mean enemy alive": 1.127,
+   "mean s until first loser back": 19.949,
+   "mean s until all losers back": 52.354,
+   "s until all losers back (10/25/50/75/90%)": [
+    43.383,
+    48.718,
+    52.428,
+    56.963,
+    60.769
+   ],
+   "share with no loser dead": 0.0,
+   "mean lead (k, winner's side)": 7.652,
+   "mean v1 (winner's side)": 0.149,
+   "baron buff": 0.436,
+   "elder buff": 0.073,
+   "mean minute": 31.946,
+   "up (share)": {
+    "dragon": 0.209,
+    "elder": 0.045,
+    "baron": 0.236,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.191,
+    "nxt": 1.0,
+    "nexus": 0.0
+   },
+   "app stage 1 take chance at step 0 (mean)": 0.89,
+   "real share taking something": 0.955,
+   "real first take (share of fights)": {
+    "dragon": 0.027,
+    "elder": 0.018,
+    "baron": 0.018,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.055,
+    "nxt": 0.836,
+    "nexus": 0.0
+   },
+   "real Nexus in the window": 0.845
+  },
+  "2": {
+   "fights": 383,
+   "mean own alive": 4.548,
+   "mean enemy alive": 1.637,
+   "mean s until first loser back": 29.074,
+   "mean s until all losers back": 52.094,
+   "s until all losers back (10/25/50/75/90%)": [
+    42.89,
+    47.078,
+    52.575,
+    57.425,
+    61.399
+   ],
+   "share with no loser dead": 0.0,
+   "mean lead (k, winner's side)": 7.081,
+   "mean v1 (winner's side)": 0.195,
+   "baron buff": 0.405,
+   "elder buff": 0.055,
+   "mean minute": 32.091,
+   "up (share)": {
+    "dragon": 0.157,
+    "elder": 0.06,
+    "baron": 0.217,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.219,
+    "nxt": 0.997,
+    "nexus": 0.0
+   },
+   "app stage 1 take chance at step 0 (mean)": 0.841,
+   "real share taking something": 0.872,
+   "real first take (share of fights)": {
+    "dragon": 0.05,
+    "elder": 0.013,
+    "baron": 0.05,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.243,
+    "nxt": 0.517,
+    "nexus": 0.0
+   },
+   "real Nexus in the window": 0.556
+  },
+  "3": {
+   "fights": 184,
+   "mean own alive": 4.473,
+   "mean enemy alive": 1.853,
+   "mean s until first loser back": 35.435,
+   "mean s until all losers back": 52.387,
+   "s until all losers back (10/25/50/75/90%)": [
+    41.949,
+    46.654,
+    53.309,
+    59.391,
+    62.139
+   ],
+   "share with no loser dead": 0.0,
+   "mean lead (k, winner's side)": 6.109,
+   "mean v1 (winner's side)": 0.36,
+   "baron buff": 0.348,
+   "elder buff": 0.043,
+   "mean minute": 31.796,
+   "up (share)": {
+    "dragon": 0.196,
+    "elder": 0.054,
+    "baron": 0.272,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 1.0,
+    "nxt": 0.0,
+    "nexus": 0.0
+   },
+   "app stage 1 take chance at step 0 (mean)": 0.92,
+   "real share taking something": 0.859,
+   "real first take (share of fights)": {
+    "dragon": 0.114,
+    "elder": 0.038,
+    "baron": 0.087,
+    "herald": 0.0,
+    "grub": 0.0,
+    "inhib": 0.62,
+    "nxt": 0.0,
+    "nexus": 0.0
+   },
+   "real Nexus in the window": 0.299
+  }
+ }
+}

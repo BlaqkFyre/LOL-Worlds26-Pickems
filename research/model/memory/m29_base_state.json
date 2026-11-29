@@ -1,0 +1,607 @@
+{
+ "source": "research/memory/m29_base_state.py (29 Nov 2026 AEST)",
+ "stage 1 inputs": [
+  "intercept",
+  "own_alive",
+  "enemy_alive",
+  "per_10s_until_first_back",
+  "per_10s_until_all_back",
+  "per_1k_lead",
+  "per_v1_logit",
+  "baron_buff",
+  "elder_buff",
+  "from 25",
+  "from 35",
+  "siege_style_sum",
+  "net_kills_last_60s",
+  "open_lanes",
+  "lanes_ready_for_T3",
+  "enemy_inhibs_down",
+  "lane_just_opened",
+  "base_take_last_60s",
+  "own_base_under_attack",
+  "up_T3",
+  "up_inhib",
+  "up_nxt"
+ ],
+ "today's inputs (stage 1)": [
+  "intercept",
+  "per_1k_lead",
+  "per_v1_logit",
+  "baron_buff",
+  "elder_buff",
+  "from 25",
+  "from 35",
+  "siege_style_sum",
+  "net_kills_last_60s",
+  "open_lanes",
+  "enemy_inhibs_down",
+  "lane_just_opened",
+  "base_take_last_60s"
+ ],
+ "stage 2 inputs": [
+  "intercept",
+  "per_alive_diff",
+  "per_10s_until_all_back"
+ ],
+ "options": [
+  "T3",
+  "inhib",
+  "nxt"
+ ],
+ "research": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "row checks": {
+   "anchors": 305,
+   "anchors in rows": 293,
+   "anchor target not hittable at the slice start (set hittable)": 1
+  },
+  "slices by split": {
+   "train": 18094,
+   "test": 7302,
+   "worlds": 4678
+  },
+  "ridge (stage 1, stage 2)": {
+   "full": [
+    3,
+    100
+   ],
+   "today's inputs": [
+    3,
+    100
+   ]
+  },
+  "CV log loss by ridge (full)": {
+   "stage 1": {
+    "0.1": 0.047498,
+    "0.3": 0.047467,
+    "1": 0.047407,
+    "3": 0.047377,
+    "10": 0.047569,
+    "30": 0.048267,
+    "100": 0.049611,
+    "300": 0.050746,
+    "1000": 0.051837,
+    "10000": 0.054116
+   },
+   "stage 2": {
+    "0.1": 0.382982,
+    "0.3": 0.37904,
+    "1": 0.36991,
+    "3": 0.357866,
+    "10": 0.345984,
+    "30": 0.340725,
+    "100": 0.340254,
+    "300": 0.341777,
+    "1000": 0.343418,
+    "10000": 0.344515
+   }
+  },
+  "coef (full)": {
+   "stage 1": {
+    "intercept": -7.585,
+    "own_alive": -0.077,
+    "enemy_alive": 0.0497,
+    "per_10s_until_first_back": -0.1728,
+    "per_10s_until_all_back": 0.4287,
+    "per_1k_lead": 0.108,
+    "per_v1_logit": 0.0807,
+    "baron_buff": 1.4383,
+    "elder_buff": 0.6951,
+    "from 25": 0.2248,
+    "from 35": 0.2824,
+    "siege_style_sum": 0.2505,
+    "net_kills_last_60s": -0.0159,
+    "open_lanes": 0.9409,
+    "lanes_ready_for_T3": 0.5706,
+    "enemy_inhibs_down": 0.0719,
+    "lane_just_opened": -0.2041,
+    "base_take_last_60s": -0.5234,
+    "own_base_under_attack": 0.7711,
+    "up_T3": 0.2113,
+    "up_inhib": 0.0417,
+    "up_nxt": -0.0699
+   },
+   "stage 2": {
+    "T3": {
+     "intercept": 0.0506,
+     "per_alive_diff": -0.0507,
+     "per_10s_until_all_back": -0.0414
+    },
+    "inhib": {
+     "intercept": 0.0143,
+     "per_alive_diff": -0.0233,
+     "per_10s_until_all_back": -0.0219
+    },
+    "nxt": {
+     "intercept": -0.0648,
+     "per_alive_diff": 0.074,
+     "per_10s_until_all_back": 0.0633
+    }
+   }
+  },
+  "coef (today's inputs, stage 1)": {
+   "intercept": -6.4602,
+   "per_1k_lead": 0.1269,
+   "per_v1_logit": 0.0983,
+   "baron_buff": 1.4011,
+   "elder_buff": 0.7357,
+   "from 25": 0.4347,
+   "from 35": 0.5889,
+   "siege_style_sum": 0.2488,
+   "net_kills_last_60s": 0.0112,
+   "open_lanes": 0.5188,
+   "enemy_inhibs_down": -0.0086,
+   "lane_just_opened": -0.1441,
+   "base_take_last_60s": -0.3491
+  },
+  "train": {
+   "slices": 18094,
+   "games": 376,
+   "starts": 178,
+   "starts by kind": {
+    "T3": 124,
+    "nxt": 28,
+    "inhib": 26
+   },
+   "log loss per slice (full | today's inputs | base share)": [
+    0.04939,
+    0.05145,
+    0.05864
+   ],
+   "starts per game (real | full | today's inputs)": [
+    0.473,
+    0.473,
+    0.473
+   ],
+   "starts by kind per game (real | full)": {
+    "T3": [
+     0.33,
+     0.322
+    ],
+    "inhib": [
+     0.069,
+     0.064
+    ],
+    "nxt": [
+     0.074,
+     0.087
+    ]
+   },
+   "starts by enemies alive (real | full)": {
+    "0 enemies alive": [
+     2,
+     0.9
+    ],
+    "1 enemies alive": [
+     4,
+     2.1
+    ],
+    "2 enemies alive": [
+     6,
+     7.8
+    ],
+    "3 enemies alive": [
+     13,
+     15.0
+    ],
+    "4 enemies alive": [
+     29,
+     33.0
+    ],
+    "5 enemies alive": [
+     124,
+     119.2
+    ]
+   },
+   "starts by enemies alive (real | today's inputs)": {
+    "0 enemies alive": [
+     2,
+     0.3
+    ],
+    "1 enemies alive": [
+     4,
+     0.9
+    ],
+    "2 enemies alive": [
+     6,
+     3.5
+    ],
+    "3 enemies alive": [
+     13,
+     7.3
+    ],
+    "4 enemies alive": [
+     29,
+     22.4
+    ],
+    "5 enemies alive": [
+     124,
+     143.5
+    ]
+   }
+  },
+  "test": {
+   "slices": 7302,
+   "games": 140,
+   "starts": 75,
+   "starts by kind": {
+    "T3": 58,
+    "nxt": 10,
+    "inhib": 7
+   },
+   "log loss per slice (full | today's inputs | base share)": [
+    0.05063,
+    0.05127,
+    0.06008
+   ],
+   "starts per game (real | full | today's inputs)": [
+    0.536,
+    0.459,
+    0.442
+   ],
+   "starts by kind per game (real | full)": {
+    "T3": [
+     0.414,
+     0.332
+    ],
+    "inhib": [
+     0.05,
+     0.054
+    ],
+    "nxt": [
+     0.071,
+     0.074
+    ]
+   },
+   "starts by enemies alive (real | full)": {
+    "0 enemies alive": [
+     0,
+     0.1
+    ],
+    "1 enemies alive": [
+     0,
+     0.9
+    ],
+    "2 enemies alive": [
+     1,
+     2.0
+    ],
+    "3 enemies alive": [
+     4,
+     6.4
+    ],
+    "4 enemies alive": [
+     10,
+     13.3
+    ],
+    "5 enemies alive": [
+     60,
+     41.5
+    ]
+   },
+   "starts by enemies alive (real | today's inputs)": {
+    "0 enemies alive": [
+     0,
+     0.0
+    ],
+    "1 enemies alive": [
+     0,
+     0.5
+    ],
+    "2 enemies alive": [
+     1,
+     0.8
+    ],
+    "3 enemies alive": [
+     4,
+     3.0
+    ],
+    "4 enemies alive": [
+     10,
+     8.6
+    ],
+    "5 enemies alive": [
+     60,
+     49.0
+    ]
+   },
+   "pass (full beats both)": true
+  },
+  "worlds": {
+   "slices": 4678,
+   "games": 89,
+   "starts": 40,
+   "starts by kind": {
+    "T3": 26,
+    "inhib": 7,
+    "nxt": 7
+   },
+   "log loss per slice (full | today's inputs | base share)": [
+    0.04634,
+    0.04711,
+    0.05178
+   ],
+   "starts per game (real | full | today's inputs)": [
+    0.449,
+    0.446,
+    0.47
+   ],
+   "starts by kind per game (real | full)": {
+    "T3": [
+     0.292,
+     0.311
+    ],
+    "inhib": [
+     0.079,
+     0.082
+    ],
+    "nxt": [
+     0.079,
+     0.053
+    ]
+   },
+   "starts by enemies alive (real | full)": {
+    "0 enemies alive": [
+     0,
+     0.0
+    ],
+    "1 enemies alive": [
+     2,
+     0.3
+    ],
+    "2 enemies alive": [
+     2,
+     1.1
+    ],
+    "3 enemies alive": [
+     0,
+     2.6
+    ],
+    "4 enemies alive": [
+     5,
+     5.9
+    ],
+    "5 enemies alive": [
+     31,
+     29.7
+    ]
+   },
+   "starts by enemies alive (real | today's inputs)": {
+    "0 enemies alive": [
+     0,
+     0.0
+    ],
+    "1 enemies alive": [
+     2,
+     0.1
+    ],
+    "2 enemies alive": [
+     2,
+     0.6
+    ],
+    "3 enemies alive": [
+     0,
+     1.6
+    ],
+    "4 enemies alive": [
+     5,
+     3.8
+    ],
+    "5 enemies alive": [
+     31,
+     35.6
+    ]
+   },
+   "pass (full beats both)": true
+  },
+  "pass rule met (both held-out sets)": true
+ },
+ "walk-forward": {
+  "half-life chosen on August weeks (days; None = unweighted)": 240,
+  "August summed log loss by half-life (full)": {
+   "None": 698.745,
+   "30": 699.131,
+   "60": 698.796,
+   "120": 698.73,
+   "240": 698.727
+  },
+  "weeks from 1 Sep": 10,
+  "slices": 11097,
+  "worlds slices": 4678,
+  "mean log loss per slice, all from 1 Sep (full | today's inputs | base share)": [
+   0.05122,
+   0.05194,
+   0.05937
+  ],
+  "mean log loss per slice, Worlds slices (full | today's inputs | base share)": [
+   0.04686,
+   0.04767,
+   0.05183
+  ],
+  "by week": [
+   {
+    "week": "2026-09-05",
+    "slices": 1903,
+    "log loss (full | today's | base)": [
+     0.0466,
+     0.04884,
+     0.05455
+    ]
+   },
+   {
+    "week": "2026-09-12",
+    "slices": 2031,
+    "log loss (full | today's | base)": [
+     0.05846,
+     0.05866,
+     0.07057
+    ]
+   },
+   {
+    "week": "2026-09-19",
+    "slices": 872,
+    "log loss (full | today's | base)": [
+     0.06711,
+     0.06545,
+     0.07658
+    ]
+   },
+   {
+    "week": "2026-09-26",
+    "slices": 836,
+    "log loss (full | today's | base)": [
+     0.05991,
+     0.06154,
+     0.07304
+    ]
+   },
+   {
+    "week": "2026-10-03",
+    "slices": 702,
+    "log loss (full | today's | base)": [
+     0.04154,
+     0.04052,
+     0.0513
+    ]
+   },
+   {
+    "week": "2026-10-10",
+    "slices": 764,
+    "log loss (full | today's | base)": [
+     0.05115,
+     0.05074,
+     0.05487
+    ]
+   },
+   {
+    "week": "2026-10-17",
+    "slices": 420,
+    "log loss (full | today's | base)": [
+     0.06764,
+     0.06822,
+     0.08067
+    ]
+   },
+   {
+    "week": "2026-10-24",
+    "slices": 1857,
+    "log loss (full | today's | base)": [
+     0.03062,
+     0.03171,
+     0.0327
+    ]
+   },
+   {
+    "week": "2026-10-31",
+    "slices": 1342,
+    "log loss (full | today's | base)": [
+     0.06539,
+     0.06792,
+     0.07332
+    ]
+   },
+   {
+    "week": "2026-11-07",
+    "slices": 370,
+    "log loss (full | today's | base)": [
+     0.03009,
+     0.02686,
+     0.03479
+    ]
+   }
+  ]
+ },
+ "app": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "row checks": {
+   "anchors": 305,
+   "anchors in rows": 293,
+   "anchor target not hittable at the slice start (set hittable)": 1
+  },
+  "slices": 30074,
+  "games": 605,
+  "starts": 293,
+  "ridge (stage 1, stage 2)": [
+   3,
+   30
+  ]
+ },
+ "app block": {
+  "cutoff": "2026-11-10",
+  "source": "research/memory/m29_base_state.py, gol.gg timelines before 2026-11-10",
+  "slice_s": 10.0,
+  "options": [
+   "T3",
+   "inhib",
+   "nxt"
+  ],
+  "stage1": {
+   "intercept": -7.5963,
+   "own_alive": -0.0072,
+   "enemy_alive": 0.0418,
+   "per_10s_until_first_back": -0.2099,
+   "per_10s_until_all_back": 0.4489,
+   "per_1k_lead": 0.1071,
+   "per_v1_logit": 0.1088,
+   "baron_buff": 1.6419,
+   "elder_buff": 0.8762,
+   "from 25": 0.176,
+   "from 35": 0.1749,
+   "siege_style_sum": 0.1043,
+   "net_kills_last_60s": -0.0883,
+   "open_lanes": 0.9233,
+   "lanes_ready_for_T3": 0.5194,
+   "enemy_inhibs_down": -0.0475,
+   "lane_just_opened": -0.1725,
+   "base_take_last_60s": -0.7046,
+   "own_base_under_attack": 0.9043,
+   "up_T3": 0.0764,
+   "up_inhib": -0.1015,
+   "up_nxt": 0.1507
+  },
+  "stage2": {
+   "T3": {
+    "intercept": 0.1568,
+    "per_alive_diff": -0.0824,
+    "per_10s_until_all_back": -0.1274
+   },
+   "inhib": {
+    "intercept": 0.0648,
+    "per_alive_diff": 0.0124,
+    "per_10s_until_all_back": 0.0152
+   },
+   "nxt": {
+    "intercept": -0.2216,
+    "per_alive_diff": 0.07,
+    "per_10s_until_all_back": 0.1123
+   }
+  }
+ }
+}

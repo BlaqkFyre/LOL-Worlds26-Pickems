@@ -1,0 +1,303 @@
+{
+ "source": "research/memory/m39_fight_follow_app.py (29 Nov 2026 AEST)",
+ "fights (kill side, all games)": 8011,
+ "research": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "fights covered by the hazard (all splits)": 1239,
+  "count": {
+   "all fights (port check form)": {
+    "intercept": -0.8528,
+    "phase 14-19": 0.0898,
+    "phase 20-24": -0.0187,
+    "phase 25-29": 0.0202,
+    "phase 30-34": 0.1407,
+    "phase 35+": 0.1154,
+    "per_1k_abs_lead": 0.0128,
+    "monster_up": 0.12,
+    "buff_up": 0.077,
+    "pace_style": 0.628,
+    "fight_last_minute": -0.3454,
+    "log1p_kills_last_2min": -0.0084,
+    "minute 0": -3.449,
+    "minute 1": -1.8528,
+    "minute 2": -0.5264,
+    "minute 3": -0.2288,
+    "minute 4": -0.3857,
+    "early 5-9": -0.1777
+   },
+   "kept fights": {
+    "intercept": -0.7948,
+    "phase 14-19": -0.0967,
+    "phase 20-24": -0.1991,
+    "phase 25-29": -0.2282,
+    "phase 30-34": -0.1604,
+    "phase 35+": -0.2224,
+    "per_1k_abs_lead": 0.0086,
+    "monster_up": 0.0789,
+    "buff_up": 0.0252,
+    "pace_style": 0.6364,
+    "fight_last_minute": -0.5742,
+    "log1p_kills_last_2min": 0.015,
+    "minute 0": -3.4983,
+    "minute 1": -1.9083,
+    "minute 2": -0.575,
+    "minute 3": -0.2529,
+    "minute 4": -0.4013,
+    "early 5-9": -0.1636
+   },
+   "fights taken out (train)": 797,
+   "fights (train)": 5136,
+   "held-out deviance on kept counts, test (refit | today's form fit on all fights)": [
+    0.64273,
+    0.65358
+   ],
+   "held-out deviance on kept counts, worlds (refit | today's form fit on all fights)": [
+    0.63121,
+    0.64716
+   ]
+  },
+  "kill side": {
+   "kills (fit)": 11223,
+   "steps": {
+    "intercept": 0.039,
+    "per_1k_gold_lead": 0.1043,
+    "per_v1_logit": 0.1347,
+    "baron": 0.1482,
+    "elder": 0.1378,
+    "alive_diff -3": -0.8715,
+    "alive_diff -2": -0.7961,
+    "alive_diff -1": -0.1083,
+    "alive_diff +1": 0.2161,
+    "alive_diff +2": 0.5271,
+    "alive_diff +3": 0.6072
+   },
+   "steps + fight edge": {
+    "intercept": 0.0391,
+    "per_1k_gold_lead": 0.1046,
+    "per_v1_logit": 0.1343,
+    "baron": 0.1482,
+    "elder": 0.1439,
+    "alive_diff -3": -0.9281,
+    "alive_diff -2": -0.8019,
+    "alive_diff -1": -0.1067,
+    "alive_diff +1": 0.2144,
+    "alive_diff +2": 0.5318,
+    "alive_diff +3": 0.6671,
+    "fight_edge 1": 0.014,
+    "fight_edge 2": -0.0525,
+    "fight_edge 3": -0.3065
+   },
+   "after": {
+    "kills": 3953,
+    "log loss per kill (steps | steps + fight edge)": [
+     0.62215,
+     0.62219
+    ],
+    "kills in fights starting with a dead edge: share to the side with more alive (real | steps | steps + fight edge)": [
+     0.656,
+     0.653,
+     0.65
+    ],
+    "kills in fights with a dead edge": 468
+   },
+   "worlds": {
+    "kills": 2449,
+    "log loss per kill (steps | steps + fight edge)": [
+     0.62285,
+     0.62263
+    ],
+    "kills in fights starting with a dead edge: share to the side with more alive (real | steps | steps + fight edge)": [
+     0.727,
+     0.688,
+     0.684
+    ],
+    "kills in fights with a dead edge": 253
+   }
+  }
+ },
+ "app": {
+  "deaths matched": [
+   17192,
+   17665
+  ],
+  "fights covered by the hazard (all splits)": 1239,
+  "count": {
+   "all fights (port check form)": {
+    "intercept": -0.8986,
+    "phase 14-19": 0.0991,
+    "phase 20-24": -0.0463,
+    "phase 25-29": -0.003,
+    "phase 30-34": 0.1219,
+    "phase 35+": 0.1118,
+    "per_1k_abs_lead": 0.0197,
+    "monster_up": 0.1588,
+    "buff_up": 0.1125,
+    "pace_style": 0.8908,
+    "fight_last_minute": -0.322,
+    "log1p_kills_last_2min": -0.0307,
+    "minute 0": -3.2338,
+    "minute 1": -1.9211,
+    "minute 2": -0.4482,
+    "minute 3": -0.2159,
+    "minute 4": -0.3638,
+    "early 5-9": -0.1885
+   },
+   "kept fights": {
+    "intercept": -0.8316,
+    "phase 14-19": -0.0798,
+    "phase 20-24": -0.2244,
+    "phase 25-29": -0.2299,
+    "phase 30-34": -0.1747,
+    "phase 35+": -0.2347,
+    "per_1k_abs_lead": 0.015,
+    "monster_up": 0.119,
+    "buff_up": 0.0581,
+    "pace_style": 0.9484,
+    "fight_last_minute": -0.5558,
+    "log1p_kills_last_2min": -0.022,
+    "minute 0": -3.2948,
+    "minute 1": -1.9847,
+    "minute 2": -0.5057,
+    "minute 3": -0.2444,
+    "minute 4": -0.384,
+    "early 5-9": -0.1776
+   },
+   "fights taken out (train)": 1239,
+   "fights (train)": 8021
+  },
+  "kill side": {
+   "kills (fit)": 17625,
+   "steps": {
+    "intercept": 0.0139,
+    "per_1k_gold_lead": 0.1067,
+    "per_v1_logit": 0.1628,
+    "baron": 0.1693,
+    "elder": 0.4417,
+    "alive_diff -3": -0.9867,
+    "alive_diff -2": -0.8057,
+    "alive_diff -1": -0.1051,
+    "alive_diff +1": 0.2179,
+    "alive_diff +2": 0.6367,
+    "alive_diff +3": 0.7015
+   },
+   "steps + fight edge": {
+    "intercept": 0.0139,
+    "per_1k_gold_lead": 0.1071,
+    "per_v1_logit": 0.1621,
+    "baron": 0.1699,
+    "elder": 0.4528,
+    "alive_diff -3": -1.0342,
+    "alive_diff -2": -0.8208,
+    "alive_diff -1": -0.1041,
+    "alive_diff +1": 0.2168,
+    "alive_diff +2": 0.6503,
+    "alive_diff +3": 0.7511,
+    "fight_edge 1": 0.0137,
+    "fight_edge 2": -0.1522,
+    "fight_edge 3": -0.2608
+   }
+  },
+  "hazard": {
+   "ridge": 0.3,
+   "slices (edge 1+)": 9419,
+   "fights started": 1232,
+   "coef": {
+    "intercept": -2.2411,
+    "minute 20-25": -0.8214,
+    "minute 25-30": -1.3226,
+    "minute 30-35": -1.6184,
+    "minute 35-999": -1.9056,
+    "per_1k_abs_lead": 0.0432,
+    "monster_up": 0.3477,
+    "buff_up": 0.3039,
+    "log1p_kills_last_2min": -1.0117,
+    "pace_style": 1.1466,
+    "edge 1": 0.041,
+    "edge 2": -0.0031,
+    "edge 3+": -0.0379,
+    "base 3 left": 0.0527,
+    "base 2 left": 0.5922,
+    "base 0-1 left": 1.1119,
+    "edge x 3 left": 0.0527,
+    "edge x 2 left": 0.5922,
+    "edge x 0-1 left": 1.1119,
+    "edge count x 0-1 left": 0.0491,
+    "per_10s_until_trailing_all_back": 0.9845
+   }
+  }
+ },
+ "port check": {
+  "count_early (largest difference)": 0.0,
+  "kill_side (largest difference)": 0.0,
+  "identical": true
+ },
+ "app block": {
+  "cutoff": "2026-11-10",
+  "source": "research/memory/m39_fight_follow_app.py, gol.gg timelines before 2026-11-10",
+  "slice_s": 10.0,
+  "gap_s": 20.0,
+  "from_s": 840,
+  "hazard": {
+   "intercept": -2.2411,
+   "minute 20-25": -0.8214,
+   "minute 25-30": -1.3226,
+   "minute 30-35": -1.6184,
+   "minute 35-999": -1.9056,
+   "per_1k_abs_lead": 0.0432,
+   "monster_up": 0.3477,
+   "buff_up": 0.3039,
+   "log1p_kills_last_2min": -1.0117,
+   "pace_style": 1.1466,
+   "edge 1": 0.041,
+   "edge 2": -0.0031,
+   "edge 3+": -0.0379,
+   "base 3 left": 0.0527,
+   "base 2 left": 0.5922,
+   "base 0-1 left": 1.1119,
+   "edge x 3 left": 0.0527,
+   "edge x 2 left": 0.5922,
+   "edge x 0-1 left": 1.1119,
+   "edge count x 0-1 left": 0.0491,
+   "per_10s_until_trailing_all_back": 0.9845
+  },
+  "count_early": {
+   "intercept": -0.8316,
+   "phase 14-19": -0.0798,
+   "phase 20-24": -0.2244,
+   "phase 25-29": -0.2299,
+   "phase 30-34": -0.1747,
+   "phase 35+": -0.2347,
+   "per_1k_abs_lead": 0.015,
+   "monster_up": 0.119,
+   "buff_up": 0.0581,
+   "pace_style": 0.9484,
+   "fight_last_minute": -0.5558,
+   "log1p_kills_last_2min": -0.022,
+   "minute 0": -3.2948,
+   "minute 1": -1.9847,
+   "minute 2": -0.5057,
+   "minute 3": -0.2444,
+   "minute 4": -0.384,
+   "early 5-9": -0.1776
+  },
+  "ks": {
+   "intercept": 0.0139,
+   "per_1k_gold_lead": 0.1071,
+   "per_v1_logit": 0.1621,
+   "baron": 0.1699,
+   "elder": 0.4528,
+   "alive_diff -3": -1.0342,
+   "alive_diff -2": -0.8208,
+   "alive_diff -1": -0.1041,
+   "alive_diff +1": 0.2168,
+   "alive_diff +2": 0.6503,
+   "alive_diff +3": 0.7511,
+   "fight_edge 1": 0.0137,
+   "fight_edge 2": -0.1522,
+   "fight_edge 3": -0.2608
+  }
+ }
+}

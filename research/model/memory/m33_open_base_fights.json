@@ -1,0 +1,288 @@
+{
+ "source": "research/memory/m33_open_base_fights.py (29 Nov 2026 AEST)",
+ "deaths matched": [
+  17192,
+  17665
+ ],
+ "fight-start reading": "structures left at the fight's start (m21 State.avail at t0); alive at the last kill",
+ "train": {
+  "games": 395,
+  "won fights": 4641,
+  "won fights with the base open per game": 1.215,
+  "by structures left": {
+   "0": {
+    "fights": 54,
+    "Nexus": 0.944,
+    "any base structure": 0.963,
+    "nothing": 0.037,
+    "ahead 3+": [
+     42,
+     1.0
+    ],
+    "ahead 1-2": [
+     12,
+     0.75
+    ]
+   },
+   "1": {
+    "fights": 70,
+    "Nexus": 0.843,
+    "any base structure": 0.886,
+    "nothing": 0.057,
+    "ahead 3+": [
+     47,
+     0.936
+    ],
+    "ahead 1-2": [
+     23,
+     0.652
+    ]
+   },
+   "2": {
+    "fights": 237,
+    "Nexus": 0.54,
+    "any base structure": 0.785,
+    "nothing": 0.143,
+    "ahead 3+": [
+     138,
+     0.87
+    ],
+    "ahead 1-2": [
+     94,
+     0.085
+    ],
+    "even or behind": [
+     5,
+     0.0
+    ]
+   },
+   "3": {
+    "fights": 119,
+    "Nexus": 0.294,
+    "any base structure": 0.681,
+    "nothing": 0.168,
+    "ahead 3+": [
+     57,
+     0.509
+    ],
+    "ahead 1-2": [
+     62,
+     0.097
+    ]
+   }
+  }
+ },
+ "test": {
+  "games": 151,
+  "won fights": 1626,
+  "won fights with the base open per game": 1.219,
+  "by structures left": {
+   "0": {
+    "fights": 29,
+    "Nexus": 0.931,
+    "any base structure": 0.931,
+    "nothing": 0.069,
+    "ahead 3+": [
+     22,
+     0.955
+    ],
+    "ahead 1-2": [
+     5,
+     1.0
+    ],
+    "even or behind": [
+     2,
+     0.5
+    ]
+   },
+   "1": {
+    "fights": 23,
+    "Nexus": 0.783,
+    "any base structure": 1.0,
+    "nothing": 0.0,
+    "ahead 3+": [
+     17,
+     0.941
+    ],
+    "ahead 1-2": [
+     6,
+     0.333
+    ]
+   },
+   "2": {
+    "fights": 94,
+    "Nexus": 0.585,
+    "any base structure": 0.819,
+    "nothing": 0.096,
+    "ahead 3+": [
+     56,
+     0.839
+    ],
+    "ahead 1-2": [
+     37,
+     0.216
+    ],
+    "even or behind": [
+     1,
+     0.0
+    ]
+   },
+   "3": {
+    "fights": 38,
+    "Nexus": 0.368,
+    "any base structure": 0.789,
+    "nothing": 0.158,
+    "ahead 3+": [
+     19,
+     0.526
+    ],
+    "ahead 1-2": [
+     19,
+     0.211
+    ]
+   }
+  }
+ },
+ "worlds": {
+  "games": 94,
+  "won fights": 974,
+  "won fights with the base open per game": 1.16,
+  "by structures left": {
+   "0": {
+    "fights": 13,
+    "Nexus": 1.0,
+    "any base structure": 1.0,
+    "nothing": 0.0,
+    "ahead 3+": [
+     10,
+     1.0
+    ],
+    "ahead 1-2": [
+     3,
+     1.0
+    ]
+   },
+   "1": {
+    "fights": 17,
+    "Nexus": 0.941,
+    "any base structure": 0.941,
+    "nothing": 0.059,
+    "ahead 3+": [
+     15,
+     1.0
+    ],
+    "ahead 1-2": [
+     2,
+     0.5
+    ]
+   },
+   "2": {
+    "fights": 52,
+    "Nexus": 0.577,
+    "any base structure": 0.827,
+    "nothing": 0.115,
+    "ahead 3+": [
+     34,
+     0.824
+    ],
+    "ahead 1-2": [
+     18,
+     0.111
+    ]
+   },
+   "3": {
+    "fights": 27,
+    "Nexus": 0.222,
+    "any base structure": 0.667,
+    "nothing": 0.0,
+    "ahead 3+": [
+     12,
+     0.5
+    ],
+    "ahead 1-2": [
+     13,
+     0.0
+    ],
+    "even or behind": [
+     2,
+     0.0
+    ]
+   }
+  }
+ },
+ "all": {
+  "games": 640,
+  "won fights": 7241,
+  "won fights with the base open per game": 1.208,
+  "by structures left": {
+   "0": {
+    "fights": 96,
+    "Nexus": 0.948,
+    "any base structure": 0.958,
+    "nothing": 0.042,
+    "ahead 3+": [
+     74,
+     0.986
+    ],
+    "ahead 1-2": [
+     20,
+     0.85
+    ],
+    "even or behind": [
+     2,
+     0.5
+    ]
+   },
+   "1": {
+    "fights": 110,
+    "Nexus": 0.845,
+    "any base structure": 0.918,
+    "nothing": 0.045,
+    "ahead 3+": [
+     79,
+     0.949
+    ],
+    "ahead 1-2": [
+     31,
+     0.581
+    ]
+   },
+   "2": {
+    "fights": 383,
+    "Nexus": 0.556,
+    "any base structure": 0.799,
+    "nothing": 0.128,
+    "ahead 3+": [
+     228,
+     0.855
+    ],
+    "ahead 1-2": [
+     149,
+     0.121
+    ],
+    "even or behind": [
+     6,
+     0.0
+    ]
+   },
+   "3": {
+    "fights": 184,
+    "Nexus": 0.299,
+    "any base structure": 0.701,
+    "nothing": 0.141,
+    "ahead 3+": [
+     88,
+     0.511
+    ],
+    "ahead 1-2": [
+     94,
+     0.106
+    ],
+    "even or behind": [
+     2,
+     0.0
+    ]
+   }
+  }
+ }
+}

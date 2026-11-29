@@ -1,0 +1,302 @@
+{
+ "source": "research/memory/m36_fight_starts.py (29 Nov 2026 AEST)",
+ "deaths matched": [
+  17192,
+  17665
+ ],
+ "games": 640,
+ "all": {
+  "dead edge 0, no lane open": {
+   "slices": 43124,
+   "fight starts per 10 s": 0.0775,
+   "ahead side wins (share of decided)": null,
+   "fights": 3344
+  },
+  "dead edge 0, 3 left": {
+   "slices": 2110,
+   "fight starts per 10 s": 0.0934,
+   "ahead side wins (share of decided)": null,
+   "fights": 197
+  },
+  "dead edge 0, 2 left": {
+   "slices": 3214,
+   "fight starts per 10 s": 0.0983,
+   "ahead side wins (share of decided)": null,
+   "fights": 316
+  },
+  "dead edge 0, 0-1 left": {
+   "slices": 493,
+   "fight starts per 10 s": 0.1744,
+   "ahead side wins (share of decided)": null,
+   "fights": 86
+  },
+  "dead edge 1, no lane open": {
+   "slices": 6150,
+   "fight starts per 10 s": 0.1276,
+   "ahead side wins (share of decided)": 0.754,
+   "fights": 785
+  },
+  "dead edge 1, 3 left": {
+   "slices": 208,
+   "fight starts per 10 s": 0.1298,
+   "ahead side wins (share of decided)": 0.852,
+   "fights": 27
+  },
+  "dead edge 1, 2 left": {
+   "slices": 468,
+   "fight starts per 10 s": 0.1517,
+   "ahead side wins (share of decided)": 0.844,
+   "fights": 71
+  },
+  "dead edge 1, 0-1 left": {
+   "slices": 64,
+   "fight starts per 10 s": 0.4219,
+   "ahead side wins (share of decided)": 0.846,
+   "fights": 27
+  },
+  "dead edge 2, no lane open": {
+   "slices": 1290,
+   "fight starts per 10 s": 0.0752,
+   "ahead side wins (share of decided)": 0.75,
+   "fights": 97
+  },
+  "dead edge 2, 3 left": {
+   "slices": 80,
+   "fight starts per 10 s": 0.0625,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 5
+  },
+  "dead edge 2, 2 left": {
+   "slices": 139,
+   "fight starts per 10 s": 0.295,
+   "ahead side wins (share of decided)": 0.917,
+   "fights": 41
+  },
+  "dead edge 2, 0-1 left": {
+   "slices": 52,
+   "fight starts per 10 s": 0.6154,
+   "ahead side wins (share of decided)": 0.828,
+   "fights": 32
+  },
+  "dead edge 3+, no lane open": {
+   "slices": 632,
+   "fight starts per 10 s": 0.0427,
+   "ahead side wins (share of decided)": 0.96,
+   "fights": 27
+  },
+  "dead edge 3+, 3 left": {
+   "slices": 78,
+   "fight starts per 10 s": 0.1154,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 9
+  },
+  "dead edge 3+, 2 left": {
+   "slices": 187,
+   "fight starts per 10 s": 0.4225,
+   "ahead side wins (share of decided)": 0.861,
+   "fights": 79
+  },
+  "dead edge 3+, 0-1 left": {
+   "slices": 71,
+   "fight starts per 10 s": 0.4507,
+   "ahead side wins (share of decided)": 0.852,
+   "fights": 32
+  }
+ },
+ "from 1 Sep": {
+  "dead edge 0, no lane open": {
+   "slices": 10471,
+   "fight starts per 10 s": 0.0727,
+   "ahead side wins (share of decided)": null,
+   "fights": 761
+  },
+  "dead edge 0, 3 left": {
+   "slices": 397,
+   "fight starts per 10 s": 0.0856,
+   "ahead side wins (share of decided)": null,
+   "fights": 34
+  },
+  "dead edge 0, 2 left": {
+   "slices": 763,
+   "fight starts per 10 s": 0.1009,
+   "ahead side wins (share of decided)": null,
+   "fights": 77
+  },
+  "dead edge 0, 0-1 left": {
+   "slices": 106,
+   "fight starts per 10 s": 0.2075,
+   "ahead side wins (share of decided)": null,
+   "fights": 22
+  },
+  "dead edge 1, no lane open": {
+   "slices": 1385,
+   "fight starts per 10 s": 0.1235,
+   "ahead side wins (share of decided)": 0.769,
+   "fights": 171
+  },
+  "dead edge 1, 3 left": {
+   "slices": 39,
+   "fight starts per 10 s": 0.3077,
+   "ahead side wins (share of decided)": 0.667,
+   "fights": 12
+  },
+  "dead edge 1, 2 left": {
+   "slices": 119,
+   "fight starts per 10 s": 0.1345,
+   "ahead side wins (share of decided)": 0.846,
+   "fights": 16
+  },
+  "dead edge 1, 0-1 left": {
+   "slices": 23,
+   "fight starts per 10 s": 0.3043,
+   "ahead side wins (share of decided)": 0.857,
+   "fights": 7
+  },
+  "dead edge 2, no lane open": {
+   "slices": 292,
+   "fight starts per 10 s": 0.0719,
+   "ahead side wins (share of decided)": 0.778,
+   "fights": 21
+  },
+  "dead edge 2, 3 left": {
+   "slices": 12,
+   "fight starts per 10 s": 0.0,
+   "ahead side wins (share of decided)": null,
+   "fights": 0
+  },
+  "dead edge 2, 2 left": {
+   "slices": 29,
+   "fight starts per 10 s": 0.2759,
+   "ahead side wins (share of decided)": 0.875,
+   "fights": 8
+  },
+  "dead edge 2, 0-1 left": {
+   "slices": 11,
+   "fight starts per 10 s": 0.9091,
+   "ahead side wins (share of decided)": 0.9,
+   "fights": 10
+  },
+  "dead edge 3+, no lane open": {
+   "slices": 171,
+   "fight starts per 10 s": 0.0468,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 8
+  },
+  "dead edge 3+, 3 left": {
+   "slices": 23,
+   "fight starts per 10 s": 0.087,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 2
+  },
+  "dead edge 3+, 2 left": {
+   "slices": 40,
+   "fight starts per 10 s": 0.5,
+   "ahead side wins (share of decided)": 0.95,
+   "fights": 20
+  },
+  "dead edge 3+, 0-1 left": {
+   "slices": 9,
+   "fight starts per 10 s": 0.4444,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 4
+  }
+ },
+ "Worlds": {
+  "dead edge 0, no lane open": {
+   "slices": 6734,
+   "fight starts per 10 s": 0.0701,
+   "ahead side wins (share of decided)": null,
+   "fights": 472
+  },
+  "dead edge 0, 3 left": {
+   "slices": 478,
+   "fight starts per 10 s": 0.0732,
+   "ahead side wins (share of decided)": null,
+   "fights": 35
+  },
+  "dead edge 0, 2 left": {
+   "slices": 413,
+   "fight starts per 10 s": 0.1017,
+   "ahead side wins (share of decided)": null,
+   "fights": 42
+  },
+  "dead edge 0, 0-1 left": {
+   "slices": 42,
+   "fight starts per 10 s": 0.2381,
+   "ahead side wins (share of decided)": null,
+   "fights": 10
+  },
+  "dead edge 1, no lane open": {
+   "slices": 848,
+   "fight starts per 10 s": 0.1238,
+   "ahead side wins (share of decided)": 0.726,
+   "fights": 105
+  },
+  "dead edge 1, 3 left": {
+   "slices": 34,
+   "fight starts per 10 s": 0.0588,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 2
+  },
+  "dead edge 1, 2 left": {
+   "slices": 55,
+   "fight starts per 10 s": 0.1455,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 8
+  },
+  "dead edge 1, 0-1 left": {
+   "slices": 9,
+   "fight starts per 10 s": 0.6667,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 6
+  },
+  "dead edge 2, no lane open": {
+   "slices": 185,
+   "fight starts per 10 s": 0.0432,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 8
+  },
+  "dead edge 2, 3 left": {
+   "slices": 10,
+   "fight starts per 10 s": 0.0,
+   "ahead side wins (share of decided)": null,
+   "fights": 0
+  },
+  "dead edge 2, 2 left": {
+   "slices": 30,
+   "fight starts per 10 s": 0.3333,
+   "ahead side wins (share of decided)": 0.9,
+   "fights": 10
+  },
+  "dead edge 2, 0-1 left": {
+   "slices": 6,
+   "fight starts per 10 s": 0.1667,
+   "ahead side wins (share of decided)": null,
+   "fights": 1
+  },
+  "dead edge 3+, no lane open": {
+   "slices": 96,
+   "fight starts per 10 s": 0.0312,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 3
+  },
+  "dead edge 3+, 3 left": {
+   "slices": 13,
+   "fight starts per 10 s": 0.1538,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 2
+  },
+  "dead edge 3+, 2 left": {
+   "slices": 33,
+   "fight starts per 10 s": 0.3333,
+   "ahead side wins (share of decided)": 0.714,
+   "fights": 11
+  },
+  "dead edge 3+, 0-1 left": {
+   "slices": 7,
+   "fight starts per 10 s": 0.2857,
+   "ahead side wins (share of decided)": 1.0,
+   "fights": 2
+  }
+ }
+}

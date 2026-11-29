@@ -1,0 +1,705 @@
+{
+ "source": "research/memory/m28_base_state_measure.py (29 Nov 2026 AEST)",
+ "deaths matched": [
+  17192,
+  17665
+ ],
+ "real": {
+  "train": {
+   "games": 395,
+   "length min (10/25/50/75/90%)": [
+    26.3,
+    28.9,
+    32.2,
+    35.9,
+    39.7
+   ],
+   "45+ min": 0.023,
+   "per game (both sides)": {
+    "T3": 1.742,
+    "inhib": 1.681,
+    "nxt": 2.03
+   },
+   "loser opens a lane back (share of games)": 0.035,
+   "winner's first T3 to the Nexus s": [
+    23.0,
+    30.8,
+    74.5,
+    228.5,
+    354.0
+   ],
+   "first inhibitor to the Nexus s": [
+    19.0,
+    23.0,
+    38.5,
+    165.2,
+    324.2
+   ],
+   "base takes per game by path": {
+    "window": 5.413,
+    "start": 0.468,
+    "chain": 0.387,
+    "other": 0.147
+   },
+   "base takes per game by kind and path": {
+    "T3": {
+     "window": 1.329,
+     "start": 0.319,
+     "chain": 0.003,
+     "other": 0.091
+    },
+    "inhib": {
+     "window": 1.359,
+     "start": 0.071,
+     "chain": 0.251,
+     "other": 0.0
+    },
+    "nxt": {
+     "window": 1.856,
+     "start": 0.078,
+     "chain": 0.096,
+     "other": 0.0
+    },
+    "nexus": {
+     "window": 0.868,
+     "start": 0.0,
+     "chain": 0.038,
+     "other": 0.056
+    }
+   },
+   "window: takes, enemies alive 0-5 (share)": [
+    2138,
+    [
+     0.219,
+     0.252,
+     0.191,
+     0.123,
+     0.122,
+     0.092
+    ]
+   ],
+   "window: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.006,
+    0.052,
+    0.245,
+    0.697
+   ],
+   "window: all 10 alive (share)": 0.091,
+   "window: alive edge own - enemy (mean)": 2.682,
+   "start: takes, enemies alive 0-5 (share)": [
+    185,
+    [
+     0.011,
+     0.022,
+     0.043,
+     0.086,
+     0.162,
+     0.676
+    ]
+   ],
+   "start: own alive 0-5 (share)": [
+    0.0,
+    0.038,
+    0.038,
+    0.124,
+    0.216,
+    0.584
+   ],
+   "start: all 10 alive (share)": 0.519,
+   "start: alive edge own - enemy (mean)": -0.124,
+   "chain: takes, enemies alive 0-5 (share)": [
+    153,
+    [
+     0.0,
+     0.033,
+     0.059,
+     0.105,
+     0.17,
+     0.634
+    ]
+   ],
+   "chain: own alive 0-5 (share)": [
+    0.0,
+    0.02,
+    0.039,
+    0.124,
+    0.229,
+    0.588
+   ],
+   "chain: all 10 alive (share)": 0.575,
+   "chain: alive edge own - enemy (mean)": 0.013,
+   "other: takes, enemies alive 0-5 (share)": [
+    58,
+    [
+     0.017,
+     0.0,
+     0.103,
+     0.138,
+     0.172,
+     0.569
+    ]
+   ],
+   "other: own alive 0-5 (share)": [
+    0.0,
+    0.017,
+    0.121,
+    0.086,
+    0.293,
+    0.483
+   ],
+   "other: all 10 alive (share)": 0.466,
+   "other: alive edge own - enemy (mean)": -0.052,
+   "outside (start + chain + other): takes, enemies alive 0-5 (share)": [
+    396,
+    [
+     0.008,
+     0.023,
+     0.058,
+     0.101,
+     0.167,
+     0.644
+    ]
+   ],
+   "outside (start + chain + other): own alive 0-5 (share)": [
+    0.0,
+    0.028,
+    0.051,
+    0.119,
+    0.232,
+    0.571
+   ],
+   "outside (start + chain + other): all 10 alive (share)": 0.533,
+   "outside (start + chain + other): alive edge own - enemy (mean)": -0.061,
+   "Nexus by path (count)": {
+    "window": 343,
+    "start": 0,
+    "chain": 15,
+    "other": 22
+   }
+  },
+  "test": {
+   "games": 151,
+   "length min (10/25/50/75/90%)": [
+    26.5,
+    28.6,
+    31.8,
+    35.5,
+    40.9
+   ],
+   "45+ min": 0.033,
+   "per game (both sides)": {
+    "T3": 1.748,
+    "inhib": 1.669,
+    "nxt": 2.046
+   },
+   "loser opens a lane back (share of games)": 0.026,
+   "winner's first T3 to the Nexus s": [
+    22.0,
+    26.0,
+    62.0,
+    182.0,
+    312.8
+   ],
+   "first inhibitor to the Nexus s": [
+    19.0,
+    21.0,
+    44.0,
+    161.0,
+    305.6
+   ],
+   "base takes per game by path": {
+    "window": 5.437,
+    "start": 0.53,
+    "chain": 0.344,
+    "other": 0.139
+   },
+   "base takes per game by kind and path": {
+    "T3": {
+     "window": 1.245,
+     "start": 0.397,
+     "chain": 0.0,
+     "other": 0.106
+    },
+    "inhib": {
+     "window": 1.344,
+     "start": 0.053,
+     "chain": 0.272,
+     "other": 0.0
+    },
+    "nxt": {
+     "window": 1.914,
+     "start": 0.079,
+     "chain": 0.053,
+     "other": 0.0
+    },
+    "nexus": {
+     "window": 0.934,
+     "start": 0.0,
+     "chain": 0.02,
+     "other": 0.033
+    }
+   },
+   "window: takes, enemies alive 0-5 (share)": [
+    821,
+    [
+     0.262,
+     0.244,
+     0.168,
+     0.123,
+     0.119,
+     0.084
+    ]
+   ],
+   "window: own alive 0-5 (share)": [
+    0.0,
+    0.001,
+    0.007,
+    0.048,
+    0.177,
+    0.767
+   ],
+   "window: all 10 alive (share)": 0.084,
+   "window: alive edge own - enemy (mean)": 2.855,
+   "start: takes, enemies alive 0-5 (share)": [
+    80,
+    [
+     0.0,
+     0.013,
+     0.013,
+     0.062,
+     0.15,
+     0.762
+    ]
+   ],
+   "start: own alive 0-5 (share)": [
+    0.025,
+    0.013,
+    0.013,
+    0.087,
+    0.237,
+    0.625
+   ],
+   "start: all 10 alive (share)": 0.625,
+   "start: alive edge own - enemy (mean)": -0.263,
+   "chain: takes, enemies alive 0-5 (share)": [
+    52,
+    [
+     0.0,
+     0.019,
+     0.0,
+     0.058,
+     0.135,
+     0.788
+    ]
+   ],
+   "chain: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.0,
+    0.077,
+    0.154,
+    0.769
+   ],
+   "chain: all 10 alive (share)": 0.769,
+   "chain: alive edge own - enemy (mean)": 0.019,
+   "other: takes, enemies alive 0-5 (share)": [
+    21,
+    [
+     0.0,
+     0.048,
+     0.095,
+     0.19,
+     0.143,
+     0.524
+    ]
+   ],
+   "other: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.048,
+    0.048,
+    0.381,
+    0.524
+   ],
+   "other: all 10 alive (share)": 0.524,
+   "other: alive edge own - enemy (mean)": 0.381,
+   "outside (start + chain + other): takes, enemies alive 0-5 (share)": [
+    153,
+    [
+     0.0,
+     0.02,
+     0.02,
+     0.078,
+     0.144,
+     0.739
+    ]
+   ],
+   "outside (start + chain + other): own alive 0-5 (share)": [
+    0.013,
+    0.007,
+    0.013,
+    0.078,
+    0.229,
+    0.66
+   ],
+   "outside (start + chain + other): all 10 alive (share)": 0.66,
+   "outside (start + chain + other): alive edge own - enemy (mean)": -0.078,
+   "Nexus by path (count)": {
+    "window": 141,
+    "start": 0,
+    "chain": 3,
+    "other": 5
+   }
+  },
+  "worlds": {
+   "games": 94,
+   "length min (10/25/50/75/90%)": [
+    26.6,
+    28.6,
+    33.1,
+    37.0,
+    40.0
+   ],
+   "45+ min": 0.043,
+   "per game (both sides)": {
+    "T3": 1.585,
+    "inhib": 1.511,
+    "nxt": 2.011
+   },
+   "loser opens a lane back (share of games)": 0.032,
+   "winner's first T3 to the Nexus s": [
+    22.0,
+    29.0,
+    61.0,
+    174.5,
+    424.0
+   ],
+   "first inhibitor to the Nexus s": [
+    18.0,
+    22.0,
+    37.0,
+    132.0,
+    215.0
+   ],
+   "base takes per game by path": {
+    "window": 5.298,
+    "start": 0.426,
+    "chain": 0.266,
+    "other": 0.085
+   },
+   "base takes per game by kind and path": {
+    "T3": {
+     "window": 1.266,
+     "start": 0.277,
+     "chain": 0.0,
+     "other": 0.043
+    },
+    "inhib": {
+     "window": 1.287,
+     "start": 0.074,
+     "chain": 0.149,
+     "other": 0.0
+    },
+    "nxt": {
+     "window": 1.862,
+     "start": 0.074,
+     "chain": 0.074,
+     "other": 0.0
+    },
+    "nexus": {
+     "window": 0.883,
+     "start": 0.0,
+     "chain": 0.043,
+     "other": 0.043
+    }
+   },
+   "window: takes, enemies alive 0-5 (share)": [
+    498,
+    [
+     0.175,
+     0.257,
+     0.217,
+     0.141,
+     0.122,
+     0.088
+    ]
+   ],
+   "window: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.002,
+    0.022,
+    0.203,
+    0.773
+   ],
+   "window: all 10 alive (share)": 0.088,
+   "window: alive edge own - enemy (mean)": 2.703,
+   "start: takes, enemies alive 0-5 (share)": [
+    40,
+    [
+     0.025,
+     0.025,
+     0.05,
+     0.0,
+     0.15,
+     0.75
+    ]
+   ],
+   "start: own alive 0-5 (share)": [
+    0.025,
+    0.025,
+    0.025,
+    0.05,
+    0.175,
+    0.7
+   ],
+   "start: all 10 alive (share)": 0.675,
+   "start: alive edge own - enemy (mean)": -0.05,
+   "chain: takes, enemies alive 0-5 (share)": [
+    25,
+    [
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.32,
+     0.52
+    ]
+   ],
+   "chain: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.04,
+    0.04,
+    0.32,
+    0.6
+   ],
+   "chain: all 10 alive (share)": 0.52,
+   "chain: alive edge own - enemy (mean)": 0.36,
+   "other: takes, enemies alive 0-5 (share)": [
+    8,
+    [
+     0.0,
+     0.0,
+     0.125,
+     0.125,
+     0.125,
+     0.625
+    ]
+   ],
+   "other: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.625,
+    0.375
+   ],
+   "other: all 10 alive (share)": 0.375,
+   "other: alive edge own - enemy (mean)": 0.125,
+   "outside (start + chain + other): takes, enemies alive 0-5 (share)": [
+    73,
+    [
+     0.027,
+     0.027,
+     0.055,
+     0.027,
+     0.205,
+     0.658
+    ]
+   ],
+   "outside (start + chain + other): own alive 0-5 (share)": [
+    0.014,
+    0.014,
+    0.027,
+    0.041,
+    0.274,
+    0.63
+   ],
+   "outside (start + chain + other): all 10 alive (share)": 0.589,
+   "outside (start + chain + other): alive edge own - enemy (mean)": 0.11,
+   "Nexus by path (count)": {
+    "window": 83,
+    "start": 0,
+    "chain": 4,
+    "other": 4
+   }
+  },
+  "all": {
+   "games": 640,
+   "length min (10/25/50/75/90%)": [
+    26.4,
+    28.8,
+    32.2,
+    35.9,
+    39.9
+   ],
+   "45+ min": 0.028,
+   "per game (both sides)": {
+    "T3": 1.72,
+    "inhib": 1.653,
+    "nxt": 2.031
+   },
+   "loser opens a lane back (share of games)": 0.033,
+   "winner's first T3 to the Nexus s": [
+    22.9,
+    30.0,
+    68.0,
+    209.0,
+    360.9
+   ],
+   "first inhibitor to the Nexus s": [
+    19.0,
+    22.0,
+    40.0,
+    156.2,
+    307.2
+   ],
+   "base takes per game by path": {
+    "window": 5.402,
+    "start": 0.477,
+    "chain": 0.359,
+    "other": 0.136
+   },
+   "base takes per game by kind and path": {
+    "T3": {
+     "window": 1.3,
+     "start": 0.331,
+     "chain": 0.002,
+     "other": 0.087
+    },
+    "inhib": {
+     "window": 1.345,
+     "start": 0.067,
+     "chain": 0.241,
+     "other": 0.0
+    },
+    "nxt": {
+     "window": 1.87,
+     "start": 0.078,
+     "chain": 0.083,
+     "other": 0.0
+    },
+    "nexus": {
+     "window": 0.886,
+     "start": 0.0,
+     "chain": 0.034,
+     "other": 0.048
+    }
+   },
+   "window: takes, enemies alive 0-5 (share)": [
+    3457,
+    [
+     0.223,
+     0.251,
+     0.189,
+     0.125,
+     0.121,
+     0.09
+    ]
+   ],
+   "window: own alive 0-5 (share)": [
+    0.0,
+    0.0,
+    0.006,
+    0.047,
+    0.222,
+    0.725
+   ],
+   "window: all 10 alive (share)": 0.089,
+   "window: alive edge own - enemy (mean)": 2.726,
+   "start: takes, enemies alive 0-5 (share)": [
+    305,
+    [
+     0.01,
+     0.02,
+     0.036,
+     0.069,
+     0.157,
+     0.708
+    ]
+   ],
+   "start: own alive 0-5 (share)": [
+    0.01,
+    0.03,
+    0.03,
+    0.105,
+    0.216,
+    0.61
+   ],
+   "start: all 10 alive (share)": 0.567,
+   "start: alive edge own - enemy (mean)": -0.151,
+   "chain: takes, enemies alive 0-5 (share)": [
+    230,
+    [
+     0.004,
+     0.03,
+     0.043,
+     0.087,
+     0.178,
+     0.657
+    ]
+   ],
+   "chain: own alive 0-5 (share)": [
+    0.0,
+    0.013,
+    0.03,
+    0.104,
+    0.222,
+    0.63
+   ],
+   "chain: all 10 alive (share)": 0.613,
+   "chain: alive edge own - enemy (mean)": 0.052,
+   "other: takes, enemies alive 0-5 (share)": [
+    87,
+    [
+     0.011,
+     0.011,
+     0.103,
+     0.149,
+     0.161,
+     0.563
+    ]
+   ],
+   "other: own alive 0-5 (share)": [
+    0.0,
+    0.011,
+    0.092,
+    0.069,
+    0.345,
+    0.483
+   ],
+   "other: all 10 alive (share)": 0.471,
+   "other: alive edge own - enemy (mean)": 0.069,
+   "outside (start + chain + other): takes, enemies alive 0-5 (share)": [
+    622,
+    [
+     0.008,
+     0.023,
+     0.048,
+     0.087,
+     0.166,
+     0.669
+    ]
+   ],
+   "outside (start + chain + other): own alive 0-5 (share)": [
+    0.005,
+    0.021,
+    0.039,
+    0.1,
+    0.236,
+    0.6
+   ],
+   "outside (start + chain + other): all 10 alive (share)": 0.571,
+   "outside (start + chain + other): alive edge own - enemy (mean)": -0.045,
+   "Nexus by path (count)": {
+    "window": 567,
+    "start": 0,
+    "chain": 22,
+    "other": 31
+   }
+  }
+ }
+}

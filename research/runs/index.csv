@@ -88,3 +88,13 @@ run,name,status,seconds,script,git_commit,uncommitted_edits,outputs
 20261128T084832Z_memory_joint_window.json,memory_joint_window,ok,504.4,research/memory/m24_joint_window.py,e2f5804,True,research/model/memory/m24_joint_window.json
 20261128T091015Z_memory_joint_replay.json,memory_joint_replay,ok,984.4,research/memory/m25_joint_replay.py,e2f5804,True,research/model/memory/m25_joint_replay.json
 20261128T093804Z_memory_outside_tables.json,memory_outside_tables,ok,917.7,research/memory/m26_outside_tables.py,e2f5804,True,research/model/memory/m26_outside_tables.json
+20261128T193058Z_memory_base_state_measure.json,memory_base_state_measure,ok,429.0,research/memory/m28_base_state_measure.py,f98982e,True,research/model/memory/m28_base_state_measure.json
+20261128T195252Z_memory_base_state.json,memory_base_state,ok,887.6,research/memory/m29_base_state.py,f98982e,True,research/model/memory/m29_base_state.json
+20261128T204900Z_memory_tower_window.json,memory_tower_window,ok,877.6,research/memory/m31_tower_window.py,f98982e,True,research/model/memory/m31_tower_window.json
+20261128T210437Z_memory_open_base_fights.json,memory_open_base_fights,ok,434.7,research/memory/m33_open_base_fights.py,f98982e,True,research/model/memory/m33_open_base_fights.json
+20261128T214051Z_memory_window_inputs.json,memory_window_inputs,ok,418.1,research/memory/m34_window_inputs.py,f98982e,True,research/model/memory/m34_window_inputs.json
+20261128T220354Z_memory_window_refit.json,memory_window_refit,ok,1195.0,research/memory/m35_window_refit.py,f98982e,True,research/model/memory/m35_window_refit.json
+20261128T225303Z_memory_fight_starts.json,memory_fight_starts,ok,420.3,research/memory/m36_fight_starts.py,f98982e,True,research/model/memory/m36_fight_starts.json
+20261129T024544Z_memory_fight_follow.json,memory_fight_follow,failed,467.1,research/memory/m37_fight_follow.py,f98982e,True,
+20261129T025706Z_memory_fight_follow.json,memory_fight_follow,ok,631.9,research/memory/m37_fight_follow.py,f98982e,True,research/model/memory/m37_fight_follow.json
+20261129T033617Z_memory_fight_follow_app.json,memory_fight_follow_app,ok,925.6,research/memory/m39_fight_follow_app.py,f98982e,True,research/model/memory/m39_fight_follow_app.json

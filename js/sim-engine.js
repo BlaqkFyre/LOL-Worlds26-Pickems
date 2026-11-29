@@ -212,7 +212,7 @@ class Sim {
       if(d >= cur){ cur = d; curK = kind; curS = side; }
       return d; };
     /* game memory: who is dead until when (official timer from each role's level at that time); the last fight's winner */
-    const respawn = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];
+    const respawn = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], DI = [];   /* DI: every death as [side, time, respawn] (follow-up fights read who is dead at a second) */
     const levelAt = (i, t) => { const c = MT.role_xp[ROLES[i]];
       const xp = t <= 1500 ? (t <= 600 ? c[0] * t / 600 : t <= 900 ? c[0] + (c[1] - c[0]) * (t - 600) / 300 : t <= 1200 ? c[1] + (c[2] - c[1]) * (t - 900) / 300 : c[2] + (c[3] - c[2]) * (t - 1200) / 300)
         : Math.min(MT.level_xp[17], c[3] + (c[3] - c[2]) / 300 * (t - 1500));
@@ -226,7 +226,7 @@ class Sim {
        first kill) and having died. cal.kill_credit = "off" plays v51 exactly (for replay checks). */
     const KC2 = (FPon && MT && g0(cal, "kill_credit", "v2") === "v2") ? this.credit2() : null;
     const SZN = ["1", "2", "3-4", "5-6", "7+"], szOf = n_ => n_ === 1 ? 0 : n_ === 2 ? 1 : n_ <= 4 ? 2 : n_ <= 6 ? 3 : 4;
-    const aliveStep = d_ => { const c = Math.max(-3, Math.min(3, d_)); return c === 0 ? 0 : KC2.ks["alive_diff " + (c > 0 ? "+" : "") + c]; };
+    const aliveStep = d_ => { const c = Math.max(-3, Math.min(3, d_)); return c === 0 ? 0 : (FF ? FF.ks : KC2.ks)["alive_diff " + (c > 0 ? "+" : "") + c]; };   /* follow-up fights v1: refitted with the fight edge */
     /* the game's first dragon has its own fitted taker (opt-in, 13 Nov; research/sim4/s4_firstdragon.py) */
     const FDT = (g0(cal, "first_dragon_taker", "off") === "on" && P.taker_first_dragon) ? P.taker_first_dragon[TIM ? "timing" : "side"] : null;
     const farm = [0, 0, 0, 0, 0], gold = [0, 0, 0, 0, 0];
@@ -319,6 +319,27 @@ class Sim {
       for(let mm = Math.floor(tf / 60); mm <= Math.floor(Math.max(ta, t1) / 60); mm++){ winM[w].add(mm); winAny.add(mm); }
       if(SR) spans[w].push([tf, Math.max(ta, t1)]);
       if(rec){ rec.took = took; windows.push(rec); } };
+    /* follow-up fights v1 (29 Nov, v57; research/memory/fight-start-plan.md, fitted by research/memory/m39_fight_follow_app.py, tables
+       SIM_TABLES.follow; on by default, Luke: new versions go into the app switched on). Every 10 s slice from minute 14, at least 20 s
+       after the last kill, with one side more players dead: a fitted chance that a fight starts in it (today's count inputs + the dead
+       edge, the ahead side's structures left, seconds until the trailing side is all back), run by this minute's fight code. Today's
+       count stays as it is, and today's fights that start in such a slice are dropped (the slices are the hazard's).
+       Who wins each kill also reads the fight's dead edge at its start, fitted together with kill credit's alive steps.
+       cal.fight_follow = "off" plays v56 exactly. Needs game memory, kill credit v2 and opening v2. */
+    const FF = (MT && KC2 && OPN && g0(cal, "fight_follow", "v1") === "v1" && window.SIM_TABLES.follow) ? window.SIM_TABLES.follow : null;
+    const deadAt = (x, t) => DI.filter(d => d[0] === x && d[1] <= t && t < d[2]);
+    const lastKill = t => killLog.reduce((a, e) => e[0] < t ? Math.max(a, e[0]) : a, -1e9);   /* the last kill before t (fights placed later in the minute don't count) */
+    const fuState = t => { const db = deadAt(0, t).length, dr = deadAt(1, t).length, e = Math.abs(db - dr); if(!e) return null;
+      const ah = db < dr ? 0 : 1, L = fwAvail(ah, t)[1], back = deadAt(1 - ah, t).map(d => d[2] - t);
+      return {e: Math.min(e, 3), bs: L == null ? "none" : L === 3 ? "3" : L === 2 ? "2" : "01", back: back.length ? Math.max(...back) : 0}; };
+    const fuX = (t, st) => { const C = FF.hazard, mm = t / 60, e = st.e, B3 = st.bs === "3", B2 = st.bs === "2", B01 = st.bs === "01";
+      const monUp = (nxt.dragon != null && nxt.dragon <= t) || (nxt.baron != null && nxt.baron <= t), buffUp = baronUntil[0] > t || baronUntil[1] > t || elderUntil[0] > t || elderUntil[1] > t;
+      const k2 = killLog.filter(e_ => e_[0] >= t - 120 && e_[0] < t).length;
+      return C.intercept + C["minute 20-25"] * (mm >= 20 && mm < 25) + C["minute 25-30"] * (mm >= 25 && mm < 30) + C["minute 30-35"] * (mm >= 30 && mm < 35) + C["minute 35-999"] * (mm >= 35)
+        + C.per_1k_abs_lead * Math.min(Math.abs(gd) / 1000, 15) + C.monster_up * monUp + C.buff_up * buffUp + C.log1p_kills_last_2min * Math.log1p(k2) + C.pace_style * pace_s
+        + C["edge 1"] * (e === 1) + C["edge 2"] * (e === 2) + C["edge 3+"] * (e === 3) + C["base 3 left"] * B3 + C["base 2 left"] * B2 + C["base 0-1 left"] * B01
+        + C["edge x 3 left"] * B3 + C["edge x 2 left"] * B2 + C["edge x 0-1 left"] * B01 + C["edge count x 0-1 left"] * e * B01 + C.per_10s_until_trailing_all_back * st.back / 10; };
+    const fuCovered = t => !!FF && t >= FF.from_s && t - lastKill(t) >= FF.gap_s && fuState(t) != null;
 
     for(m = 0; m <= cal.max_min; m++){
       const t0 = 60 * m;
@@ -353,7 +374,11 @@ class Sim {
           + (m < 5 ? cc["minute " + m] : m < 10 ? cc["early 5-9"] : 0)); }
       const nf = TYPED ? rng.poisson(lam) : this.count(rng, lam, "fights", m);
       prevNet = net; net = 0; const fought = nf > 0 ? 1 : 0; prevNf = nf;
-      for(let f = 0; f < nf; f++){
+      /* follow-up fights v1: after this minute's fights, each 10 s slice from the last one read draws a follow-up fight (at a uniform second in it) */
+      let fuT = t0; const fuNext = () => { for(let t = Math.max(fuT, t0); t + FF.slice_s <= t0 + 60; t += FF.slice_s){ fuT = t + FF.slice_s;
+          if(t < FF.from_s || winner != null || t - lastKill(t) < FF.gap_s) continue; const st = fuState(t); if(!st) continue;
+          if(rng.random() < sig(fuX(t, st))) return t + rng.uniform(0, FF.slice_s); } return null; };
+      for(let f = 0; ; f++){ let FUT = null; if(f >= nf){ if(!FF) break; FUT = fuNext(); if(FUT == null) break; }
         let sizes, pr, ftype = null; const fk = [0, 0];
         if(TYPED){ const TC = (EKC && FTc.type_early) ? FTc.type_early.coef : FTc.type.coef;
           const zt = [0, ...["skirmish", "teamfight"].map(t => { const tc = TC[t];
@@ -362,19 +387,23 @@ class Sim {
           ftype = rng.pick(["small", "skirmish", "teamfight"], pt);
           [sizes, pr] = table(EKC && m < 14 && FTc.size_table_early ? FTc.size_table_early[ftype][m < 5 ? "0-4" : m < 10 ? "5-9" : "10-13"] : FTc.size_table[ftype][FPH(m)]);
         } else [sizes, pr] = this.fsize[FPH(m)];
-        const n = rng.pick(sizes, pr), ks = KC2 ? KC2.ks : KSC;
+        const n = rng.pick(sizes, pr), ks = KC2 ? (FF ? FF.ks : KC2.ks) : KSC;
         /* v2: the same terms (refitted) plus players alive at each kill, so the fight-level part is kept as a log-odds and the alive step
            is added kill by kill; the same single noise draw as v51 */
         const lin = ks.intercept + ks.per_1k_gold_lead * gd / 1000 + ks.per_v1_logit * z + ks.baron * bdir + ks.elder * edir
           + g0(ks, "skirmish_style_early", 0) * skirm_d * (m < 15 ? 1 : 0) + rng.normal(0, cal.fight_eps), p = sig(lin);
-        const tf = at(OPN && m < 5 && OPN.start_q[m] ? t0 + quant(OPN.start_q[m], rng.random()) : t0 + rng.uniform(0, 55), "kill", null), dead = [new Set(), new Set()], inv = [new Set(), new Set()], lanesIn = new Set();
+        const tfr = FUT != null ? FUT : (OPN && m < 5 && OPN.start_q[m] ? t0 + quant(OPN.start_q[m], rng.random()) : t0 + rng.uniform(0, 55));
+        if(FUT == null && fuCovered(tfr)) continue;   /* follow-up fights v1: that slice is the follow-up chance's */
+        const tf = at(tfr, "kill", null), dead = [new Set(), new Set()], inv = [new Set(), new Set()], lanesIn = new Set();
         const diedIn = [new Set(), new Set()]; let sideA = -1;  /* v2: players killed in this fight; the side of its first kill */
         /* game memory: players still waiting to respawn can't be in this fight; kills in a fight come real kill gaps apart */
         if(MT) for(const s_ of [0, 1]) for(let i = 0; i < 5; i++) if(respawn[s_][i] > tf) dead[s_].add(i);
+        /* follow-up fights v1: the fight's dead edge at its start (blue minus red alive), in each kill's side log-odds */
+        const feT = FF ? (fe => fe === 0 ? 0 : Math.sign(fe) * FF.ks["fight_edge " + Math.abs(fe)])(clamp(dead[1].size - dead[0].size, -3, 3)) : 0;
         let kT = tf, lastKT = tf; const killT = j => !MT ? tf + 3 * j : j === 0 ? tf : (kT += quant(MT.kill_gap, rng.random()));
         let part = null;
         for(let j = 0; j < n; j++){
-          const pk = KC2 ? sig(lin + aliveStep((5 - dead[0].size) - (5 - dead[1].size))) : p;
+          const pk = KC2 ? sig(lin + feT + aliveStep((5 - dead[0].size) - (5 - dead[1].size))) : p;
           const s = rng.random() < pk ? 0 : 1, o = 1 - s;
           if(FPon){  /* fight players: drawn with the first kill (side A = that kill's side), then every kill among them */
             const FPd = this.FP, fpw = m < 5 ? 0 : m < 10 ? 1 : m < 15 ? 2 : m < 25 ? 3 : 4, nbf = n === 1 ? 0 : n === 2 ? 1 : 2;
@@ -403,7 +432,7 @@ class Sim {
             addGold(s, val.kill);
             if(LL && LL.ev && m < 15){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
             net += sd(s); setd(first, "blood", s);
-            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
+            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
             fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
             continue;
           }
@@ -427,7 +456,7 @@ class Sim {
             if(LL && LL.ev){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
             inv[s].add(k); ast.forEach(i => inv[s].add(i)); inv[o].add(v); [k, v, ...ast].forEach(i => { if(LANEID[i] >= 0) lanesIn.add(LANEID[i]); });
             net += sd(s); setd(first, "blood", s);
-            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
+            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
             fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
             continue;
           }
@@ -442,7 +471,7 @@ class Sim {
           addGold(s, val.kill);
           if(earlyLL && LL.ev){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
           net += sd(s); setd(first, "blood", s);
-          const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); lastKT = tk; } killLog.push([tk, s, k, v]);
+          const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v]);
           fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
         }
         /* the fight's record for the play-by-play (13 Nov; no random draws): kills each side, the fight type drawn, gold lead going in */
