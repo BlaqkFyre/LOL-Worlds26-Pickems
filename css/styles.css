@@ -424,7 +424,7 @@ em.g,.cc em.g{font-style:normal;color:var(--gold);font-weight:700}em.b,.cc em.b{
 .cname{display:inline-flex;align-items:center;gap:8px}
 .award.unlocked{border-color:var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--panel)),var(--panel))}
 /* winners screen */
-.win{position:relative;overflow:hidden;text-align:center;padding:26px 16px;display:grid;gap:6px;justify-items:center;border:1px solid var(--gold);background:radial-gradient(460px 240px at 50% 22%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),linear-gradient(180deg,var(--panel),var(--pan2))}
+.win{position:relative;overflow:hidden;text-align:center;padding:26px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;border:1px solid var(--gold);background:radial-gradient(460px 240px at 50% 22%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),linear-gradient(180deg,var(--panel),var(--pan2))}
 .win .cup{width:120px;position:relative;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gold) 55%,transparent))}
 .win .cup .spark{transform-origin:94px 36px;animation:twinkle 2.4s ease-in-out infinite}
 @keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}}
