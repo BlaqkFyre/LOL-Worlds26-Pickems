@@ -67,6 +67,17 @@ Run from the repo root, in this order (each takes seconds, except m5):
 | `m48_kills_finish_test.js` | lost-kills fix + A + B | Engine copy: v57, lost-kills fix, A + B, all three; kill shape, drawn v landed kills, length (`m48_kills_finish_test.json`) |
 | `m49_sim_audit.js`, `m49_objectives.py` | sim audit | Rule checks on 3,600 v57 games (order, players, box score, monsters, towers) and objectives per game v real (`m49_sim_audit.json`, `m49_objectives.json`) |
 | `m27_app_check.js` | v56 check | Pasted into a served tab: replay fingerprints (`structure_rules` off = v55; with `fight_window` off = v54), rule breaks read from the play-by-play (beyond 1 s rounding, and strict), shape v56 v v55, outside chains, both worked examples; writes nothing (results saved by hand to `m27_app_check.json`) |
+| `m51_nexus_state.py`, `m51_nexus_state_sim.js` | Nexus push (`nexus-push-plan.md`) | The Nexus and the losers' respawns, real v v58: losers alive at the Nexus, open-Nexus time, stalls (`m51_nexus_state.json`, `m51_nexus_state_sim.json`) |
+| `m52_nexus_open_real.py`, `m52_nexus_stall_trace.js` | Nexus push | When a real Nexus opens, and a trace of the sim's open-Nexus stalls (`m52_nexus_open_real.json`, `m52_nexus_stall_trace.json`) |
+| `m53_nexus_steps_check.py` | Nexus push | The window model's steps at the enemy Nexus, real v fitted, no sim (`m53_nexus_steps_check.json`) |
+| `m54_after_open_stop.py`, `m54_after_open_stop_sim.js` | Nexus push | What follows a window that stops at an open Nexus, real v v58 (`m54_after_open_stop.json`, `m54_after_open_stop_sim.json`) |
+| `m55_push_check.py` | Nexus push step 1 | Push labels (A1-A3) and triggers (B0-B2) against real games, the check's research fit (train) and held-out scores (`m55_push_check.json`; cutoff runs in `research/local/wf_memory/`) |
+| `m56_push_app_fit.py`, `m56_push_test.js` | Nexus push app fit | The check (A1, B0) refitted on games before 10 Nov; engine-copy test of a push with no kills (`m56_push_app.json`, `m56_push_test.json`) |
+| `m57_nexus_alive_feed.py` | Nexus push | Defenders alive at the Nexus from the Worlds feed's health readings, against m51's death-timer reading (`m57_nexus_alive_feed.json`) |
+| `m58_push_kills.py` | Nexus push kills | Kills inside real pushes: Poisson fits for each side (research and app copies), held-out deviance (`m58_push_kills.json`) |
+| `m59_push_fights_test.js` | Nexus push test | Engine copy: v58 v push v push + kills, with m50's and m51/m54's measures (`m59_push_fights_test.json`) |
+| `m60_push_tables.py` | v59 tables | Writes `SIM_TABLES.nexus_push` (m56 check + m58 app kill fits) with `--write-app` and a port check; saves the research block (m55 + m58 train fits) for the research tables, also at cutoffs (`m60_push_tables.json`) |
+| `m60_app_check.js` | v59 check | Pasted into a served tab: replay (`nexus_push` off = the v58 engine copy, and the chain to v54), rules and shape on the app engine equal to m59's copy, BLG v DK games (`m60_app_check.json`) |
 | `next-steps-plan.md` | – | **The agreed plan for the next sessions** (21 Nov): v51 play-test findings, Luke's decisions, steps 1–5 |
 | `final-g3-positions.md` | – | Worlds final game 3 read by hand from the broadcast minimap and the feed: who was in each fight and where, and leads for the sim |
 | `build_memory_tables.py` | – | Writes the `SIM_TABLES.memory` block at the end of `js/sim-tables.js` (role XP for death timers; real gaps from the last kill to the Nexus, between structures and between kills; timelines before 1 Sep) |

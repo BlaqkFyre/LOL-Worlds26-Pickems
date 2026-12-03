@@ -1,0 +1,152 @@
+{
+ "name": "memory_fight_follow",
+ "started_utc": "2026-12-02T09:47:27",
+ "script": {
+  "path": "research/memory/m37_fight_follow.py",
+  "sha256": "e77fb3d087659c020d90d36980931ff84371ec930212934c4c8ce7cad387dca4",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "slice_s": 10.0,
+  "gap_s": 20.0,
+  "from_s": 840,
+  "split": "2026-09-29",
+  "copy": "research",
+  "ridge_grid": [
+   0.1,
+   0.3,
+   1,
+   3,
+   10,
+   30,
+   100,
+   300,
+   1000,
+   10000
+  ]
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/model/sim4/deathtimer.json",
+   "bytes": 1079,
+   "modified": "2026-11-13T23:52:04",
+   "sha256": "c7c59c7b2aa809ee12a7f6f79531985d0c51fc4bd2f35441fa3c162f2de5eb2e"
+  },
+  {
+   "path": "research/sim3/s3_rates.py",
+   "bytes": 37224,
+   "modified": "2026-11-12T15:35:42",
+   "sha256": "94dca4c6dba86666a50eb5fd6e10aa7e619444e3b21254a8f118adebde473257"
+  },
+  {
+   "path": "research/model/sim2/v1_games.csv",
+   "bytes": 491255,
+   "modified": "2026-11-11T12:31:26",
+   "sha256": "635bb8bb28db2ff92d419ade178dbc3a4c7da498c2e7b4c8f7c1f8ccb2af050c"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/comp3_games.csv",
+   "bytes": 222950,
+   "modified": "2026-11-11T13:55:29",
+   "sha256": "238fe347bc8e33a977c5aaa89f635de814963e899a952ec0a9494ca7e6de5946"
+  }
+ ],
+ "record": "20261202T095626Z_memory_fight_follow.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 539.2,
+ "results": {
+  "F1 test": {
+   "edge 1+ log loss (A | B | base inputs fit on edge 1+ | base inputs fit on all)": [
+    0.32209,
+    0.33587,
+    0.31467,
+    0.36241
+   ],
+   "edge 0 log loss (B | base inputs)": [
+    0.24735,
+    0.25058
+   ],
+   "all slices log loss (B | base inputs)": [
+    0.25943,
+    0.26584
+   ]
+  },
+  "F2 test": {
+   "fights": 105,
+   "log loss (today's terms | + edge | + edge x base open)": [
+    0.58845,
+    0.59682,
+    0.59715
+   ],
+   "fights with a dead edge: ahead side wins (real | today's | + edge | + edge x base)": [
+    0.533,
+    0.627,
+    0.694,
+    0.699
+   ]
+  },
+  "F1 worlds": {
+   "edge 1+ log loss (A | B | base inputs fit on edge 1+ | base inputs fit on all)": [
+    0.27796,
+    0.28742,
+    0.34153,
+    0.36175
+   ],
+   "edge 0 log loss (B | base inputs)": [
+    0.25781,
+    0.26035
+   ],
+   "all slices log loss (B | base inputs)": [
+    0.26218,
+    0.2753
+   ]
+  },
+  "F2 worlds": {
+   "fights": 671,
+   "log loss (today's terms | + edge | + edge x base open)": [
+    0.58964,
+    0.58399,
+    0.58344
+   ],
+   "fights with a dead edge: ahead side wins (real | today's | + edge | + edge x base)": [
+    0.779,
+    0.662,
+    0.733,
+    0.737
+   ]
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-09-29/m37_fight_follow.json",
+   "sha256": "40b2bcf1e8b904008fca6709287b637d69a72d3b6065ce035b8b49712acd1608"
+  }
+ ],
+ "not_written_because_failed": []
+}

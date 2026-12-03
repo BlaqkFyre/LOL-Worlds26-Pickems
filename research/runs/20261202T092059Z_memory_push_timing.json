@@ -1,0 +1,43 @@
+{
+ "name": "memory_push_timing",
+ "started_utc": "2026-12-02T09:20:17",
+ "script": {
+  "path": "research/memory/m14_push_timing.py",
+  "sha256": "7a56f098d125b819da3309d66a906d324b8efc4ae8d6783c89b455ac32eb798d",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "fight_gap_s": 20,
+  "push_until_s_after_last_kill": 120,
+  "app_cut": "2026-11-10"
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  }
+ ],
+ "record": "20261202T092059Z_memory_push_timing.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 42.3,
+ "results": {
+  "training won fights": 6128
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-09-29/m14_push_timing.json",
+   "sha256": "3af31fd5ad9245b4dde0b24046f47664ce6650368019c12465ac743d6d6bfeb7"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -1,0 +1,75 @@
+{
+ "source": "research/memory/m60_push_tables.py (3 Dec 2026 AEST)",
+ "research block (app shape)": {
+  "cutoff": "2026-09-01",
+  "source": "m55_push_check.py (A1, B0) and m58_push_kills.py research coef, gol.gg timelines before 2026-09-01",
+  "check": {
+   "intercept": -1.3836,
+   "1 nexus tower down": 0.3377,
+   "2 nexus towers down": 1.0641,
+   "inhibitors down": 0.3376,
+   "losers alive": -1.0683,
+   "winners alive": 0.5029,
+   "per_10s_until_first_back": 0.1664,
+   "per_10s_until_all_back": -0.0047,
+   "per_1k_lead": 0.134,
+   "per_v1_logit": -0.0691,
+   "baron_buff": 0.6709,
+   "elder_buff": 1.1936,
+   "from 25": 0.7044,
+   "from 35": -0.0037
+  },
+  "kills": {
+   "att": {
+    "intercept": -3.2381,
+    "log push length (s/10 + 1)": 0.8548,
+    "defenders alive at t1": 0.7681,
+    "returners": 0.5871,
+    "attackers alive at t1": -0.1964
+   },
+   "def": {
+    "intercept": -6.414,
+    "log push length (s/10 + 1)": 1.0179,
+    "defenders alive at t1": 0.5802,
+    "returners": 0.692,
+    "attackers alive at t1": 0.2066
+   }
+  }
+ },
+ "app block": {
+  "cutoff": "2026-11-10",
+  "source": "m56_push_app_fit.py (A1, B0) and m58_push_kills.py app coef, gol.gg timelines before 2026-11-10",
+  "check": {
+   "intercept": -1.7996,
+   "1 nexus tower down": 0.5534,
+   "2 nexus towers down": 1.6588,
+   "inhibitors down": 0.3971,
+   "losers alive": -1.0506,
+   "winners alive": 0.5039,
+   "per_10s_until_first_back": 0.2452,
+   "per_10s_until_all_back": -0.0138,
+   "per_1k_lead": 0.1437,
+   "per_v1_logit": -0.0527,
+   "baron_buff": 0.7888,
+   "elder_buff": 1.4657,
+   "from 25": 0.7091,
+   "from 35": 0.0595
+  },
+  "kills": {
+   "att": {
+    "intercept": -3.6254,
+    "log push length (s/10 + 1)": 0.7638,
+    "defenders alive at t1": 0.7774,
+    "returners": 0.6151,
+    "attackers alive at t1": -0.082
+   },
+   "def": {
+    "intercept": -6.6704,
+    "log push length (s/10 + 1)": 1.0269,
+    "defenders alive at t1": 0.5589,
+    "returners": 0.6859,
+    "attackers alive at t1": 0.2508
+   }
+  }
+ }
+}

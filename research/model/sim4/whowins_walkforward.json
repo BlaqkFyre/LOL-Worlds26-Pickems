@@ -1,0 +1,223 @@
+{
+ "source": "research/sim4/s4_walkforward.js (2 Dec 2026 AEST), three parts in one browser tab (weeks 1-22 Sep, 29 Sep-20 Oct, 27 Oct-10 Nov), combined and scored in the tab; copied by hand. Per-game chances not saved: every step is seeded (calibration as s3_test.py, test by game ID), so rerunning gives them again",
+ "option": "B (Luke, 2 Dec): main tables, inputs and gain refitted every week; memory blocks at 1 Sep / 29 Sep / 27 Oct (each week uses the latest on or before it)",
+ "sims_per_game": 1000,
+ "games": 321,
+ "seconds": 1359,
+ "scores": {
+  "from 1 Sep": {
+   "v1": {
+    "n": 321,
+    "logloss": 0.6348,
+    "brier": 0.2225,
+    "fav": 0.657
+   },
+   "v46": {
+    "n": 321,
+    "logloss": 0.6258,
+    "brier": 0.2183,
+    "fav": 0.654
+   },
+   "v58": {
+    "n": 321,
+    "logloss": 0.6241,
+    "brier": 0.2174,
+    "fav": 0.66
+   },
+   "v59": {
+    "n": 321,
+    "logloss": 0.6248,
+    "brier": 0.2179,
+    "fav": 0.664
+   }
+  },
+  "Worlds": {
+   "v1": {
+    "n": 94,
+    "logloss": 0.6173,
+    "brier": 0.2159,
+    "fav": 0.649
+   },
+   "v46": {
+    "n": 94,
+    "logloss": 0.605,
+    "brier": 0.2098,
+    "fav": 0.649
+   },
+   "v58": {
+    "n": 94,
+    "logloss": 0.6055,
+    "brier": 0.2102,
+    "fav": 0.67
+   },
+   "v59": {
+    "n": 94,
+    "logloss": 0.6051,
+    "brier": 0.21,
+    "fav": 0.67
+   }
+  },
+  "Worlds knockouts (from 3 Nov)": {
+   "v1": {
+    "n": 21,
+    "logloss": 0.5224,
+    "brier": 0.1722,
+    "fav": 0.762
+   },
+   "v46": {
+    "n": 21,
+    "logloss": 0.5468,
+    "brier": 0.1837,
+    "fav": 0.667
+   },
+   "v58": {
+    "n": 21,
+    "logloss": 0.532,
+    "brier": 0.1776,
+    "fav": 0.714
+   },
+   "v59": {
+    "n": 21,
+    "logloss": 0.536,
+    "brier": 0.1791,
+    "fav": 0.714
+   }
+  },
+  "from 1 Sep, not Worlds": {
+   "v1": {
+    "n": 227,
+    "logloss": 0.642,
+    "brier": 0.2252,
+    "fav": 0.661
+   },
+   "v46": {
+    "n": 227,
+    "logloss": 0.6344,
+    "brier": 0.2218,
+    "fav": 0.656
+   },
+   "v58": {
+    "n": 227,
+    "logloss": 0.6317,
+    "brier": 0.2204,
+    "fav": 0.656
+   },
+   "v59": {
+    "n": 227,
+    "logloss": 0.6329,
+    "brier": 0.2211,
+    "fav": 0.661
+   }
+  }
+ },
+ "paired, v58 minus v46 log loss per game (mean, standard error)": {
+  "from 1 Sep": [
+   -0.0018,
+   0.0028
+  ],
+  "Worlds": [
+   0.0005,
+   0.005
+  ],
+  "Worlds knockouts (from 3 Nov)": [
+   -0.0148,
+   0.0105
+  ],
+  "from 1 Sep, not Worlds": [
+   -0.0027,
+   0.0034
+  ]
+ },
+ "12 Nov Python walk-forward, typed_pf_ll (research/local/sim3/wf_hl/wf_results_n1000c.json; before fight players, early counts, event order, first-dragon taker)": {
+  "from 1 Sep": 0.6259,
+  "Worlds": 0.6074,
+  "Worlds knockouts": 0.5291
+ },
+ "weeks (memory cutoff, gain v46 settings, gain v58, gain v59)": {
+  "2026-09-01": [
+   "2026-09-01",
+   1.595,
+   1.471,
+   1.639
+  ],
+  "2026-09-08": [
+   "2026-09-01",
+   1.474,
+   1.451,
+   1.492
+  ],
+  "2026-09-15": [
+   "2026-09-01",
+   1.541,
+   1.427,
+   1.581
+  ],
+  "2026-09-22": [
+   "2026-09-01",
+   1.55,
+   1.512,
+   1.587
+  ],
+  "2026-09-29": [
+   "2026-09-29",
+   1.542,
+   1.393,
+   1.486
+  ],
+  "2026-10-06": [
+   "2026-09-29",
+   1.6,
+   1.477,
+   1.577
+  ],
+  "2026-10-13": [
+   "2026-09-29",
+   1.425,
+   1.31,
+   1.394
+  ],
+  "2026-10-20": [
+   "2026-09-29",
+   1.64,
+   1.479,
+   1.63
+  ],
+  "2026-10-27": [
+   "2026-10-27",
+   1.547,
+   1.405,
+   1.423
+  ],
+  "2026-11-03": [
+   "2026-10-27",
+   1.504,
+   1.457,
+   1.55
+  ],
+  "2026-11-10": [
+   "2026-10-27",
+   1.581,
+   1.33,
+   1.47
+  ]
+ },
+ "paired, v59 minus v58 log loss per game (mean, standard error)": {
+  "from 1 Sep": [
+   0.0007,
+   0.0014
+  ],
+  "Worlds": [
+   -0.0004,
+   0.0026
+  ],
+  "Worlds knockouts (from 3 Nov)": [
+   0.0041,
+   0.0039
+  ],
+  "from 1 Sep, not Worlds": [
+   0.0012,
+   0.0017
+  ]
+ },
+ "v59 run (3 Dec 2026 AEST)": "s4_walkforward.js, all 11 weeks in one tab (2,039 s), weekly tables rebuilt with m60's research Nexus push block at each memory cutoff; v58 = nexus_push off. v46 and v58 gave their 2 Dec scores, paired differences and weekly gains exactly"
+}

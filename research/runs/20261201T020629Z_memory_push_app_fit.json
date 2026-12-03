@@ -1,0 +1,96 @@
+{
+ "name": "memory_push_app_fit",
+ "started_utc": "2026-12-01T01:58:14",
+ "script": {
+  "path": "research/memory/m56_push_app_fit.py",
+  "sha256": "403ad4737412d032c4020d9e4df321568d672ee6f1f9ad5c2bc8fec3d997fef3",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "app_cut": "2026-11-10",
+  "copy": "app",
+  "label": "A1",
+  "trigger": "B0",
+  "ridge": 1.0
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/model/sim4/deathtimer.json",
+   "bytes": 1079,
+   "modified": "2026-11-13T23:52:04",
+   "sha256": "c7c59c7b2aa809ee12a7f6f79531985d0c51fc4bd2f35441fa3c162f2de5eb2e"
+  },
+  {
+   "path": "research/sim3/s3_rates.py",
+   "bytes": 37224,
+   "modified": "2026-11-12T15:35:42",
+   "sha256": "94dca4c6dba86666a50eb5fd6e10aa7e619444e3b21254a8f118adebde473257"
+  },
+  {
+   "path": "research/local/sim1/v1_all/v1_games_all_fresh.csv",
+   "bytes": 491169,
+   "modified": "2026-11-13T10:41:20",
+   "sha256": "f697e9af2ec29c20bea9b9e0762eb34149d5b96eeff8c333e13118dc56a5bb81"
+  },
+  {
+   "path": "research/local/sim3/refit_1110_v1fresh/fit/comp3_games.csv",
+   "bytes": 223498,
+   "modified": "2026-11-26T15:42:39",
+   "sha256": "f89be7cef683c8316d976cc3c56d6e79d2affecc5bba5ffc7927c11a25b9a5a6"
+  }
+ ],
+ "record": "20261201T020629Z_memory_push_app_fit.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 494.9,
+ "results": {
+  "coef": {
+   "intercept": -1.7996,
+   "1 nexus tower down": 0.5534,
+   "2 nexus towers down": 1.6588,
+   "inhibitors down": 0.3971,
+   "losers alive": -1.0506,
+   "winners alive": 0.5039,
+   "per_10s_until_first_back": 0.2452,
+   "per_10s_until_all_back": -0.0138,
+   "per_1k_lead": 0.1437,
+   "per_v1_logit": -0.0527,
+   "baron_buff": 0.7888,
+   "elder_buff": 1.4657,
+   "from 25": 0.7091,
+   "from 35": 0.0595
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m56_push_app.json",
+   "sha256": "5e0453bf5c5a2ed4169af7a9f7571ae4515ba16443b8246cac72e99d00dbb79b"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -25,7 +25,7 @@ from push_common import APP_CUT, INP, DTJ, RATES, rates, dead_intervals, dead_at
 from common import FIGHT_GAP, wiki_timer
 import m37_fight_follow as M37
 
-OUT = config.MODEL_DIR / "memory"; JS = config.ROOT / "js" / "sim-tables.js"
+OUT = config.MEMORY_OUT; JS = config.ROOT / "js" / "sim-tables.js"
 START, END = "/* follow-up fight tables: BUILT BY research/memory/m39_fight_follow_app.py, never edit by hand */", "/* end follow-up fight tables */"
 
 # ---------- 1. hazard (m37's form) ----------
@@ -48,7 +48,7 @@ def covered_starts(ns, DEAD):
     return out
 
 # ---------- 2. count (copied from m12_fit_timing.py: games, fight_starts, panel, dummies, pois_fit, pdev, X1, MW) ----------
-M12_INP = {"research": {"cut": config.SPLIT, "wf": False, **{k: INP["research"][k] for k in ("v1", "comp")}},
+M12_INP = {"research": {"cut": config.SPLIT, "wf": config.CUTOFF_RUN, **{k: INP["research"][k] for k in ("v1", "comp")}},
            "app": {"cut": APP_CUT, "wf": True, **{k: INP["app"][k] for k in ("v1", "comp")}}}
 SP = {"dragon": 300, "grub": 480, "herald": 900, "baron": 1200}
 PH = [0, 14, 20, 25, 30, 35, 999]; PHN = ["0-13", "14-19", "20-24", "25-29", "30-34", "35+"]
@@ -114,7 +114,7 @@ def count(PAN):
     return R
 
 # ---------- 3. kill side (copied from m9_fit_credit.py: level_at, build, logit_fit, split_of; kill_rows / XK extended) ----------
-MEM = json.load(open(config.MODEL_DIR / "memory" / "memory_tables.json")); ROLES = config.ROLES
+MEM = json.load(open(config.MEMORY_OUT / "memory_tables.json")); ROLES = config.ROLES
 def level_at(role, t):
     c = MEM["role_xp"][role]; LX = MEM["level_xp"]
     if t <= 1500: xp = c[0] * t / 600 if t <= 600 else c[0] + (c[1] - c[0]) * (t - 600) / 300 if t <= 900 else c[1] + (c[2] - c[1]) * (t - 900) / 300 if t <= 1200 else c[2] + (c[3] - c[2]) * (t - 1200) / 300
@@ -214,7 +214,7 @@ def main():
         lf = pd.read_csv(config.LANE_FEATURES); z = lf.drop_duplicates("gameid").set_index("gameid").z_v1.to_dict()
         ALL = build(tm, ev, rl, gold, z)
         R = {"source": "research/memory/m39_fight_follow_app.py (29 Nov 2026 AEST)", "fights (kill side, all games)": len(ALL)}
-        for copy in ("research", "app"):
+        for copy in config.COPIES:
             ns = rates(copy, tag="m39"); info, ev_ = ns["info"], ns["ev"]
             if copy == "app": ns["ev"] = ev_ = ev_[ev_.gid.map(info.date) < APP_CUT]; ns["info"] = info = info[info.date < APP_CUT]
             DEAD, matched = dead_intervals(info, ev_, XP, AVG, DT); cov = covered_starts(ns, DEAD)
@@ -223,14 +223,15 @@ def main():
                        "kill side": kill_side(ALL, config.SPLIT if copy == "research" else APP_CUT, copy == "research")}
             if copy == "app":
                 S = M37.slice_rows(ns, DEAD); R["app"]["hazard"] = hazard(S)
-        ce, ks = app_js(); A = R["app"]
-        port = {"count_early (largest difference)": round(diffmax(A["count"]["all fights (port check form)"], ce), 6),
-                "kill_side (largest difference)": round(diffmax(A["kill side"]["steps"], ks), 6)}
-        port["identical"] = port["count_early (largest difference)"] < 1e-4 and port["kill_side (largest difference)"] < 1e-4
-        R["port check"] = port
-        R["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m39_fight_follow_app.py, gol.gg timelines before {APP_CUT}", "slice_s": M37.SL, "gap_s": M37.GAP, "from_s": M37.FROM,
-                          "hazard": A["hazard"]["coef"], "ks": A["kill side"]["steps + fight edge"]}   # the count refit is kept in the results only (see --write-app)
-        run.result("port check", port)
+        if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+            ce, ks = app_js(); A = R["app"]
+            port = {"count_early (largest difference)": round(diffmax(A["count"]["all fights (port check form)"], ce), 6),
+                    "kill_side (largest difference)": round(diffmax(A["kill side"]["steps"], ks), 6)}
+            port["identical"] = port["count_early (largest difference)"] < 1e-4 and port["kill_side (largest difference)"] < 1e-4
+            R["port check"] = port
+            R["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m39_fight_follow_app.py, gol.gg timelines before {APP_CUT}", "slice_s": M37.SL, "gap_s": M37.GAP, "from_s": M37.FROM,
+                              "hazard": A["hazard"]["coef"], "ks": A["kill side"]["steps + fight edge"]}   # the count refit is kept in the results only (see --write-app)
+            run.result("port check", port)
         for k in R["research"]["count"]:
             if k.startswith("held-out"): run.result(k, R["research"]["count"][k])
         for s in ("after", "worlds"): run.result(f"kill side {s}", R["research"]["kill side"].get(s))

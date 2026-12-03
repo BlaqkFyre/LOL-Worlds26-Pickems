@@ -8,7 +8,7 @@ from lib import config
 
 APP_CUT = "2026-11-10"
 L3 = config.R / "local" / "sim3"
-INP = {"research": {"cut": None, "v1": config.R / "model" / "sim2" / "v1_games.csv", "comp": L3 / "out_11nov" / "comp3_games.csv"},
+INP = {"research": {"cut": config.SPLIT if config.CUTOFF_RUN else None, "v1": config.R / "model" / "sim2" / "v1_games.csv", "comp": L3 / "out_11nov" / "comp3_games.csv"},
        "app": {"cut": APP_CUT, "v1": config.R / "local" / "sim1" / "v1_all" / "v1_games_all_fresh.csv",
                "comp": L3 / "refit_1110_v1fresh" / "fit" / "comp3_games.csv"}}
 DTJ = config.R / "model" / "sim4" / "deathtimer.json"
@@ -26,7 +26,7 @@ def kind(ty, det):
 
 def rates(copy, tag="m19"):
     """run s3_rates.py (quietly, to a scratch folder) with one copy's inputs; returns its namespace"""
-    inp = INP[copy]; tmp = config.R / "local" / "memory" / f"{tag}_rates_{copy}"; tmp.mkdir(parents=True, exist_ok=True)
+    inp = INP[copy]; tmp = config.R / "local" / "memory" / (f"{tag}_rates_{copy}" + (f"_{config.SPLIT}" if config.CUTOFF_RUN else "")); tmp.mkdir(parents=True, exist_ok=True)
     old_argv, old_env = sys.argv, os.environ.get("S3_CUTOFF")
     if inp["cut"]: os.environ["S3_CUTOFF"] = inp["cut"]
     else: os.environ.pop("S3_CUTOFF", None)

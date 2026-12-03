@@ -25,7 +25,7 @@ import m21_fight_window as F
 from m36_fight_starts import left_at, bstate, RANK
 import m25_joint_replay as R5
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 SL, GAP, FROM, FOLDS, GRID = 10.0, 20.0, 14 * 60, 5, R5.GRID
 BANDS = [(14, 20), (20, 25), (25, 30), (30, 35), (35, 999)]
 BASEN = ["intercept"] + [f"minute {a}-{b}" for a, b in BANDS[1:]] + ["per_1k_abs_lead", "monster_up", "buff_up", "log1p_kills_last_2min", "pace_style"]

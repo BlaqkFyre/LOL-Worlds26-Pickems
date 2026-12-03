@@ -1,0 +1,117 @@
+{
+ "name": "memory_fight_follow_app",
+ "started_utc": "2026-12-02T09:59:24",
+ "script": {
+  "path": "research/memory/m39_fight_follow_app.py",
+  "sha256": "9f653ac6f48fd070af99c7764aefbffbce8e6aa512e029736bfabd7b4996b010",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "app_cut": "2026-11-10",
+  "split": "2026-10-27",
+  "slice_s": 10.0,
+  "gap_s": 20.0,
+  "from_s": 840,
+  "kill_ridge": 1.0
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/lanes3_features.csv",
+   "bytes": 1071224,
+   "modified": "2026-11-11T13:55:26",
+   "sha256": "747c08c4d7ae274b0d4fcf7918c44bbe8ddad50aaa5266c56968e29dce821c1e"
+  },
+  {
+   "path": "research/model/sim4/deathtimer.json",
+   "bytes": 1079,
+   "modified": "2026-11-13T23:52:04",
+   "sha256": "c7c59c7b2aa809ee12a7f6f79531985d0c51fc4bd2f35441fa3c162f2de5eb2e"
+  },
+  {
+   "path": "research/sim3/s3_rates.py",
+   "bytes": 37224,
+   "modified": "2026-11-12T15:35:42",
+   "sha256": "94dca4c6dba86666a50eb5fd6e10aa7e619444e3b21254a8f118adebde473257"
+  },
+  {
+   "path": "research/model/sim2/v1_games.csv",
+   "bytes": 491255,
+   "modified": "2026-11-11T12:31:26",
+   "sha256": "635bb8bb28db2ff92d419ade178dbc3a4c7da498c2e7b4c8f7c1f8ccb2af050c"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/comp3_games.csv",
+   "bytes": 222950,
+   "modified": "2026-11-11T13:55:29",
+   "sha256": "238fe347bc8e33a977c5aaa89f635de814963e899a952ec0a9494ca7e6de5946"
+  },
+  {
+   "path": "research/local/sim1/v1_all/v1_games_all_fresh.csv",
+   "bytes": 491169,
+   "modified": "2026-11-13T10:41:20",
+   "sha256": "f697e9af2ec29c20bea9b9e0762eb34149d5b96eeff8c333e13118dc56a5bb81"
+  },
+  {
+   "path": "research/local/sim3/refit_1110_v1fresh/fit/comp3_games.csv",
+   "bytes": 223498,
+   "modified": "2026-11-26T15:42:39",
+   "sha256": "f89be7cef683c8316d976cc3c56d6e79d2affecc5bba5ffc7927c11a25b9a5a6"
+  }
+ ],
+ "record": "20261202T100816Z_memory_fight_follow_app.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 532.8,
+ "results": {
+  "held-out deviance on kept counts, worlds (refit | today's form fit on all fights)": [
+   0.61605,
+   0.63325
+  ],
+  "kill side after": null,
+  "kill side worlds": {
+   "kills": 1150,
+   "log loss per kill (steps | steps + fight edge)": [
+    0.62828,
+    0.62795
+   ],
+   "kills in fights starting with a dead edge: share to the side with more alive (real | steps | steps + fight edge)": [
+    0.716,
+    0.722,
+    0.713
+   ],
+   "kills in fights with a dead edge": 109
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-10-27/m39_fight_follow_app.json",
+   "sha256": "5d338c7a59150a04c0105e77bf6053918c32cce682f9f46e25b8c1a8de2d9974"
+  }
+ ],
+ "not_written_because_failed": []
+}

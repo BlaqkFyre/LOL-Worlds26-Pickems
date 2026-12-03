@@ -1,0 +1,87 @@
+{
+ "name": "memory_nexus_steps_check",
+ "started_utc": "2026-12-01T00:49:50",
+ "script": {
+  "path": "research/memory/m53_nexus_steps_check.py",
+  "sha256": "fc0315fdf773d23aca189cbc2d3d646322fefb9135a377d4829fc974c3dc9871",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "app_cut": "2026-11-10",
+  "copy": "app"
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/model/sim4/deathtimer.json",
+   "bytes": 1079,
+   "modified": "2026-11-13T23:52:04",
+   "sha256": "c7c59c7b2aa809ee12a7f6f79531985d0c51fc4bd2f35441fa3c162f2de5eb2e"
+  },
+  {
+   "path": "research/sim3/s3_rates.py",
+   "bytes": 37224,
+   "modified": "2026-11-12T15:35:42",
+   "sha256": "94dca4c6dba86666a50eb5fd6e10aa7e619444e3b21254a8f118adebde473257"
+  },
+  {
+   "path": "js/sim-tables.js",
+   "bytes": 143456,
+   "modified": "2026-11-29T18:10:44",
+   "sha256": "eea6d63e8746f34d05f84d6725b85065a9039803330504d54348b41f64adbaf4"
+  },
+  {
+   "path": "research/local/sim1/v1_all/v1_games_all_fresh.csv",
+   "bytes": 491169,
+   "modified": "2026-11-13T10:41:20",
+   "sha256": "f697e9af2ec29c20bea9b9e0762eb34149d5b96eeff8c333e13118dc56a5bb81"
+  },
+  {
+   "path": "research/local/sim3/refit_1110_v1fresh/fit/comp3_games.csv",
+   "bytes": 223498,
+   "modified": "2026-11-26T15:42:39",
+   "sha256": "f89be7cef683c8316d976cc3c56d6e79d2affecc5bba5ffc7927c11a25b9a5a6"
+  }
+ ],
+ "record": "20261201T010032Z_memory_nexus_steps_check.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 641.4,
+ "results": {
+  "2 down, all: real v app Nexus": [
+   0.794,
+   0.811
+  ]
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m53_nexus_steps_check.json",
+   "sha256": "83d3ebc08095db09154dc5f2fb616a91315e70ffd15dff1eb2a7fa400f025e40"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -35,6 +35,71 @@
     }
    },
    "0-1-left training steps": 201,
+   "stage1 shift": {
+    "intercept": 0.0128,
+    "own_alive": 0.0333,
+    "enemy_alive": -0.0904,
+    "per_10s_until_first_back": -0.0353,
+    "per_10s_until_all_back": 0.0852,
+    "step 1": -0.0048,
+    "step 2+": 0.0026,
+    "per_1k_lead": 0.0832,
+    "per_v1_logit": 0.0261,
+    "baron_buff": 0.023,
+    "elder_buff": -0.0039,
+    "from 25": 0.0154,
+    "from 35": -0.0081,
+    "up_dragon": -0.0177,
+    "up_elder": -0.0084,
+    "up_baron": -0.0336,
+    "up_herald": 0.0,
+    "up_grub": 0.0,
+    "up_inhib": -0.0168,
+    "up_nxt": -0.0276,
+    "up_nexus": 0.0404
+   },
+   "stage2 shift": {
+    "dragon": {
+     "intercept": -0.0182,
+     "per_alive_diff": -0.0417,
+     "per_10s_until_all_back": -0.0818
+    },
+    "elder": {
+     "intercept": 0.0028,
+     "per_alive_diff": -0.0004,
+     "per_10s_until_all_back": 0.016
+    },
+    "baron": {
+     "intercept": 0.0019,
+     "per_alive_diff": -0.0067,
+     "per_10s_until_all_back": 0.0158
+    },
+    "herald": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "grub": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "inhib": {
+     "intercept": -0.0031,
+     "per_alive_diff": -0.0023,
+     "per_10s_until_all_back": -0.0182
+    },
+    "nxt": {
+     "intercept": 0.016,
+     "per_alive_diff": 0.0398,
+     "per_10s_until_all_back": 0.0767
+    },
+    "nexus": {
+     "intercept": 0.0007,
+     "per_alive_diff": 0.0114,
+     "per_10s_until_all_back": -0.0086
+    }
+   },
    "test": {
     "steps": 81,
     "stage 1 log loss (shifted | today's)": [
@@ -698,6 +763,93 @@
    "base 3 left": -0.2918,
    "base 2 left": -0.2152,
    "base 0-1 left": 0.507
+  }
+ },
+ "research block (app shape)": {
+  "cutoff": "2026-09-01",
+  "source": "research/memory/m42_open_base_fit.py, gol.gg timelines before 2026-09-01",
+  "window_open": {
+   "left_max": 1,
+   "stage1_shift": {
+    "intercept": 0.0128,
+    "own_alive": 0.0333,
+    "enemy_alive": -0.0904,
+    "per_10s_until_first_back": -0.0353,
+    "per_10s_until_all_back": 0.0852,
+    "step 1": -0.0048,
+    "step 2+": 0.0026,
+    "per_1k_lead": 0.0832,
+    "per_v1_logit": 0.0261,
+    "baron_buff": 0.023,
+    "elder_buff": -0.0039,
+    "from 25": 0.0154,
+    "from 35": -0.0081,
+    "up_dragon": -0.0177,
+    "up_elder": -0.0084,
+    "up_baron": -0.0336,
+    "up_herald": 0.0,
+    "up_grub": 0.0,
+    "up_inhib": -0.0168,
+    "up_nxt": -0.0276,
+    "up_nexus": 0.0404
+   },
+   "stage2_shift": {
+    "dragon": {
+     "intercept": -0.0182,
+     "per_alive_diff": -0.0417,
+     "per_10s_until_all_back": -0.0818
+    },
+    "elder": {
+     "intercept": 0.0028,
+     "per_alive_diff": -0.0004,
+     "per_10s_until_all_back": 0.016
+    },
+    "baron": {
+     "intercept": 0.0019,
+     "per_alive_diff": -0.0067,
+     "per_10s_until_all_back": 0.0158
+    },
+    "herald": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "grub": {
+     "intercept": 0.0,
+     "per_alive_diff": 0.0,
+     "per_10s_until_all_back": 0.0
+    },
+    "inhib": {
+     "intercept": -0.0031,
+     "per_alive_diff": -0.0023,
+     "per_10s_until_all_back": -0.0182
+    },
+    "nxt": {
+     "intercept": 0.016,
+     "per_alive_diff": 0.0398,
+     "per_10s_until_all_back": 0.0767
+    },
+    "nexus": {
+     "intercept": 0.0007,
+     "per_alive_diff": 0.0114,
+     "per_10s_until_all_back": -0.0086
+    }
+   }
+  },
+  "hazard_open": {
+   "intercept": -2.5587,
+   "minute 20-25": -0.1369,
+   "minute 25-30": 0.0665,
+   "minute 30-35": 0.0257,
+   "minute 35-999": 0.0422,
+   "per_1k_abs_lead": 0.0391,
+   "monster_up": 0.5884,
+   "buff_up": 0.3555,
+   "log1p_kills_last_2min": -0.1585,
+   "pace_style": -0.032,
+   "base 3 left": -0.1267,
+   "base 2 left": -0.189,
+   "base 0-1 left": 0.3158
   }
  }
 }

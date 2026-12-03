@@ -1,0 +1,42 @@
+{
+ "name": "memory_push_tables",
+ "started_utc": "2026-12-02T22:42:59",
+ "script": {
+  "path": "research/memory/m60_push_tables.py",
+  "sha256": "98f8acfa9a8ab7feaf47ca61f7a66f242cb14e889923e2e4e898582a6719fa52",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "split": "2026-10-27",
+  "cutoff_run": true
+ },
+ "inputs": [
+  {
+   "path": "research/local/wf_memory/2026-10-27/m58_push_kills.json",
+   "bytes": 2850,
+   "modified": "2026-12-02T21:32:30",
+   "sha256": "4c3db84cad1e932406af466e6bf3f2351a511c6f4dad42e2c36065e7556e548f"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m55_push_check.json",
+   "bytes": 15356,
+   "modified": "2026-12-02T21:24:57",
+   "sha256": "5402e04952d9c47401f0de996668bdf99d5af03f6d2c6c43115130a8b56e9043"
+  }
+ ],
+ "record": "20261202T224259Z_memory_push_tables.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 0.1,
+ "results": {
+  "research check intercept": -1.7393
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-10-27/m60_push_tables.json",
+   "sha256": "b6ceb52421f86aebfe46e28afef0080c637e8b758d6c3172eb6e9dcf75520188"
+  }
+ ],
+ "not_written_because_failed": []
+}

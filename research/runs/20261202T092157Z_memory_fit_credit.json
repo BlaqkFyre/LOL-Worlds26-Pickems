@@ -1,0 +1,116 @@
+{
+ "name": "memory_fit_credit",
+ "started_utc": "2026-12-02T09:20:28",
+ "script": {
+  "path": "research/memory/m9_fit_credit.py",
+  "sha256": "9d5d3d1c46009ea73447ae523da4adad29066b9adeb876caff3ce2f30e6dddb5",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "fight_gap": 20,
+  "research_cut": "2026-10-27",
+  "app_cut": "2026-11-10",
+  "reps": 20,
+  "assist_ridge": 0.5
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/lanes3_features.csv",
+   "bytes": 1071224,
+   "modified": "2026-11-11T13:55:26",
+   "sha256": "747c08c4d7ae274b0d4fcf7918c44bbe8ddad50aaa5266c56968e29dce821c1e"
+  },
+  {
+   "path": "research/local/sim4/app_params/participants.json",
+   "bytes": 10115,
+   "modified": "2026-11-13T20:27:36",
+   "sha256": "08be59445ff743cbdcda94835cffc270a7f1efe73ccfed95d95926f797ddcae5"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/memory_tables.json",
+   "bytes": 1426,
+   "modified": "2026-12-02T20:18:25",
+   "sha256": "455f582ed3af55132770d6b10d2bef4cee6378bab5f4271301ee23cd4053b29d"
+  }
+ ],
+ "record": "20261202T092157Z_memory_fit_credit.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 89.5,
+ "results": {
+  "S who is in the fight: log loss (v51 kills groups, v2)": {
+   "fit": [
+    4.2715,
+    4.1909
+   ],
+   "worlds": [
+    4.2657,
+    4.1653
+   ]
+  },
+  "A assists: log loss on alive candidates (v51, v2)": {
+   "fit": [
+    0.4467,
+    0.4455
+   ],
+   "worlds": [
+    0.449,
+    0.4501
+   ]
+  },
+  "A assists: log loss on every candidate (v51 gives 0 to the dead, clipped at 1e-9; v2)": {
+   "fit": [
+    2.0668,
+    0.4812
+   ],
+   "worlds": [
+    2.1048,
+    0.4898
+   ]
+  },
+  "K who wins each kill: log loss (v51, + alive linear, + alive steps)": {
+   "fit": [
+    0.6415,
+    0.6323,
+    0.631
+   ],
+   "worlds": [
+    0.6406,
+    0.6311,
+    0.6283
+   ]
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-10-27/m9_fit_credit.json",
+   "sha256": "4adcbf651c3025a052969abf4cecc15dbe02d8e51155c8237f6d480ca4b800d8"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -1,0 +1,177 @@
+{
+ "name": "memory_push_check",
+ "started_utc": "2026-12-02T10:17:14",
+ "script": {
+  "path": "research/memory/m55_push_check.py",
+  "sha256": "88c5b32765e068d1b01b80b19a18ca28fe5fcdf09e67090fe5b69decf0f1503f",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "copy": "research",
+  "chain_s": 60,
+  "ridge": 1.0
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/local/sim3/tl_gold.csv",
+   "bytes": 11603130,
+   "modified": "2026-11-12T11:01:47",
+   "sha256": "fbf6239e9b7314c901440f4173eb3a6e5b2f4433fd9e277875bb0dc232e41473"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "research/model/sim4/deathtimer.json",
+   "bytes": 1079,
+   "modified": "2026-11-13T23:52:04",
+   "sha256": "c7c59c7b2aa809ee12a7f6f79531985d0c51fc4bd2f35441fa3c162f2de5eb2e"
+  },
+  {
+   "path": "research/sim3/s3_rates.py",
+   "bytes": 37224,
+   "modified": "2026-11-12T15:35:42",
+   "sha256": "94dca4c6dba86666a50eb5fd6e10aa7e619444e3b21254a8f118adebde473257"
+  },
+  {
+   "path": "research/model/sim2/v1_games.csv",
+   "bytes": 491255,
+   "modified": "2026-11-11T12:31:26",
+   "sha256": "635bb8bb28db2ff92d419ade178dbc3a4c7da498c2e7b4c8f7c1f8ccb2af050c"
+  },
+  {
+   "path": "research/local/sim3/out_11nov/comp3_games.csv",
+   "bytes": 222950,
+   "modified": "2026-11-11T13:55:29",
+   "sha256": "238fe347bc8e33a977c5aaa89f635de814963e899a952ec0a9494ca7e6de5946"
+  }
+ ],
+ "record": "20261202T102457Z_memory_push_check.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 463.2,
+ "results": {
+  "A1 test+worlds (B1)": {
+   "rows": 44,
+   "real share": 0.864,
+   "log loss (model | train base rate)": [
+    0.265,
+    0.399
+   ],
+   "AUC": 0.895,
+   "calibration (band, rows, predicted, real)": [
+    [
+     "0.6-0.8",
+     10,
+     0.688,
+     0.5
+    ],
+    [
+     "0.8-1.0",
+     34,
+     0.957,
+     0.971
+    ]
+   ]
+  },
+  "A2 test+worlds (B1)": {
+   "rows": 44,
+   "real share": 0.727,
+   "log loss (model | train base rate)": [
+    0.398,
+    0.591
+   ],
+   "AUC": 0.885,
+   "calibration (band, rows, predicted, real)": [
+    [
+     "0.0-0.2",
+     4,
+     0.164,
+     0.5
+    ],
+    [
+     "0.2-0.4",
+     4,
+     0.289,
+     0.25
+    ],
+    [
+     "0.4-0.6",
+     2,
+     0.504,
+     0.5
+    ],
+    [
+     "0.6-0.8",
+     6,
+     0.684,
+     0.167
+    ],
+    [
+     "0.8-1.0",
+     28,
+     0.964,
+     0.964
+    ]
+   ]
+  },
+  "A3 test+worlds (B1)": {
+   "rows": 44,
+   "real share": 0.795,
+   "log loss (model | train base rate)": [
+    0.3,
+    0.507
+   ],
+   "AUC": 0.917,
+   "calibration (band, rows, predicted, real)": [
+    [
+     "0.2-0.4",
+     4,
+     0.312,
+     0.5
+    ],
+    [
+     "0.4-0.6",
+     5,
+     0.479,
+     0.4
+    ],
+    [
+     "0.6-0.8",
+     5,
+     0.736,
+     0.2
+    ],
+    [
+     "0.8-1.0",
+     30,
+     0.952,
+     1.0
+    ]
+   ]
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/local/wf_memory/2026-10-27/m55_push_check.json",
+   "sha256": "5402e04952d9c47401f0de996668bdf99d5af03f6d2c6c43115130a8b56e9043"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -20,7 +20,7 @@ import numpy as np, pandas as pd
 from lib import config, data
 from lib.runlog import Run
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 STR = {"tower", "inhib", "nexus"}
 QS = [.1, .25, .5, .75, .9]
 r3 = lambda x: round(float(x), 3)
@@ -84,13 +84,16 @@ with Run("memory_push_timing", params={"fight_gap_s": 20, "push_until_s_after_la
     tm, ev, _ = data.timelines()
     train = set(tm.gid[tm.day < config.SPLIT]); allg = set(tm.gid); appg = set(tm.gid[tm.day < APP_CUT])
     R = {"training games (before 1 Sep)": summary(pushes(ev, train)), "all 640 timelines": summary(pushes(ev, allg))}
-    PT = tables(pushes(ev, appg)); PT = {"cutoff": APP_CUT, "source": f"research/memory/m14_push_timing.py, gol.gg timelines before {APP_CUT} ({len(appg)} games)", **PT}
-    R["app tables"] = PT; R["training tables (before 1 Sep)"] = tables(pushes(ev, train))
-    JS = config.ROOT / "js" / "sim-tables.js"
-    START, END = "/* push chain tables: BUILT BY research/memory/m14_push_timing.py, never edit by hand */", "/* end push chain tables */"
-    block = f"{START}\nwindow.SIM_TABLES.push = {json.dumps(PT, separators=(',', ':'))};\n{END}\n"
-    js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
-    tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
+    if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+        PT = tables(pushes(ev, appg)); PT = {"cutoff": APP_CUT, "source": f"research/memory/m14_push_timing.py, gol.gg timelines before {APP_CUT} ({len(appg)} games)", **PT}
+    R["training tables (before 1 Sep)"] = tables(pushes(ev, train))   # (before config.SPLIT in a cutoff run)
+    if not config.CUTOFF_RUN: R["app tables"] = PT
+    if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+        JS = config.ROOT / "js" / "sim-tables.js"
+        START, END = "/* push chain tables: BUILT BY research/memory/m14_push_timing.py, never edit by hand */", "/* end push chain tables */"
+        block = f"{START}\nwindow.SIM_TABLES.push = {json.dumps(PT, separators=(',', ':'))};\n{END}\n"
+        js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
+        tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
     run.result("training won fights", R["training games (before 1 Sep)"]["won fights"])
     run.save_json(OUT / "m14_push_timing.json", R)
-    print(json.dumps({k: R[k] for k in ("app tables", "training tables (before 1 Sep)")}, indent=1))
+    print(json.dumps({k: R[k] for k in ("app tables", "training tables (before 1 Sep)") if k in R}, indent=1))

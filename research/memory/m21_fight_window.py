@@ -34,7 +34,7 @@ from lib import config, data
 from lib.runlog import Run
 from push_common import APP_CUT, INP, DTJ, RATES, rates, dead_intervals, dead_at, ll
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 CHAIN, DRAWS = 60, 20
 WRITE_APP = "--app" in sys.argv[1:]
 OPT = ["dragon", "elder", "baron", "herald", "grub", "inhib", "nxt", "nexus"]
@@ -293,7 +293,7 @@ def main():
         XP = {(g, str(p).lower()): (a, b, c, d) for g, p, a, b, c, d in zip(o_.gameid, o_.playername, o_.xpat10, o_.xpat15, o_.xpat20, o_.xpat25)}
         DT = json.load(open(DTJ)); AVG = tuple(np.mean([DT["role_xp"][r] for r in config.ROLES], axis=0))
         R = {"source": "research/memory/m21_fight_window.py (27 Nov 2026 AEST)", "chain_s": CHAIN, "options": OPT}
-        for copy in ("research", "app"):
+        for copy in config.COPIES:
             ns = rates(copy, tag="m21"); info, ev = ns["info"], ns["ev"]
             if copy == "app": ns["ev"] = ev = ev[ev.gid.map(info.date) < APP_CUT]; ns["info"] = info = info[info.date < APP_CUT]
             DEAD, matched = dead_intervals(info, ev, XP, AVG, DT)
@@ -310,22 +310,23 @@ def main():
             R[copy] = {"counts": C, "window": W, "base push, all rows (port check)": fullB, "base push, outside windows": exB, "base team-minutes left out": int((~keepB).sum()),
                        "monsters, all rows (port check)": minute_monsters(ns, Mo), "monsters, outside windows": minute_monsters(ns, Mo[keepM]), "monster minutes left out": int((~keepM).sum()),
                        "monster minutes": len(Mo)}
-        bp, mo = app_tables(); A = R["app"]
-        R["port check"] = {"base_push_fight (differences)": diffs(A["base push, all rows (port check)"]["coef"], bp),
-                           "monsters (differences)": {k: diffs(A["monsters, all rows (port check)"][k]["coef"], v) for k, v in mo.items() if k in A["monsters, all rows (port check)"]}}
-        R["port check"]["identical"] = {"base push": all(abs(v) < 1e-9 for v in R["port check"]["base_push_fight (differences)"].values()),
-                                        "monsters": all(abs(v) < 1e-9 for d_ in R["port check"]["monsters (differences)"].values() for v in d_.values())}
-        block = {"cutoff": APP_CUT, "source": f"research/memory/m21_fight_window.py, gol.gg timelines before {APP_CUT}", "chain_s": CHAIN, "options": OPT,
-                 "stage1": A["window"]["stage 1 coef"], "stage2": A["window"]["stage 2 coef"], "take_q": A["window"]["take times s (21 quantiles; option x players alive, n >= 20)"],
-                 "base_push": {k: A["base push, outside windows"][k] for k in ("coef", "clear_fight_cutoff")},
-                 "monsters": {k: v["coef"] for k, v in A["monsters, outside windows"].items()}}
-        R["app block"] = block
-        if WRITE_APP: write_app(block)
-        run.result("port identical", R["port check"]["identical"])
+        if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+            bp, mo = app_tables(); A = R["app"]
+            R["port check"] = {"base_push_fight (differences)": diffs(A["base push, all rows (port check)"]["coef"], bp),
+                               "monsters (differences)": {k: diffs(A["monsters, all rows (port check)"][k]["coef"], v) for k, v in mo.items() if k in A["monsters, all rows (port check)"]}}
+            R["port check"]["identical"] = {"base push": all(abs(v) < 1e-9 for v in R["port check"]["base_push_fight (differences)"].values()),
+                                            "monsters": all(abs(v) < 1e-9 for d_ in R["port check"]["monsters (differences)"].values() for v in d_.values())}
+            block = {"cutoff": APP_CUT, "source": f"research/memory/m21_fight_window.py, gol.gg timelines before {APP_CUT}", "chain_s": CHAIN, "options": OPT,
+                     "stage1": A["window"]["stage 1 coef"], "stage2": A["window"]["stage 2 coef"], "take_q": A["window"]["take times s (21 quantiles; option x players alive, n >= 20)"],
+                     "base_push": {k: A["base push, outside windows"][k] for k in ("coef", "clear_fight_cutoff")},
+                     "monsters": {k: v["coef"] for k, v in A["monsters, outside windows"].items()}}
+            R["app block"] = block
+            if WRITE_APP: write_app(block)
+        if not config.CUTOFF_RUN: run.result("port identical", R["port check"]["identical"])
         for s in ("test", "worlds"): run.result(f"research {s} scores", R["research"]["window"]["held-out scores"][s])
         run.save_json(OUT / "m21_fight_window.json", R)
-        print(json.dumps(R["port check"], indent=1))
-        for c in ("research", "app"):
+        if not config.CUTOFF_RUN: print(json.dumps(R["port check"], indent=1))
+        for c in config.COPIES:
             print(c, json.dumps({"counts": R[c]["counts"], "scores": R[c]["window"]["held-out scores"], "replay": R[c]["window"]["replay (no sim): fights, real share, fitted share"]}, indent=1))
 
 def write_app(block):

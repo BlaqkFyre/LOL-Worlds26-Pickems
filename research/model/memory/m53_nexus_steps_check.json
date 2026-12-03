@@ -1,0 +1,231 @@
+{
+ "source": "research/memory/m53_nexus_steps_check.py (1 Dec 2026 AEST)",
+ "deaths matched to the file's XP": [
+  17192,
+  17665
+ ],
+ "window steps (all) | with an inhibitor down": [
+  11516,
+  2725
+ ],
+ "games before the app cut": {
+  "0 nexus tower(s) down": {
+   "all": {
+    "steps": 1256,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.482,
+     "reset": 0.3,
+     "other": 0.217
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.526,
+     "reset": 0.286,
+     "other": 0.188
+    },
+    "open-base shift used (share)": 0.002
+   },
+   "losers 0-1 alive": {
+    "steps": 548,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.754,
+     "reset": 0.115,
+     "other": 0.131
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.767,
+     "reset": 0.125,
+     "other": 0.108
+    },
+    "open-base shift used (share)": 0.0
+   },
+   "losers 2-3 alive": {
+    "steps": 351,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.39,
+     "reset": 0.373,
+     "other": 0.236
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.487,
+     "reset": 0.295,
+     "other": 0.219
+    },
+    "open-base shift used (share)": 0.003
+   },
+   "losers 4-5 alive": {
+    "steps": 357,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.157,
+     "reset": 0.513,
+     "other": 0.331
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.195,
+     "reset": 0.524,
+     "other": 0.281
+    },
+    "open-base shift used (share)": 0.003
+   }
+  },
+  "1 nexus tower(s) down": {
+   "all": {
+    "steps": 755,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.78,
+     "reset": 0.168,
+     "other": 0.052
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.695,
+     "reset": 0.185,
+     "other": 0.12
+    },
+    "open-base shift used (share)": 0.167
+   },
+   "losers 0-1 alive": {
+    "steps": 480,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.9,
+     "reset": 0.077,
+     "other": 0.023
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.82,
+     "reset": 0.094,
+     "other": 0.087
+    },
+    "open-base shift used (share)": 0.158
+   },
+   "losers 2-3 alive": {
+    "steps": 187,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.658,
+     "reset": 0.262,
+     "other": 0.08
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.584,
+     "reset": 0.225,
+     "other": 0.191
+    },
+    "open-base shift used (share)": 0.15
+   },
+   "losers 4-5 alive": {
+    "steps": 88,
+    "real": {
+     "Nexus": 0.0,
+     "nexus tower": 0.386,
+     "reset": 0.466,
+     "other": 0.148
+    },
+    "app": {
+     "Nexus": 0.0,
+     "nexus tower": 0.251,
+     "reset": 0.596,
+     "other": 0.154
+    },
+    "open-base shift used (share)": 0.25
+   }
+  },
+  "2 nexus tower(s) down": {
+   "all": {
+    "steps": 714,
+    "real": {
+     "Nexus": 0.794,
+     "nexus tower": 0.0,
+     "reset": 0.165,
+     "other": 0.041
+    },
+    "app": {
+     "Nexus": 0.811,
+     "nexus tower": 0.0,
+     "reset": 0.142,
+     "other": 0.046
+    },
+    "open-base shift used (share)": 0.28
+   },
+   "losers 0-1 alive": {
+    "steps": 496,
+    "real": {
+     "Nexus": 0.913,
+     "nexus tower": 0.0,
+     "reset": 0.052,
+     "other": 0.034
+    },
+    "app": {
+     "Nexus": 0.886,
+     "nexus tower": 0.0,
+     "reset": 0.076,
+     "other": 0.039
+    },
+    "open-base shift used (share)": 0.28
+   },
+   "losers 2-3 alive": {
+    "steps": 172,
+    "real": {
+     "Nexus": 0.634,
+     "nexus tower": 0.0,
+     "reset": 0.302,
+     "other": 0.064
+    },
+    "app": {
+     "Nexus": 0.723,
+     "nexus tower": 0.0,
+     "reset": 0.21,
+     "other": 0.067
+    },
+    "open-base shift used (share)": 0.291
+   },
+   "losers 4-5 alive": {
+    "steps": 46,
+    "real": {
+     "Nexus": 0.109,
+     "nexus tower": 0.0,
+     "reset": 0.87,
+     "other": 0.022
+    },
+    "app": {
+     "Nexus": 0.344,
+     "nexus tower": 0.0,
+     "reset": 0.602,
+     "other": 0.053
+    },
+    "open-base shift used (share)": 0.239
+   }
+  }
+ },
+ "Worlds games before the app cut": {
+  "0 nexus tower(s) down": {
+   "all": null,
+   "losers 0-1 alive": null,
+   "losers 2-3 alive": null,
+   "losers 4-5 alive": null
+  },
+  "1 nexus tower(s) down": {
+   "all": null,
+   "losers 0-1 alive": null,
+   "losers 2-3 alive": null,
+   "losers 4-5 alive": null
+  },
+  "2 nexus tower(s) down": {
+   "all": null,
+   "losers 0-1 alive": null,
+   "losers 2-3 alive": null,
+   "losers 4-5 alive": null
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "games with inputs": 2588,
+ "training games (known winner)": 2267,
+ "calibration sample": 300,
+ "held-out games": 321,
+ "held-out Worlds games": 94,
+ "held-out days": [
+  "2026-09-01",
+  "2026-11-10"
+ ],
+ "held-out by league": {
+  "WLDs": 94,
+  "LCS": 70,
+  "CBLOL": 64,
+  "LCK": 33,
+  "LEC": 31,
+  "LPL": 26,
+  "LCP": 3
+ },
+ "held-out real blue win": 0.5826,
+ "held-out games without p_v1": 0.0,
+ "port-check inputs (13 Nov) v these": {
+  "port_ref.json": {
+   "games": 12,
+   "missing or winner differs": 0,
+   "largest input difference": 0.0
+  },
+  "port_ref_ek.json": {
+   "games": 12,
+   "missing or winner differs": 0,
+   "largest input difference": 0.0
+  },
+  "port_ref_fdt.json": {
+   "games": 12,
+   "missing or winner differs": 0,
+   "largest input difference": 0.0
+  },
+  "port_ref_fp.json": {
+   "games": 12,
+   "missing or winner differs": 0,
+   "largest input difference": 0.0
+  }
+ }
+}

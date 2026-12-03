@@ -105,3 +105,86 @@ run,name,status,seconds,script,git_commit,uncommitted_edits,outputs
 20261129T061926Z_memory_fight_size_state.json,memory_fight_size_state,failed,26.6,research/memory/m46_fight_size_state.py,4b425ba,True,
 20261129T062116Z_memory_fight_size_state.json,memory_fight_size_state,ok,62.5,research/memory/m46_fight_size_state.py,4b425ba,True,research/model/memory/m46_fight_size_state.json
 20261129T062752Z_memory_objectives.json,memory_objectives,ok,0.2,research/memory/m49_objectives.py,4b425ba,True,research/model/memory/m49_objectives.json
+20261201T001619Z_memory_nexus_state.json,memory_nexus_state,ok,434.8,research/memory/m51_nexus_state.py,9f8bd3f,True,research/model/memory/m51_nexus_state.json
+20261201T002425Z_memory_nexus_state.json,memory_nexus_state,ok,458.8,research/memory/m51_nexus_state.py,9f8bd3f,True,research/model/memory/m51_nexus_state.json
+20261201T003545Z_memory_nexus_open_real.json,memory_nexus_open_real,ok,434.1,research/memory/m52_nexus_open_real.py,9f8bd3f,True,research/model/memory/m52_nexus_open_real.json
+20261201T004916Z_memory_nexus_steps_check.json,memory_nexus_steps_check,ok,528.3,research/memory/m53_nexus_steps_check.py,9f8bd3f,True,research/model/memory/m53_nexus_steps_check.json
+20261201T010032Z_memory_nexus_steps_check.json,memory_nexus_steps_check,ok,641.4,research/memory/m53_nexus_steps_check.py,9f8bd3f,True,research/model/memory/m53_nexus_steps_check.json
+20261201T012438Z_memory_after_open_stop.json,memory_after_open_stop,ok,453.0,research/memory/m54_after_open_stop.py,9f8bd3f,True,research/model/memory/m54_after_open_stop.json
+20261201T014207Z_memory_push_check.json,memory_push_check,ok,438.5,research/memory/m55_push_check.py,9f8bd3f,True,research/model/memory/m55_push_check.json
+20261201T015011Z_memory_push_check.json,memory_push_check,ok,439.7,research/memory/m55_push_check.py,9f8bd3f,True,research/model/memory/m55_push_check.json
+20261201T020629Z_memory_push_app_fit.json,memory_push_app_fit,ok,494.9,research/memory/m56_push_app_fit.py,9f8bd3f,True,research/model/memory/m56_push_app.json
+20261201T022307Z_memory_nexus_alive_feed.json,memory_nexus_alive_feed,ok,479.1,research/memory/m57_nexus_alive_feed.py,9f8bd3f,True,research/model/memory/m57_nexus_alive_feed.json
+20261201T023123Z_memory_nexus_alive_feed.json,memory_nexus_alive_feed,ok,460.6,research/memory/m57_nexus_alive_feed.py,9f8bd3f,True,research/model/memory/m57_nexus_alive_feed.json
+20261201T050927Z_memory_push_kills.json,memory_push_kills,ok,402.4,research/memory/m58_push_kills.py,9f8bd3f,True,research/model/memory/m58_push_kills.json
+20261202T042510Z_memory_fit_credit.json,memory_fit_credit,ok,95.0,research/memory/m9_fit_credit.py,9f8bd3f,True,research/local/sim4/app_params/participants_v2.json research/local/sim4/app_params/killside_alive.json research/model/memory/m9_fit_credit.json
+20261202T044116Z_memory_open_base_fit.json,memory_open_base_fit,ok,946.5,research/memory/m42_open_base_fit.py,9f8bd3f,True,research/model/memory/m42_open_base_fit.json
+20261202T045114Z_memory_timing_fit.json,memory_timing_fit,ok,42.0,research/memory/m12_fit_timing.py,9f8bd3f,True,research/model/memory/m12_fit_timing.json
+20261202T045121Z_sim4_research_tables.json,sim4_research_tables,ok,1.1,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/sim-tables-research.js research/model/sim4/research_tables_check.json
+20261202T045642Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.4,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/heldout_inputs.json research/model/sim4/heldout_inputs_check.json
+20261202T091543Z_memory_tables.json,memory_tables,ok,4.5,research/memory/build_memory_tables.py,9f8bd3f,True,research/local/wf_memory/2026-09-01/memory_tables.json
+20261202T091705Z_memory_fit_credit.json,memory_fit_credit,ok,81.5,research/memory/m9_fit_credit.py,9f8bd3f,True,research/local/wf_memory/2026-09-01/m9_fit_credit.json
+20261202T091722Z_memory_timing_fit.json,memory_timing_fit,ok,15.6,research/memory/m12_fit_timing.py,9f8bd3f,True,research/local/wf_memory/2026-09-01/m12_fit_timing.json
+20261202T091756Z_memory_push_timing.json,memory_push_timing,ok,33.1,research/memory/m14_push_timing.py,9f8bd3f,True,research/local/wf_memory/2026-09-01/m14_push_timing.json
+20261202T091824Z_memory_tables.json,memory_tables,ok,5.1,research/memory/build_memory_tables.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/memory_tables.json
+20261202T091825Z_memory_tables.json,memory_tables,ok,5.7,research/memory/build_memory_tables.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/memory_tables.json
+20261202T091956Z_memory_fit_credit.json,memory_fit_credit,failed,89.4,research/memory/m9_fit_credit.py,9f8bd3f,True,
+20261202T091958Z_memory_fit_credit.json,memory_fit_credit,ok,92.2,research/memory/m9_fit_credit.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m9_fit_credit.json
+20261202T092016Z_memory_timing_fit.json,memory_timing_fit,ok,16.9,research/memory/m12_fit_timing.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m12_fit_timing.json
+20261202T092059Z_memory_push_timing.json,memory_push_timing,ok,42.3,research/memory/m14_push_timing.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m14_push_timing.json
+20261202T092123Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/sim-tables-research.js research/model/sim4/research_tables_check.json
+20261202T092152Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.4,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/heldout_inputs.json research/model/sim4/heldout_inputs_check.json
+20261202T092157Z_memory_fit_credit.json,memory_fit_credit,ok,89.5,research/memory/m9_fit_credit.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m9_fit_credit.json
+20261202T092202Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.4,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-09-08/inputs.json research/local/sim4/wf/2026-09-08/inputs_check.json
+20261202T092219Z_memory_timing_fit.json,memory_timing_fit,ok,20.2,research/memory/m12_fit_timing.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m12_fit_timing.json
+20261202T092220Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,9.6,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-09-01/inputs.json research/local/sim4/wf/2026-09-01/inputs_check.json
+20261202T092229Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.4,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-09-15/inputs.json research/local/sim4/wf/2026-09-15/inputs_check.json
+20261202T092239Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.4,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-09-22/inputs.json research/local/sim4/wf/2026-09-22/inputs_check.json
+20261202T092248Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.3,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-09-29/inputs.json research/local/sim4/wf/2026-09-29/inputs_check.json
+20261202T092259Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.8,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-10-06/inputs.json research/local/sim4/wf/2026-10-06/inputs_check.json
+20261202T092308Z_memory_push_timing.json,memory_push_timing,ok,47.6,research/memory/m14_push_timing.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m14_push_timing.json
+20261202T092308Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.7,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-10-13/inputs.json research/local/sim4/wf/2026-10-13/inputs_check.json
+20261202T092320Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,9.5,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-10-20/inputs.json research/local/sim4/wf/2026-10-20/inputs_check.json
+20261202T092330Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.2,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-10-27/inputs.json research/local/sim4/wf/2026-10-27/inputs_check.json
+20261202T092339Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.3,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-11-03/inputs.json research/local/sim4/wf/2026-11-03/inputs_check.json
+20261202T092349Z_sim4_heldout_inputs.json,sim4_heldout_inputs,ok,8.6,research/sim4/s4_heldout_inputs.py,9f8bd3f,True,research/local/sim4/wf/2026-11-10/inputs.json research/local/sim4/wf/2026-11-10/inputs_check.json
+20261202T092432Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-01/sim-tables.js research/local/sim4/wf/2026-09-01/tables_check.json
+20261202T092432Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-08/sim-tables.js research/local/sim4/wf/2026-09-08/tables_check.json
+20261202T092433Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-15/sim-tables.js research/local/sim4/wf/2026-09-15/tables_check.json
+20261202T092434Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-22/sim-tables.js research/local/sim4/wf/2026-09-22/tables_check.json
+20261202T093848Z_memory_fight_window.json,memory_fight_window,ok,1067.1,research/memory/m21_fight_window.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m21_fight_window.json
+20261202T094054Z_memory_fight_window.json,memory_fight_window,ok,1064.4,research/memory/m21_fight_window.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m21_fight_window.json
+20261202T094726Z_memory_outside_tables.json,memory_outside_tables,ok,516.8,research/memory/m26_outside_tables.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m26_outside_tables.json
+20261202T095013Z_memory_outside_tables.json,memory_outside_tables,ok,556.6,research/memory/m26_outside_tables.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m26_outside_tables.json
+20261202T095626Z_memory_fight_follow.json,memory_fight_follow,ok,539.2,research/memory/m37_fight_follow.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m37_fight_follow.json
+20261202T095922Z_memory_fight_follow.json,memory_fight_follow,ok,548.4,research/memory/m37_fight_follow.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m37_fight_follow.json
+20261202T100538Z_memory_fight_follow_app.json,memory_fight_follow_app,ok,550.6,research/memory/m39_fight_follow_app.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m39_fight_follow_app.json
+20261202T100816Z_memory_fight_follow_app.json,memory_fight_follow_app,ok,532.8,research/memory/m39_fight_follow_app.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m39_fight_follow_app.json
+20261202T101428Z_memory_open_base_fit.json,memory_open_base_fit,ok,529.2,research/memory/m42_open_base_fit.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m42_open_base_fit.json
+20261202T101712Z_memory_open_base_fit.json,memory_open_base_fit,ok,534.9,research/memory/m42_open_base_fit.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m42_open_base_fit.json
+20261202T102203Z_memory_push_check.json,memory_push_check,ok,453.5,research/memory/m55_push_check.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m55_push_check.json
+20261202T102457Z_memory_push_check.json,memory_push_check,ok,463.2,research/memory/m55_push_check.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m55_push_check.json
+20261202T102928Z_memory_push_kills.json,memory_push_kills,ok,443.2,research/memory/m58_push_kills.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m58_push_kills.json
+20261202T102940Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-29/sim-tables.js research/local/sim4/wf/2026-09-29/tables_check.json
+20261202T102940Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-06/sim-tables.js research/local/sim4/wf/2026-10-06/tables_check.json
+20261202T102941Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-13/sim-tables.js research/local/sim4/wf/2026-10-13/tables_check.json
+20261202T102941Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-20/sim-tables.js research/local/sim4/wf/2026-10-20/tables_check.json
+20261202T103230Z_memory_push_kills.json,memory_push_kills,ok,452.4,research/memory/m58_push_kills.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m58_push_kills.json
+20261202T103237Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-27/sim-tables.js research/local/sim4/wf/2026-10-27/tables_check.json
+20261202T103237Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-11-03/sim-tables.js research/local/sim4/wf/2026-11-03/tables_check.json
+20261202T103238Z_sim4_research_tables.json,sim4_research_tables,ok,0.3,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-11-10/sim-tables.js research/local/sim4/wf/2026-11-10/tables_check.json
+20261202T224259Z_memory_push_tables.json,memory_push_tables,ok,0.2,research/memory/m60_push_tables.py,9f8bd3f,True,research/model/memory/m60_push_tables.json
+20261202T224259Z_memory_push_tables.json,memory_push_tables,ok,0.1,research/memory/m60_push_tables.py,9f8bd3f,True,research/local/wf_memory/2026-09-29/m60_push_tables.json
+20261202T224259Z_memory_push_tables.json,memory_push_tables,ok,0.1,research/memory/m60_push_tables.py,9f8bd3f,True,research/local/wf_memory/2026-10-27/m60_push_tables.json
+20261202T231001Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/sim-tables-research.js research/model/sim4/research_tables_check.json
+20261202T231001Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-01/sim-tables.js research/local/sim4/wf/2026-09-01/tables_check.json
+20261202T231001Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-08/sim-tables.js research/local/sim4/wf/2026-09-08/tables_check.json
+20261202T231002Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-15/sim-tables.js research/local/sim4/wf/2026-09-15/tables_check.json
+20261202T231002Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-22/sim-tables.js research/local/sim4/wf/2026-09-22/tables_check.json
+20261202T231002Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-09-29/sim-tables.js research/local/sim4/wf/2026-09-29/tables_check.json
+20261202T231003Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-06/sim-tables.js research/local/sim4/wf/2026-10-06/tables_check.json
+20261202T231003Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-13/sim-tables.js research/local/sim4/wf/2026-10-13/tables_check.json
+20261202T231003Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-20/sim-tables.js research/local/sim4/wf/2026-10-20/tables_check.json
+20261202T231004Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-10-27/sim-tables.js research/local/sim4/wf/2026-10-27/tables_check.json
+20261202T231004Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-11-03/sim-tables.js research/local/sim4/wf/2026-11-03/tables_check.json
+20261202T231004Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-11-10/sim-tables.js research/local/sim4/wf/2026-11-10/tables_check.json

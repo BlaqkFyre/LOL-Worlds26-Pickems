@@ -1,0 +1,60 @@
+{
+ "source": "research/memory/m57_nexus_alive_feed.py (1 Dec 2026 AEST)",
+ "feed games": 98,
+ "health check: death increments, share with health 0 at the death frame and 1, 2, 3 frames later": [
+  2578,
+  [
+   0.504,
+   0.893,
+   0.865,
+   0.858
+  ]
+ ],
+ "last frame: seconds before the game's length (q10, 50, 90)": [
+  0.0,
+  1.0,
+  3.0
+ ],
+ "feed: losers alive at the last frame (share 0..5)": [
+  0.133,
+  0.224,
+  0.306,
+  0.163,
+  0.122,
+  0.051
+ ],
+ "feed: losers alive 10 s before the last frame (share 0..5)": [
+  0.122,
+  0.357,
+  0.204,
+  0.204,
+  0.092,
+  0.02
+ ],
+ "games in both (feed and m51)": 91,
+ "same games: feed | m51, losers alive (share 0..5)": [
+  [
+   0.121,
+   0.231,
+   0.297,
+   0.165,
+   0.132,
+   0.055
+  ],
+  [
+   0.198,
+   0.297,
+   0.286,
+   0.121,
+   0.077,
+   0.022
+  ]
+ ],
+ "same games: m51 minus feed (share -2 or less, -1, 0, +1, +2 or more)": [
+  0.099,
+  0.297,
+  0.571,
+  0.033,
+  0.0
+ ]
+}

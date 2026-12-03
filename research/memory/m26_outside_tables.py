@@ -27,7 +27,7 @@ import m21_fight_window as F
 import m23_window_outside as O
 import m25_joint_replay as R5
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 ARGS = sys.argv[1:]
 MODEL = ARGS[ARGS.index("--model") + 1] if "--model" in ARGS and ARGS.index("--model") + 1 < len(ARGS) else None
 WRITE_APP = "--app" in ARGS
@@ -88,33 +88,35 @@ def main():
         XP = {(g, str(p).lower()): (a, b, c, d) for g, p, a, b, c, d in zip(o_.gameid, o_.playername, o_.xpat10, o_.xpat15, o_.xpat20, o_.xpat25)}
         DT = json.load(open(DTJ)); AVG = tuple(np.mean([DT["role_xp"][r] for r in config.ROLES], axis=0))
         Rs = {"source": "research/memory/m26_outside_tables.py", "model": MODEL}
-        for copy in ("research", "app"):
+        for copy in config.COPIES:
             ns = rates(copy, tag="m26"); info, ev = ns["info"], ns["ev"]
             if copy == "app": ns["ev"] = ev[ev.gid.map(info.date) < APP_CUT]; ns["info"] = info[info.date < APP_CUT]
             DEAD, matched = dead_intervals(ns["info"], ns["ev"], XP, AVG, DT)
             Rs[copy] = {"deaths matched": matched, **fit_copy(ns, DEAD)}
-        bp, mo = F.app_tables(); A = Rs["app"]
-        port = {"base_push_fight (differences)": F.diffs(A["base push, all rows (port check)"]["coef"], bp),
-                "monsters (differences)": {k: F.diffs(A["monsters, all rows (port check)"][k]["coef"], v) for k, v in mo.items() if k in A["monsters, all rows (port check)"]}}
-        port["identical"] = {"base push": all(abs(v) < 1e-9 for v in port["base_push_fight (differences)"].values()),
-                             "monsters": all(abs(v) < 1e-9 for d_ in port["monsters (differences)"].values() for v in d_.values())}
-        Rs["port check"] = port
-        W = A["window"]
-        Rs["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m26_outside_tables.py ({MODEL}), gol.gg timelines before {APP_CUT}", "chain_s": F.CHAIN, "options": F.OPT,
-                           # free: the joint fit's window terms; fixed: m21's
-                           "stage1": A["outside"].get("window stage1", W["stage 1 coef"]), "stage2": A["outside"].get("window stage2", W["stage 2 coef"]),
-                           "take_q": W["take times s (21 quantiles; option x players alive, n >= 20)"],
-                           "outside": A["outside"],
-                           "base_push": {k: A["base push, without windows and outside chains"][k] for k in ("coef", "clear_fight_cutoff")},
-                           "monsters": {k: v["coef"] for k, v in A["monsters, without windows and outside chains"].items()}}
-        if WRITE_APP:
-            if not all(port["identical"].values()): raise SystemExit("port check failed: js/sim-tables.js not written")
-            F.write_app(app_layout(Rs["app block"]))
-        run.result("port identical", port["identical"])
+        if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+            bp, mo = F.app_tables(); A = Rs["app"]
+            port = {"base_push_fight (differences)": F.diffs(A["base push, all rows (port check)"]["coef"], bp),
+                    "monsters (differences)": {k: F.diffs(A["monsters, all rows (port check)"][k]["coef"], v) for k, v in mo.items() if k in A["monsters, all rows (port check)"]}}
+            port["identical"] = {"base push": all(abs(v) < 1e-9 for v in port["base_push_fight (differences)"].values()),
+                                 "monsters": all(abs(v) < 1e-9 for d_ in port["monsters (differences)"].values() for v in d_.values())}
+            Rs["port check"] = port
+            W = A["window"]
+            Rs["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m26_outside_tables.py ({MODEL}), gol.gg timelines before {APP_CUT}", "chain_s": F.CHAIN, "options": F.OPT,
+                               # free: the joint fit's window terms; fixed: m21's
+                               "stage1": A["outside"].get("window stage1", W["stage 1 coef"]), "stage2": A["outside"].get("window stage2", W["stage 2 coef"]),
+                               "take_q": W["take times s (21 quantiles; option x players alive, n >= 20)"],
+                               "outside": A["outside"],
+                               "base_push": {k: A["base push, without windows and outside chains"][k] for k in ("coef", "clear_fight_cutoff")},
+                               "monsters": {k: v["coef"] for k, v in A["monsters, without windows and outside chains"].items()}}
+            if WRITE_APP:
+                if not all(port["identical"].values()): raise SystemExit("port check failed: js/sim-tables.js not written")
+                F.write_app(app_layout(Rs["app block"]))
+            run.result("port identical", port["identical"])
         run.result("research base push held-out", Rs["research"]["base push, without windows and outside chains"]["held-out log loss on kept minutes (this refit | m21's window-only refit)"])
         run.save_json(OUT / "m26_outside_tables.json", Rs)
-        print(json.dumps({"port check": port, "research counts": Rs["research"]["counts"], "app counts": Rs["app"]["counts"],
-                          "research base push held-out": Rs["research"]["base push, without windows and outside chains"]["held-out log loss on kept minutes (this refit | m21's window-only refit)"]}, indent=1))
+        if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+            print(json.dumps({"port check": port, "research counts": Rs["research"]["counts"], "app counts": Rs["app"]["counts"],
+                              "research base push held-out": Rs["research"]["base push, without windows and outside chains"]["held-out log loss on kept minutes (this refit | m21's window-only refit)"]}, indent=1))
 
 if __name__ == "__main__":
     if "--write-app" in ARGS:

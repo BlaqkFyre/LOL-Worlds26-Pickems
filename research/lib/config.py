@@ -27,6 +27,14 @@ ROLES = ["top", "jng", "mid", "bot", "sup"]
 WORLDS_FROM = "2026-10-01"     # the file's "WLDs" rows before this are a regional qualifier, not Worlds (CLAUDE.md)
 TUNE_FROM, SPLIT = "2026-08-01", "2026-09-01"   # settings are chosen fitting before TUNE_FROM, judging TUNE_FROM..SPLIT; tests from SPLIT
 WORLDS_PATCH = "16.20"
+# Research cutoff (2 Dec 2026 AEST; walk-forward option B, research/memory/research-sim-port-plan.md): RESEARCH_CUTOFF=<date> moves the
+# research split to that date for the memory fits; their results then go to research/local/wf_memory/<date>/ (never research/model),
+# and their app copies and js/ writes are skipped. Unset = every script exactly as before.
+import os as _os
+SPLIT = _os.environ.get("RESEARCH_CUTOFF", SPLIT)
+CUTOFF_RUN = "RESEARCH_CUTOFF" in _os.environ
+MEMORY_OUT = R / "local" / "wf_memory" / SPLIT if CUTOFF_RUN else MODEL_DIR / "memory"
+COPIES = ("research",) if CUTOFF_RUN else ("research", "app")
 
 # sizes the data must have; data.check() stops a script when one is off
 EXPECT = {"worlds_games": 98, "major_games": 2888, "timeline_matched": 640, "worlds_timelines": 94}

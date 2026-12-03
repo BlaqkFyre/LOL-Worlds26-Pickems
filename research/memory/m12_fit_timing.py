@@ -24,10 +24,10 @@ import numpy as np, pandas as pd
 from lib import config, data
 from lib.runlog import Run
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 APP_CUT = "2026-11-10"
 L3 = config.R / "local" / "sim3"
-INP = {"research": {"cut": config.SPLIT, "wf": False, "v1": config.R / "model" / "sim2" / "v1_games.csv", "comp": L3 / "out_11nov" / "comp3_games.csv"},
+INP = {"research": {"cut": config.SPLIT, "wf": config.CUTOFF_RUN, "v1": config.R / "model" / "sim2" / "v1_games.csv", "comp": L3 / "out_11nov" / "comp3_games.csv"},
        "app": {"cut": APP_CUT, "wf": True, "v1": config.R / "local" / "sim1" / "v1_all" / "v1_games_all_fresh.csv",
                "comp": L3 / "refit_1110_v1fresh" / "fit" / "comp3_games.csv"}}
 APP_COUNT_EARLY = config.ROOT / "research" / "local" / "sim4" / "app_params" / "fighttypes.json"   # the app's table (also in js/sim-tables.js)
@@ -152,7 +152,7 @@ with Run("memory_timing_fit", params={"app_cut": APP_CUT, "split": config.SPLIT,
          inputs=[config.TL_MATCH, config.TL_EVENTS, config.TL_GOLD] + [p for c in INP.values() for p in (c["v1"], c["comp"])] + [APP_COUNT_EARLY]) as run:
     tm, ev, gold = data.timelines()
     R = {}
-    for name, inp in INP.items():
+    for name, inp in [(k, INP[k]) for k in config.COPIES]:
         M = games(tm, inp); PAN, ST = panel(M, ev, gold); C = count_fits(PAN)
         tr_g = set(M.gid[M.split == "train"])
         G = event_gaps(ev, tr_g); gt, gi = gap_tables(G)
@@ -161,25 +161,30 @@ with Run("memory_timing_fit", params={"app_cut": APP_CUT, "split": config.SPLIT,
         if name == "research":
             R[name]["start seconds (games from 1 Sep and Worlds)"] = start_seconds(ST, ["test", "worlds"])
             Gt = event_gaps(ev, set(M.gid[M.split != "train"])); R[name]["gaps (games from 1 Sep and Worlds)"] = gap_tables(Gt)[1]
-    # the port check: the old terms on the app's inputs give the app's count_early
-    app_ce = json.load(open(APP_COUNT_EARLY))["count_early"]["coef"]
-    diff = max(abs(app_ce[k] - R["app"]["count"]["old"][k]) for k in N_OLD)
-    R["port check: app count_early refitted v the app's table (largest gap)"] = diff
-    if diff > 1e-4: raise RuntimeError(f"port check failed: the refit of today's count_early differs from the app's table by {diff}")
-    for s, v in R["research"]["count"]["score"].items():
-        run.result(f"research {s} deviance today v minute terms", [v["today's count_early"], v["minute terms"]])
-    run.result("port check largest gap", diff)
-    A = R["app"]
-    TT = {"cutoff": APP_CUT, "source": f"research/memory/m12_fit_timing.py, gol.gg timelines before {APP_CUT} ({A['games']['train']} games)",
-          "count_early": A["count"]["new"], "start_q": {k: v["q"] for k, v in A["start seconds (training games)"].items()}, "gap_q": A["_gap_tables"]}
-    JS = config.ROOT / "js" / "sim-tables.js"
-    START, END = "/* timing tables: BUILT BY research/memory/m12_fit_timing.py, never edit by hand */", "/* end timing tables */"
-    block = f"{START}\nwindow.SIM_TABLES.timing = {json.dumps(TT, separators=(',', ':'))};\n{END}\n"
-    js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
-    tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
+    if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+        # the port check: the old terms on the app's inputs give the app's count_early
+        app_ce = json.load(open(APP_COUNT_EARLY))["count_early"]["coef"]
+        diff = max(abs(app_ce[k] - R["app"]["count"]["old"][k]) for k in N_OLD)
+        R["port check: app count_early refitted v the app's table (largest gap)"] = diff
+        if diff > 1e-4: raise RuntimeError(f"port check failed: the refit of today's count_early differs from the app's table by {diff}")
+        for s, v in R["research"]["count"]["score"].items():
+            run.result(f"research {s} deviance today v minute terms", [v["today's count_early"], v["minute terms"]])
+        run.result("port check largest gap", diff)
+        A = R["app"]
+        TT = {"cutoff": APP_CUT, "source": f"research/memory/m12_fit_timing.py, gol.gg timelines before {APP_CUT} ({A['games']['train']} games)",
+              "count_early": A["count"]["new"], "start_q": {k: v["q"] for k, v in A["start seconds (training games)"].items()}, "gap_q": A["_gap_tables"]}
+        JS = config.ROOT / "js" / "sim-tables.js"
+        START, END = "/* timing tables: BUILT BY research/memory/m12_fit_timing.py, never edit by hand */", "/* end timing tables */"
+        block = f"{START}\nwindow.SIM_TABLES.timing = {json.dumps(TT, separators=(',', ':'))};\n{END}\n"
+        js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
+        tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
+    Rr = R["research"]   # research block in the app's shape (2 Dec 2026 AEST; research/memory/research-sim-port-plan.md, step 1)
+    RB = {"cutoff": config.SPLIT, "source": f"research/memory/m12_fit_timing.py, gol.gg timelines before {config.SPLIT} ({Rr['games']['train']} games)",
+          "count_early": Rr["count"]["new"], "start_q": {k: v["q"] for k, v in Rr["start seconds (training games)"].items()}, "gap_q": Rr["_gap_tables"]}
     for c in R.values():
         if isinstance(c, dict): c.pop("_gap_tables", None)
-    R["app tables"] = TT
+    R["research block (app shape)"] = RB
+    if not config.CUTOFF_RUN: R["app tables"] = TT
     run.save_json(OUT / "m12_fit_timing.json", R)
     print(json.dumps({k: R[k] for k in ("research",)}, indent=1)[:12000])
-    print("port check", diff)
+    if not config.CUTOFF_RUN: print("port check", diff)

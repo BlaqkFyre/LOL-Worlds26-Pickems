@@ -1,0 +1,64 @@
+{
+ "name": "sim4_heldout_inputs",
+ "started_utc": "2026-12-02T09:22:50",
+ "script": {
+  "path": "research/sim4/s4_heldout_inputs.py",
+  "sha256": "41c6b19b9fb9e8c024d184d62c0e6808f08a2ae9907d5a4e22f2d84cf5e6942e",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "cutoff": "2026-10-06",
+  "test_end": "2026-10-13",
+  "options": "typed,pf,ll"
+ },
+ "inputs": [
+  {
+   "path": "research/local/sim3/wf_hl/2026-10-06/fit/lanes3_features.csv",
+   "bytes": 1071286,
+   "modified": "2026-11-11T16:51:41",
+   "sha256": "466b0a1a8aa5e8397da54dfc20be510780ad494d18c93d3087abe3596732a53f"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-10-06/fit/comp3_games.csv",
+   "bytes": 223934,
+   "modified": "2026-11-11T16:51:44",
+   "sha256": "8b7858410312e7d6a3b9d38129b152441c1f96d87a38dae209c83d9455d16cd6"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-10-06/fit/lanelevel_features.csv",
+   "bytes": 225865,
+   "modified": "2026-11-12T16:39:03",
+   "sha256": "647ad2ccd783b60aaa79ac1af77d85774cfc14c4d6bfc992a80445a73d4c4eb4"
+  },
+  {
+   "path": "research/model/sim2/v1_games.csv",
+   "bytes": 491255,
+   "modified": "2026-11-11T12:31:26",
+   "sha256": "635bb8bb28db2ff92d419ade178dbc3a4c7da498c2e7b4c8f7c1f8ccb2af050c"
+  }
+ ],
+ "record": "20261202T092259Z_sim4_heldout_inputs.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 8.8,
+ "results": {
+  "counts": [
+   2588,
+   32,
+   0
+  ],
+  "port-check match": {}
+ },
+ "outputs": [
+  {
+   "path": "research/local/sim4/wf/2026-10-06/inputs.json",
+   "sha256": "1ceb279695acedc22a8fe1689fa0eb4cb7b7c7a430594a07bd548201c3ee0c74"
+  },
+  {
+   "path": "research/local/sim4/wf/2026-10-06/inputs_check.json",
+   "sha256": "57f355b1d0de64f206a183c8850632cd3f9f7b1708d4e9c9ff48b3908ca810a6"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -37,9 +37,10 @@ with Run("memory_tables", params={"cutoff": config.SPLIT}, inputs=[config.TL_MAT
          "nexus_gap": [round(float(v), 1) for v in np.quantile(nx, Q)], "struct_gap": [round(float(v), 1) for v in np.quantile(sg, Q)],
          "kill_gap": [round(float(v), 1) for v in np.quantile(kg, Q)], "base_gap": [round(float(v), 1) for v in np.quantile(bg, Q)]}
     block = f"{START}\nwindow.SIM_TABLES.memory = {json.dumps(M, separators=(',', ':'))};\n{END}\n"
-    js = JS.read_text(encoding="utf-8")
-    js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
-    tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
+    if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+        js = JS.read_text(encoding="utf-8")
+        js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
+        tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
     run.result("games", int(tm.gameid.nunique())); run.result("nexus gaps", len(nx)); run.result("structure gaps", len(sg)); run.result("kill gaps", len(kg)); run.result("base gaps", len(bg))
-    run.save_json(config.MODEL_DIR / "memory" / "memory_tables.json", M)
-    print(json.dumps(M, indent=1)); print("written", JS)
+    run.save_json(config.MEMORY_OUT / "memory_tables.json", M)
+    print(json.dumps(M, indent=1)); print("written", config.MEMORY_OUT if config.CUTOFF_RUN else JS)

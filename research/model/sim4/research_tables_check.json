@@ -1,0 +1,242 @@
+{
+ "spread/params = ek.zip ek/params": {
+  "params3.json": true,
+  "fighttypes.json": true,
+  "earlykills.json": true,
+  "participants.json": true,
+  "firstdragon.json": true
+ },
+ "shape differences (research v app)": {
+  "P": [
+   "P.gold_feedback_within: type NoneType v app dict",
+   "P.taker_within.dragon: missing in research",
+   "P.taker_within.grub: missing in research",
+   "P.taker_within.herald: missing in research",
+   "P.taker_within.baron: missing in research",
+   "P.taker_within.elder: missing in research",
+   "P.endings: missing in research",
+   "P.fight_typed.size_table_early.small.5-9.3: missing in research",
+   "P.fight_typed.size_mean.test.0-13: only in research",
+   "P.fight_typed.size_mean.test.14-24: only in research",
+   "P.fight_typed.size_mean.test.25-34: only in research",
+   "P.fight_typed.size_mean.test.35+: only in research",
+   "P.fight_typed.kills_share_by_type.test.skirmish: only in research",
+   "P.fight_typed.kills_share_by_type.test.small: only in research",
+   "P.fight_typed.kills_share_by_type.test.teamfight: only in research",
+   "P.lane_level.r2.top.Worlds: only in research",
+   "P.lane_level.r2.jng.Worlds: only in research",
+   "P.lane_level.r2.mid.Worlds: only in research",
+   "P.lane_level.r2.bot.Worlds: only in research",
+   "P.lane_level.r2.sup.Worlds: only in research",
+   "P.lane_level.r2_pregame.top.Worlds: only in research",
+   "P.lane_level.r2_pregame.jng.Worlds: only in research",
+   "P.lane_level.r2_pregame.mid.Worlds: only in research",
+   "P.lane_level.r2_pregame.bot.Worlds: only in research",
+   "P.lane_level.r2_pregame.sup.Worlds: only in research",
+   "P.lane_level.kill_role.killer.logloss.from cutoff: only in research",
+   "P.lane_level.kill_role.killer.logloss.Worlds: only in research",
+   "P.lane_level.kill_role.victim.logloss.from cutoff: only in research",
+   "P.lane_level.kill_role.victim.logloss.Worlds: only in research"
+  ],
+  "cal.default": [],
+  "memory": [],
+  "credit": [],
+  "timing": [],
+  "push": [],
+  "window": [
+   "window.take_q.dragon.even or behind: missing in research",
+   "window.take_q.elder.ahead 3+: missing in research",
+   "window.take_q.herald.ahead 3+: missing in research",
+   "window.monsters.elder: missing in research",
+   "window.outside.monsters.elder: missing in research"
+  ],
+  "follow": [],
+  "open": [],
+  "nexus_push": []
+ },
+ "block differs in value from the app's": {
+  "memory": false,
+  "credit": true,
+  "timing": true,
+  "push": true,
+  "window": true,
+  "follow": true,
+  "open": true,
+  "nexus_push": true
+ },
+ "top-level keys left out (inputs come from Python)": [
+  "built",
+  "fit_dir",
+  "v1",
+  "players",
+  "champs",
+  "comfort",
+  "synergy",
+  "together",
+  "skill_key",
+  "main_skills",
+  "pog"
+ ],
+ "cal.default (research | app)": [
+  {
+   "gain": 1.563,
+   "lane_mu": 1.0,
+   "lane_k": 1.0,
+   "fight_eps": 1.0,
+   "style_mode": "timing",
+   "form": "off",
+   "fight_model": "typed",
+   "push_fight": "on",
+   "lane_level": "on",
+   "early_kills": "counts",
+   "first_dragon_taker": "on",
+   "fight_players": "on",
+   "event_order": "on"
+  },
+  {
+   "gain": 1.597,
+   "lane_mu": 1.0,
+   "lane_k": 1.0,
+   "fight_eps": 1.05,
+   "style_mode": "timing",
+   "form": "off",
+   "fight_model": "typed",
+   "push_fight": "on",
+   "lane_level": "on",
+   "early_kills": "counts",
+   "first_dragon_taker": "on",
+   "fight_players": "on",
+   "event_order": "on"
+  }
+ ],
+ "13 Nov research scores (the run cal comes from)": {
+  "who_wins": {
+   "from 1 Sep": {
+    "n": 94,
+    "sim": {
+     "logloss": 0.6041,
+     "brier": 0.2095,
+     "fav": 0.681
+    },
+    "v1": {
+     "logloss": 0.6173,
+     "brier": 0.2159,
+     "fav": 0.649
+    },
+    "coin": {
+     "logloss": 0.6931,
+     "brier": 0.25,
+     "fav": 0.426
+    },
+    "mean_abs_gap_to_v1": 0.0559,
+    "corr_with_v1": 0.946,
+    "bands": {
+     "(0.1, 0.2]": {
+      "n": 1,
+      "said": 0.17,
+      "won": 1.0
+     },
+     "(0.2, 0.3]": {
+      "n": 4,
+      "said": 0.234,
+      "won": 0.25
+     },
+     "(0.3, 0.4]": {
+      "n": 16,
+      "said": 0.362,
+      "won": 0.25
+     },
+     "(0.4, 0.5]": {
+      "n": 11,
+      "said": 0.447,
+      "won": 0.455
+     },
+     "(0.5, 0.6]": {
+      "n": 19,
+      "said": 0.548,
+      "won": 0.684
+     },
+     "(0.6, 0.7]": {
+      "n": 17,
+      "said": 0.647,
+      "won": 0.471
+     },
+     "(0.7, 0.8]": {
+      "n": 13,
+      "said": 0.754,
+      "won": 0.769
+     },
+     "(0.8, 0.9]": {
+      "n": 13,
+      "said": 0.853,
+      "won": 0.923
+     }
+    }
+   },
+   "Worlds": {
+    "n": 94,
+    "sim": {
+     "logloss": 0.6041,
+     "brier": 0.2095,
+     "fav": 0.681
+    },
+    "v1": {
+     "logloss": 0.6173,
+     "brier": 0.2159,
+     "fav": 0.649
+    },
+    "coin": {
+     "logloss": 0.6931,
+     "brier": 0.25,
+     "fav": 0.426
+    },
+    "mean_abs_gap_to_v1": 0.0559,
+    "corr_with_v1": 0.946,
+    "bands": {
+     "(0.1, 0.2]": {
+      "n": 1,
+      "said": 0.17,
+      "won": 1.0
+     },
+     "(0.2, 0.3]": {
+      "n": 4,
+      "said": 0.234,
+      "won": 0.25
+     },
+     "(0.3, 0.4]": {
+      "n": 16,
+      "said": 0.362,
+      "won": 0.25
+     },
+     "(0.4, 0.5]": {
+      "n": 11,
+      "said": 0.447,
+      "won": 0.455
+     },
+     "(0.5, 0.6]": {
+      "n": 19,
+      "said": 0.548,
+      "won": 0.684
+     },
+     "(0.6, 0.7]": {
+      "n": 17,
+      "said": 0.647,
+      "won": 0.471
+     },
+     "(0.7, 0.8]": {
+      "n": 13,
+      "said": 0.754,
+      "won": 0.769
+     },
+     "(0.8, 0.9]": {
+      "n": 13,
+      "said": 0.853,
+      "won": 0.923
+     }
+    }
+   }
+  },
+  "n_sims_per_game": 1000,
+  "test_league": "WLDs"
+ }
+}

@@ -1,0 +1,1307 @@
+{
+ "source": "research/memory/m55_push_check.py (1 Dec 2026 AEST)",
+ "deaths matched to the file's XP": [
+  17192,
+  17665
+ ],
+ "inputs": [
+  "intercept",
+  "1 nexus tower down",
+  "2 nexus towers down",
+  "inhibitors down",
+  "losers alive",
+  "winners alive",
+  "per_10s_until_first_back",
+  "per_10s_until_all_back",
+  "per_1k_lead",
+  "per_v1_logit",
+  "baron_buff",
+  "elder_buff",
+  "from 25",
+  "from 35"
+ ],
+ "rows: B0 won fights with an enemy T3 down | of them B1 (an inhibitor down) | of them B2 (a nexus tower down)": [
+  818,
+  628,
+  319
+ ],
+ "real Nexus kills": 620,
+ "A1": {
+  "share of rows (B0 | B1 | B2)": [
+   0.817,
+   0.871,
+   0.959
+  ],
+  "Nexus within 60 s of t1 (label 1 | label 0)": [
+   0.886,
+   0.0
+  ],
+  "coverage of real Nexus kills (trigger B0 | B1 | B2)": [
+   0.808,
+   0.716,
+   0.471
+  ],
+  "Worlds coverage (B0 | B1 | B2)": [
+   0.802,
+   0.714,
+   0.527
+  ],
+  "check, trigger B0": {
+   "coef": {
+    "intercept": -1.3836,
+    "1 nexus tower down": 0.3377,
+    "2 nexus towers down": 1.0641,
+    "inhibitors down": 0.3376,
+    "losers alive": -1.0683,
+    "winners alive": 0.5029,
+    "per_10s_until_first_back": 0.1664,
+    "per_10s_until_all_back": -0.0047,
+    "per_1k_lead": 0.134,
+    "per_v1_logit": -0.0691,
+    "baron_buff": 0.6709,
+    "elder_buff": 1.1936,
+    "from 25": 0.7044,
+    "from 35": -0.0037
+   },
+   "test": {
+    "rows": 192,
+    "real share": 0.839,
+    "log loss (model | train base rate)": [
+     0.291,
+     0.448
+    ],
+    "AUC": 0.885,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      1,
+      0.161,
+      0.0
+     ],
+     [
+      "0.2-0.4",
+      14,
+      0.302,
+      0.429
+     ],
+     [
+      "0.4-0.6",
+      19,
+      0.505,
+      0.474
+     ],
+     [
+      "0.6-0.8",
+      23,
+      0.722,
+      0.783
+     ],
+     [
+      "0.8-1.0",
+      135,
+      0.944,
+      0.948
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 114,
+    "real share": 0.868,
+    "log loss (model | train base rate)": [
+     0.271,
+     0.407
+    ],
+    "AUC": 0.896,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      3,
+      0.115,
+      0.333
+     ],
+     [
+      "0.2-0.4",
+      3,
+      0.309,
+      0.667
+     ],
+     [
+      "0.4-0.6",
+      10,
+      0.522,
+      0.7
+     ],
+     [
+      "0.6-0.8",
+      17,
+      0.683,
+      0.588
+     ],
+     [
+      "0.8-1.0",
+      81,
+      0.945,
+      0.975
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 306,
+    "real share": 0.85,
+    "log loss (model | train base rate)": [
+     0.284,
+     0.433
+    ],
+    "AUC": 0.889,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      4,
+      0.126,
+      0.25
+     ],
+     [
+      "0.2-0.4",
+      17,
+      0.303,
+      0.471
+     ],
+     [
+      "0.4-0.6",
+      29,
+      0.511,
+      0.552
+     ],
+     [
+      "0.6-0.8",
+      40,
+      0.705,
+      0.7
+     ],
+     [
+      "0.8-1.0",
+      216,
+      0.944,
+      0.958
+     ]
+    ]
+   }
+  },
+  "check, trigger B1": {
+   "coef": {
+    "intercept": -0.3171,
+    "1 nexus tower down": 0.1883,
+    "2 nexus towers down": 1.0167,
+    "inhibitors down": 0.1,
+    "losers alive": -1.2806,
+    "winners alive": 0.5696,
+    "per_10s_until_first_back": 0.1922,
+    "per_10s_until_all_back": -0.0216,
+    "per_1k_lead": 0.158,
+    "per_v1_logit": -0.1822,
+    "baron_buff": 0.7437,
+    "elder_buff": 0.7884,
+    "from 25": 0.0894,
+    "from 35": 0.0519
+   },
+   "test": {
+    "rows": 154,
+    "real share": 0.896,
+    "log loss (model | train base rate)": [
+     0.23,
+     0.344
+    ],
+    "AUC": 0.89,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      2,
+      0.185,
+      0.5
+     ],
+     [
+      "0.2-0.4",
+      8,
+      0.321,
+      0.25
+     ],
+     [
+      "0.4-0.6",
+      10,
+      0.516,
+      0.7
+     ],
+     [
+      "0.6-0.8",
+      17,
+      0.721,
+      0.824
+     ],
+     [
+      "0.8-1.0",
+      117,
+      0.96,
+      0.974
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 87,
+    "real share": 0.931,
+    "log loss (model | train base rate)": [
+     0.189,
+     0.284
+    ],
+    "AUC": 0.897,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.2-0.4",
+      1,
+      0.362,
+      1.0
+     ],
+     [
+      "0.4-0.6",
+      5,
+      0.54,
+      0.6
+     ],
+     [
+      "0.6-0.8",
+      9,
+      0.692,
+      0.778
+     ],
+     [
+      "0.8-1.0",
+      72,
+      0.954,
+      0.972
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 241,
+    "real share": 0.909,
+    "log loss (model | train base rate)": [
+     0.215,
+     0.322
+    ],
+    "AUC": 0.891,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      2,
+      0.185,
+      0.5
+     ],
+     [
+      "0.2-0.4",
+      9,
+      0.325,
+      0.333
+     ],
+     [
+      "0.4-0.6",
+      15,
+      0.524,
+      0.667
+     ],
+     [
+      "0.6-0.8",
+      26,
+      0.711,
+      0.808
+     ],
+     [
+      "0.8-1.0",
+      189,
+      0.957,
+      0.974
+     ]
+    ]
+   }
+  },
+  "check, trigger B2": {
+   "coef": {
+    "intercept": -0.0925,
+    "1 nexus tower down": -0.3466,
+    "2 nexus towers down": 0.2541,
+    "inhibitors down": 0.5454,
+    "losers alive": -1.2288,
+    "winners alive": 0.6709,
+    "per_10s_until_first_back": -0.0353,
+    "per_10s_until_all_back": 0.002,
+    "per_1k_lead": 0.1901,
+    "per_v1_logit": 0.0614,
+    "baron_buff": 0.6857,
+    "elder_buff": 0.9588,
+    "from 25": -0.3452,
+    "from 35": 0.2235
+   },
+   "test": {
+    "rows": 80,
+    "real share": 0.988,
+    "log loss (model | train base rate)": [
+     0.135,
+     0.095
+    ],
+    "AUC": 0.38,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.4-0.6",
+      2,
+      0.442,
+      1.0
+     ],
+     [
+      "0.6-0.8",
+      6,
+      0.714,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      72,
+      0.97,
+      0.986
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 49,
+    "real share": 0.98,
+    "log loss (model | train base rate)": [
+     0.054,
+     0.117
+    ],
+    "AUC": 1.0,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.6-0.8",
+      2,
+      0.72,
+      0.5
+     ],
+     [
+      "0.8-1.0",
+      47,
+      0.978,
+      1.0
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 129,
+    "real share": 0.984,
+    "log loss (model | train base rate)": [
+     0.104,
+     0.103
+    ],
+    "AUC": 0.677,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.4-0.6",
+      2,
+      0.442,
+      1.0
+     ],
+     [
+      "0.6-0.8",
+      8,
+      0.716,
+      0.875
+     ],
+     [
+      "0.8-1.0",
+      119,
+      0.973,
+      0.992
+     ]
+    ]
+   }
+  }
+ },
+ "A2": {
+  "share of rows (B0 | B1 | B2)": [
+   0.688,
+   0.768,
+   0.937
+  ],
+  "Nexus within 60 s of t1 (label 1 | label 0)": [
+   1.0,
+   0.114
+  ],
+  "coverage of real Nexus kills (trigger B0 | B1 | B2)": [
+   0.797,
+   0.706,
+   0.471
+  ],
+  "Worlds coverage (B0 | B1 | B2)": [
+   0.78,
+   0.692,
+   0.527
+  ],
+  "check, trigger B0": {
+   "coef": {
+    "intercept": -1.96,
+    "1 nexus tower down": 0.8289,
+    "2 nexus towers down": 2.1136,
+    "inhibitors down": 0.6248,
+    "losers alive": -1.5909,
+    "winners alive": 0.5658,
+    "per_10s_until_first_back": 0.2517,
+    "per_10s_until_all_back": 0.0765,
+    "per_1k_lead": 0.0617,
+    "per_v1_logit": -0.1624,
+    "baron_buff": 0.7831,
+    "elder_buff": 0.7159,
+    "from 25": 0.33,
+    "from 35": -0.1023
+   },
+   "test": {
+    "rows": 192,
+    "real share": 0.729,
+    "log loss (model | train base rate)": [
+     0.295,
+     0.594
+    ],
+    "AUC": 0.93,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      29,
+      0.089,
+      0.103
+     ],
+     [
+      "0.2-0.4",
+      17,
+      0.282,
+      0.353
+     ],
+     [
+      "0.4-0.6",
+      11,
+      0.486,
+      0.455
+     ],
+     [
+      "0.6-0.8",
+      25,
+      0.688,
+      0.8
+     ],
+     [
+      "0.8-1.0",
+      110,
+      0.956,
+      0.964
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 114,
+    "real share": 0.728,
+    "log loss (model | train base rate)": [
+     0.28,
+     0.595
+    ],
+    "AUC": 0.941,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      13,
+      0.083,
+      0.154
+     ],
+     [
+      "0.2-0.4",
+      15,
+      0.312,
+      0.333
+     ],
+     [
+      "0.4-0.6",
+      7,
+      0.528,
+      0.286
+     ],
+     [
+      "0.6-0.8",
+      12,
+      0.702,
+      0.667
+     ],
+     [
+      "0.8-1.0",
+      67,
+      0.945,
+      0.985
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 306,
+    "real share": 0.729,
+    "log loss (model | train base rate)": [
+     0.289,
+     0.594
+    ],
+    "AUC": 0.934,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      42,
+      0.087,
+      0.119
+     ],
+     [
+      "0.2-0.4",
+      32,
+      0.296,
+      0.344
+     ],
+     [
+      "0.4-0.6",
+      18,
+      0.502,
+      0.389
+     ],
+     [
+      "0.6-0.8",
+      37,
+      0.693,
+      0.757
+     ],
+     [
+      "0.8-1.0",
+      177,
+      0.952,
+      0.972
+     ]
+    ]
+   }
+  },
+  "check, trigger B1": {
+   "coef": {
+    "intercept": -0.7772,
+    "1 nexus tower down": 0.5747,
+    "2 nexus towers down": 2.0781,
+    "inhibitors down": 0.4048,
+    "losers alive": -1.7741,
+    "winners alive": 0.4961,
+    "per_10s_until_first_back": 0.2397,
+    "per_10s_until_all_back": 0.2269,
+    "per_1k_lead": 0.0709,
+    "per_v1_logit": -0.2299,
+    "baron_buff": 0.7859,
+    "elder_buff": 0.9262,
+    "from 25": -0.4661,
+    "from 35": -0.4696
+   },
+   "test": {
+    "rows": 154,
+    "real share": 0.799,
+    "log loss (model | train base rate)": [
+     0.242,
+     0.51
+    ],
+    "AUC": 0.942,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      17,
+      0.1,
+      0.118
+     ],
+     [
+      "0.2-0.4",
+      12,
+      0.307,
+      0.417
+     ],
+     [
+      "0.4-0.6",
+      9,
+      0.49,
+      0.556
+     ],
+     [
+      "0.6-0.8",
+      14,
+      0.716,
+      0.857
+     ],
+     [
+      "0.8-1.0",
+      102,
+      0.966,
+      0.971
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 87,
+    "real share": 0.805,
+    "log loss (model | train base rate)": [
+     0.292,
+     0.503
+    ],
+    "AUC": 0.918,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      6,
+      0.114,
+      0.333
+     ],
+     [
+      "0.2-0.4",
+      9,
+      0.307,
+      0.444
+     ],
+     [
+      "0.4-0.6",
+      4,
+      0.52,
+      0.25
+     ],
+     [
+      "0.6-0.8",
+      9,
+      0.726,
+      0.556
+     ],
+     [
+      "0.8-1.0",
+      59,
+      0.962,
+      0.983
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 241,
+    "real share": 0.801,
+    "log loss (model | train base rate)": [
+     0.26,
+     0.507
+    ],
+    "AUC": 0.933,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      23,
+      0.103,
+      0.174
+     ],
+     [
+      "0.2-0.4",
+      21,
+      0.307,
+      0.429
+     ],
+     [
+      "0.4-0.6",
+      13,
+      0.499,
+      0.462
+     ],
+     [
+      "0.6-0.8",
+      23,
+      0.72,
+      0.739
+     ],
+     [
+      "0.8-1.0",
+      161,
+      0.964,
+      0.975
+     ]
+    ]
+   }
+  },
+  "check, trigger B2": {
+   "coef": {
+    "intercept": -0.0284,
+    "1 nexus tower down": -0.6145,
+    "2 nexus towers down": 0.5861,
+    "inhibitors down": 0.4896,
+    "losers alive": -1.7673,
+    "winners alive": 0.8048,
+    "per_10s_until_first_back": 0.2912,
+    "per_10s_until_all_back": -0.1766,
+    "per_1k_lead": 0.1745,
+    "per_v1_logit": -0.0268,
+    "baron_buff": 0.4216,
+    "elder_buff": 1.1155,
+    "from 25": 0.2681,
+    "from 35": 0.119
+   },
+   "test": {
+    "rows": 80,
+    "real share": 0.938,
+    "log loss (model | train base rate)": [
+     0.167,
+     0.235
+    ],
+    "AUC": 0.88,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.2-0.4",
+      2,
+      0.326,
+      0.0
+     ],
+     [
+      "0.4-0.6",
+      2,
+      0.485,
+      0.5
+     ],
+     [
+      "0.6-0.8",
+      7,
+      0.679,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      69,
+      0.972,
+      0.971
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 49,
+    "real share": 0.98,
+    "log loss (model | train base rate)": [
+     0.05,
+     0.128
+    ],
+    "AUC": 1.0,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.4-0.6",
+      2,
+      0.516,
+      0.5
+     ],
+     [
+      "0.8-1.0",
+      47,
+      0.973,
+      1.0
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 129,
+    "real share": 0.953,
+    "log loss (model | train base rate)": [
+     0.123,
+     0.194
+    ],
+    "AUC": 0.897,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.2-0.4",
+      2,
+      0.326,
+      0.0
+     ],
+     [
+      "0.4-0.6",
+      4,
+      0.501,
+      0.5
+     ],
+     [
+      "0.6-0.8",
+      7,
+      0.679,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      116,
+      0.973,
+      0.983
+     ]
+    ]
+   }
+  }
+ },
+ "A3": {
+  "share of rows (B0 | B1 | B2)": [
+   0.719,
+   0.801,
+   0.937
+  ],
+  "Nexus within 60 s of t1 (label 1 | label 0)": [
+   0.942,
+   0.165
+  ],
+  "coverage of real Nexus kills (trigger B0 | B1 | B2)": [
+   0.771,
+   0.694,
+   0.471
+  ],
+  "Worlds coverage (B0 | B1 | B2)": [
+   0.769,
+   0.692,
+   0.527
+  ],
+  "check, trigger B0": {
+   "coef": {
+    "intercept": -1.4641,
+    "1 nexus tower down": 0.2108,
+    "2 nexus towers down": 1.6319,
+    "inhibitors down": 0.792,
+    "losers alive": -1.5027,
+    "winners alive": 0.5665,
+    "per_10s_until_first_back": 0.3278,
+    "per_10s_until_all_back": -0.0666,
+    "per_1k_lead": 0.1293,
+    "per_v1_logit": -0.2619,
+    "baron_buff": 1.0071,
+    "elder_buff": 0.2419,
+    "from 25": -0.1219,
+    "from 35": 0.3122
+   },
+   "test": {
+    "rows": 192,
+    "real share": 0.75,
+    "log loss (model | train base rate)": [
+     0.306,
+     0.568
+    ],
+    "AUC": 0.919,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      20,
+      0.11,
+      0.15
+     ],
+     [
+      "0.2-0.4",
+      19,
+      0.283,
+      0.368
+     ],
+     [
+      "0.4-0.6",
+      11,
+      0.48,
+      0.182
+     ],
+     [
+      "0.6-0.8",
+      22,
+      0.697,
+      0.773
+     ],
+     [
+      "0.8-1.0",
+      120,
+      0.949,
+      0.958
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 114,
+    "real share": 0.737,
+    "log loss (model | train base rate)": [
+     0.268,
+     0.579
+    ],
+    "AUC": 0.952,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      9,
+      0.081,
+      0.0
+     ],
+     [
+      "0.2-0.4",
+      8,
+      0.344,
+      0.375
+     ],
+     [
+      "0.4-0.6",
+      13,
+      0.47,
+      0.385
+     ],
+     [
+      "0.6-0.8",
+      15,
+      0.705,
+      0.467
+     ],
+     [
+      "0.8-1.0",
+      69,
+      0.944,
+      1.0
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 306,
+    "real share": 0.745,
+    "log loss (model | train base rate)": [
+     0.292,
+     0.572
+    ],
+    "AUC": 0.93,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      29,
+      0.101,
+      0.103
+     ],
+     [
+      "0.2-0.4",
+      27,
+      0.301,
+      0.37
+     ],
+     [
+      "0.4-0.6",
+      24,
+      0.475,
+      0.292
+     ],
+     [
+      "0.6-0.8",
+      37,
+      0.7,
+      0.649
+     ],
+     [
+      "0.8-1.0",
+      189,
+      0.947,
+      0.974
+     ]
+    ]
+   }
+  },
+  "check, trigger B1": {
+   "coef": {
+    "intercept": -0.5126,
+    "1 nexus tower down": 0.2165,
+    "2 nexus towers down": 1.5609,
+    "inhibitors down": 0.4889,
+    "losers alive": -1.5929,
+    "winners alive": 0.55,
+    "per_10s_until_first_back": 0.3202,
+    "per_10s_until_all_back": -0.0652,
+    "per_1k_lead": 0.122,
+    "per_v1_logit": -0.1435,
+    "baron_buff": 0.8328,
+    "elder_buff": 0.5588,
+    "from 25": -0.2803,
+    "from 35": 0.482
+   },
+   "test": {
+    "rows": 154,
+    "real share": 0.825,
+    "log loss (model | train base rate)": [
+     0.25,
+     0.47
+    ],
+    "AUC": 0.931,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      11,
+      0.147,
+      0.182
+     ],
+     [
+      "0.2-0.4",
+      10,
+      0.303,
+      0.3
+     ],
+     [
+      "0.4-0.6",
+      9,
+      0.474,
+      0.667
+     ],
+     [
+      "0.6-0.8",
+      17,
+      0.698,
+      0.647
+     ],
+     [
+      "0.8-1.0",
+      107,
+      0.959,
+      0.981
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 87,
+    "real share": 0.839,
+    "log loss (model | train base rate)": [
+     0.245,
+     0.451
+    ],
+    "AUC": 0.934,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      1,
+      0.12,
+      0.0
+     ],
+     [
+      "0.2-0.4",
+      6,
+      0.329,
+      0.5
+     ],
+     [
+      "0.4-0.6",
+      7,
+      0.501,
+      0.429
+     ],
+     [
+      "0.6-0.8",
+      10,
+      0.71,
+      0.4
+     ],
+     [
+      "0.8-1.0",
+      63,
+      0.957,
+      1.0
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 241,
+    "real share": 0.83,
+    "log loss (model | train base rate)": [
+     0.248,
+     0.463
+    ],
+    "AUC": 0.931,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      12,
+      0.145,
+      0.167
+     ],
+     [
+      "0.2-0.4",
+      16,
+      0.313,
+      0.375
+     ],
+     [
+      "0.4-0.6",
+      16,
+      0.486,
+      0.562
+     ],
+     [
+      "0.6-0.8",
+      27,
+      0.703,
+      0.556
+     ],
+     [
+      "0.8-1.0",
+      170,
+      0.958,
+      0.988
+     ]
+    ]
+   }
+  },
+  "check, trigger B2": {
+   "coef": {
+    "intercept": -0.1894,
+    "1 nexus tower down": -0.7442,
+    "2 nexus towers down": 0.5547,
+    "inhibitors down": 0.925,
+    "losers alive": -1.791,
+    "winners alive": 0.647,
+    "per_10s_until_first_back": 0.0648,
+    "per_10s_until_all_back": 0.0505,
+    "per_1k_lead": 0.1415,
+    "per_v1_logit": 0.236,
+    "baron_buff": 0.4823,
+    "elder_buff": 0.7131,
+    "from 25": 0.007,
+    "from 35": 0.2135
+   },
+   "test": {
+    "rows": 80,
+    "real share": 0.95,
+    "log loss (model | train base rate)": [
+     0.194,
+     0.205
+    ],
+    "AUC": 0.822,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      2,
+      0.19,
+      1.0
+     ],
+     [
+      "0.2-0.4",
+      2,
+      0.381,
+      0.0
+     ],
+     [
+      "0.4-0.6",
+      1,
+      0.435,
+      1.0
+     ],
+     [
+      "0.6-0.8",
+      7,
+      0.716,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      68,
+      0.977,
+      0.971
+     ]
+    ]
+   },
+   "worlds": {
+    "rows": 49,
+    "real share": 0.98,
+    "log loss (model | train base rate)": [
+     0.049,
+     0.132
+    ],
+    "AUC": 1.0,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.2-0.4",
+      1,
+      0.368,
+      0.0
+     ],
+     [
+      "0.4-0.6",
+      1,
+      0.539,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      47,
+      0.973,
+      1.0
+     ]
+    ]
+   },
+   "test + worlds": {
+    "rows": 129,
+    "real share": 0.961,
+    "log loss (model | train base rate)": [
+     0.139,
+     0.177
+    ],
+    "AUC": 0.86,
+    "calibration (band, rows, predicted, real)": [
+     [
+      "0.0-0.2",
+      2,
+      0.19,
+      1.0
+     ],
+     [
+      "0.2-0.4",
+      3,
+      0.377,
+      0.0
+     ],
+     [
+      "0.4-0.6",
+      2,
+      0.487,
+      1.0
+     ],
+     [
+      "0.6-0.8",
+      7,
+      0.716,
+      1.0
+     ],
+     [
+      "0.8-1.0",
+      115,
+      0.975,
+      0.983
+     ]
+    ]
+   }
+  }
+ },
+ "A1 pushes: s from t1 to the Nexus (q10..90)": [
+  6.0,
+  9.0,
+  18.0,
+  39.0,
+  66.0
+ ],
+ "A1 pushes: kills in the push, winners | losers (mean; share with any losers' kill)": [
+  0.816,
+  0.211,
+  0.132
+ ],
+ "B3: real Nexus kills with no A1 push from a trigger row, B0 | B1 (share; Worlds share)": [
+  0.192,
+  0.284,
+  0.198,
+  0.286
+ ],
+ "C: failed pushes (A3 1, A1 0)": {
+  "rows": 18,
+  "next fight within 300 s won by (attackers, defenders, even, none)": [
+   0.222,
+   0.222,
+   0.111,
+   0.444
+  ],
+  "defenders' window took an objective (share, rows)": [
+   0.25,
+   4
+  ],
+  "every won fight by a side whose own base was open: window took an objective (share, rows)": [
+   0.343,
+   166
+  ],
+  "attackers took anything in the 60 s after the defenders' win (share)": 0.0
+ }
+}

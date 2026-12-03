@@ -21,7 +21,7 @@ from push_common import APP_CUT, INP, DTJ, RATES, rates, dead_intervals
 import m21_fight_window as F
 import m37_fight_follow as M37
 
-OUT = config.MODEL_DIR / "memory"
+OUT = config.MEMORY_OUT
 GRID = [0.3, 1, 3, 10, 30, 100, 300, 1000]
 FOLDS = 5
 sig = lambda x: 1 / (1 + np.exp(-x))
@@ -138,8 +138,8 @@ def main():
         XP = {(g, str(p).lower()): (a, b, c, d) for g, p, a, b, c, d in zip(o_.gameid, o_.playername, o_.xpat10, o_.xpat15, o_.xpat20, o_.xpat25)}
         DT = json.load(open(DTJ)); AVG = tuple(np.mean([DT["role_xp"][r] for r in config.ROLES], axis=0))
         R = {"source": "research/memory/m42_open_base_fit.py (29 Nov 2026 AEST)"}
-        m21 = json.load(open(OUT / "m21_fight_window.json", encoding="utf-8"))["app block"]
-        for copy in ("research", "app"):
+        m21 = None if config.CUTOFF_RUN else json.load(open(OUT / "m21_fight_window.json", encoding="utf-8"))["app block"]   # app copy only
+        for copy in config.COPIES:
             ns = rates(copy, tag="m42"); info, ev = ns["info"], ns["ev"]
             if copy == "app": ns["ev"] = ev = ev[ev.gid.map(info.date) < APP_CUT]; ns["info"] = info = info[info.date < APP_CUT]
             DEAD, matched = dead_intervals(info, ev, XP, AVG, DT)
@@ -147,7 +147,9 @@ def main():
             if copy == "research":
                 W, b1, b2, TT = F.fit_window(ns, S)
                 (d1, d2), lam, cv = fit_A(S[S.split == "train"], b1, b2)
-                C["A"] = {"ridge (stage 1, stage 2)": list(lam), "CV": cv, "0-1-left training steps": int(S[(S.split == "train") & S.left.isin([0, 1])].shape[0])}
+                C["A"] = {"ridge (stage 1, stage 2)": list(lam), "CV": cv, "0-1-left training steps": int(S[(S.split == "train") & S.left.isin([0, 1])].shape[0]),
+                          # saved from 2 Dec 2026 AEST (research-sim-port-plan.md, step 1): the research shift, as the app copy's
+                          "stage1 shift": dict(zip(F.S1N, np.round(d1, 4).tolist())), "stage2 shift": {k: dict(zip(F.S2T, np.round(d2[i * 3:(i + 1) * 3], 4).tolist())) for i, k in enumerate(F.OPT)}}
                 for sp in ("test", "worlds"):
                     q = S[(S.split == sp) & S.left.isin([0, 1])]; qT = q[q.y != "reset"]; X2, M2 = F.X2(qT)
                     C["A"][sp] = {"steps": len(q), "stage 1 log loss (shifted | today's)": [round(ll1(F.X1(q), b1 + d1, yb(q)), 5), round(ll1(F.X1(q), b1, yb(q)), 5)],
@@ -164,10 +166,15 @@ def main():
                           "stage1 shift": dict(zip(F.S1N, np.round(d1, 4).tolist())), "stage2 shift": {k: dict(zip(F.S2T, np.round(d2[i * 3:(i + 1) * 3], 4).tolist())) for i, k in enumerate(F.OPT)}}
             SL = M37.slice_rows(ns, DEAD); C["B"] = fit_B(SL, copy)
             R[copy] = C
-        A = R["app"]
-        R["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m42_open_base_fit.py, gol.gg timelines before {APP_CUT}",
-                          "window_open": {"left_max": 1, "stage1_shift": A["A"]["stage1 shift"], "stage2_shift": A["A"]["stage2 shift"]},
-                          "hazard_open": A["B"]["coef"]}
+        if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+            A = R["app"]
+            R["app block"] = {"cutoff": APP_CUT, "source": f"research/memory/m42_open_base_fit.py, gol.gg timelines before {APP_CUT}",
+                              "window_open": {"left_max": 1, "stage1_shift": A["A"]["stage1 shift"], "stage2_shift": A["A"]["stage2 shift"]},
+                              "hazard_open": A["B"]["coef"]}
+        Rr = R["research"]   # research block in the app's shape (2 Dec 2026 AEST; research-sim-port-plan.md, step 1)
+        R["research block (app shape)"] = {"cutoff": config.SPLIT, "source": f"research/memory/m42_open_base_fit.py, gol.gg timelines before {config.SPLIT}",
+                                           "window_open": {"left_max": 1, "stage1_shift": Rr["A"]["stage1 shift"], "stage2_shift": Rr["A"]["stage2 shift"]},
+                                           "hazard_open": Rr["B"]["coef"]}
         for sp in ("test", "worlds"):
             run.result(f"A {sp}", R["research"]["A"].get(sp)); run.result(f"B {sp}", {k: v for k, v in R["research"]["B"].get(sp, {}).items() if "log loss" in k})
         run.save_json(OUT / "m42_open_base_fit.json", R)

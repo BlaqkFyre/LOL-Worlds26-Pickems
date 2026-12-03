@@ -1,0 +1,113 @@
+{
+ "source": "research/memory/m52_nexus_open_real.py (1 Dec 2026 AEST)",
+ "deaths matched to the file's XP": [
+  17192,
+  17665
+ ],
+ "all games": {
+  "openings": 634,
+  "Nexus fell while open (share)": 0.978,
+  "losers alive at the opener (share 0..5)": [
+   0.304,
+   0.297,
+   0.194,
+   0.104,
+   0.058,
+   0.043
+  ],
+  "Nexus fell while open, by losers alive 0..5 (openings, share)": [
+   [
+    193,
+    0.99
+   ],
+   [
+    188,
+    0.995
+   ],
+   [
+    123,
+    0.976
+   ],
+   [
+    66,
+    0.97
+   ],
+   [
+    37,
+    0.892
+   ],
+   [
+    27,
+    0.926
+   ]
+  ],
+  "s until losers all back at the opener (q10..90)": [
+   14.6,
+   24.4,
+   36.8,
+   47.6,
+   54.2
+  ],
+  "winners alive at the opener (share 0..5)": [
+   0.0,
+   0.002,
+   0.005,
+   0.066,
+   0.271,
+   0.656
+  ]
+ },
+ "split worlds": {
+  "openings": 92,
+  "Nexus fell while open (share)": 0.989,
+  "losers alive at the opener (share 0..5)": [
+   0.25,
+   0.283,
+   0.272,
+   0.087,
+   0.054,
+   0.054
+  ],
+  "Nexus fell while open, by losers alive 0..5 (openings, share)": [
+   [
+    23,
+    1.0
+   ],
+   [
+    26,
+    1.0
+   ],
+   [
+    25,
+    1.0
+   ],
+   [
+    8,
+    1.0
+   ],
+   [
+    5,
+    1.0
+   ],
+   [
+    5,
+    0.8
+   ]
+  ],
+  "s until losers all back at the opener (q10..90)": [
+   9.1,
+   22.6,
+   36.8,
+   49.7,
+   54.1
+  ],
+  "winners alive at the opener (share 0..5)": [
+   0.0,
+   0.0,
+   0.0,
+   0.033,
+   0.261,
+   0.707
+  ]
+ }
+}

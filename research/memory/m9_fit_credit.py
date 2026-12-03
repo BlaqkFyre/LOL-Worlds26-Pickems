@@ -29,8 +29,8 @@ from lib import config, data
 from lib.runlog import Run
 from common import FIGHT_GAP, r3, wiki_timer
 
-OUT = config.MODEL_DIR / "memory"; APD = config.R / "local" / "sim4" / "app_params"
-PJ = APD / "participants.json"; MEMJ = config.MODEL_DIR / "memory" / "memory_tables.json"
+OUT = config.MEMORY_OUT; APD = config.R / "local" / "sim4" / "app_params"
+PJ = APD / "participants.json"; MEMJ = config.MEMORY_OUT / "memory_tables.json"
 APP_CUT = "2026-11-10"; REPS = 20
 ROLES = config.ROLES; LANE = [0, -1, 1, 2, 2]
 WN = ["0-4", "5-9", "10-14", "15-24", "25+"]; WIN = lambda t: 0 if t < 300 else 1 if t < 600 else 2 if t < 900 else 3 if t < 1500 else 4
@@ -262,7 +262,8 @@ with Run("memory_fit_credit", params={"fight_gap": FIGHT_GAP, "research_cut": co
             # replay
             D = Draw2(S["v2"], bA["v2"], PK)
             for s, v in fs.items():
-                sizes = [SIZES[SIZE(len(f["kills"]))] for f in v]
+                if not v: continue   # a split with no fights (a late cutoff run: no non-Worlds timelines after 27 Oct)
+                sizes =[SIZES[SIZE(len(f["kills"]))] for f in v]
                 real = [[{"k": kr["k"], "n_ast": len(kr["a"]), "solo": int(not kr["a"]), "sideB": int(kr["side"] != f["A"])} for kr in f["kills"]] for f in v]
                 out[f"replay {s}: real"] = summarise(real, sizes)
                 for test in ("i", "iii"):
@@ -276,18 +277,23 @@ with Run("memory_fit_credit", params={"fight_gap": FIGHT_GAP, "research_cut": co
     S1, bA1, bK1, R["research copy (fitted before 1 Sep)"] = fit_all(config.SPLIT, True)
     for k_, v in R["research copy (fitted before 1 Sep)"].items():
         if "log loss" in k_: run.result(k_, v)
-    # app copy (Luke, 24 Nov: players alive as steps): every game before APP_CUT; written to app_params and as one block in js/sim-tables.js
-    S2, bA2, bK2, info = fit_all(APP_CUT, False)
-    CR = {"cutoff": APP_CUT, "source": f"research/memory/m9_fit_credit.py, gol.gg timelines before {APP_CUT} ({info['fights']['fit']} fights)",
-          "players": S2["v2"].table(), "assist": dict(zip(A_NAMES["v2"], np.round(bA2["v2"], 4).tolist())),
-          "kill_side": dict(zip(K_NAMES["steps"], np.round(bK2["steps"], 4).tolist()))}
-    R["app copy (fitted before 10 Nov)"] = {"fights": info["fights"], "assist": CR["assist"], "kill_side": CR["kill_side"]}
-    run.save_json(APD / "participants_v2.json", {"cutoff": APP_CUT, "players": CR["players"], "assist": CR["assist"], "killer": PK["killer"], "victim": PK["victim"]})
-    run.save_json(APD / "killside_alive.json", {"cutoff": APP_CUT, "coef": CR["kill_side"]})
-    JS = config.ROOT / "js" / "sim-tables.js"
-    START, END = "/* kill credit tables: BUILT BY research/memory/m9_fit_credit.py, never edit by hand */", "/* end kill credit tables */"
-    block = f"{START}\nwindow.SIM_TABLES.credit = {json.dumps(CR, separators=(',', ':'))};\n{END}\n"
-    js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
-    tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
+    # research block in the app's shape (2 Dec 2026 AEST; research/memory/research-sim-port-plan.md, step 1): the same fit as above
+    R["research block (app shape)"] = {"cutoff": config.SPLIT, "source": f"research/memory/m9_fit_credit.py, gol.gg timelines before {config.SPLIT}",
+                                       "players": S1["v2"].table(), "assist": dict(zip(A_NAMES["v2"], np.round(bA1["v2"], 4).tolist())),
+                                       "kill_side": dict(zip(K_NAMES["steps"], np.round(bK1["steps"], 4).tolist()))}
+    if not config.CUTOFF_RUN:   # cutoff runs (walk-forward) skip the app copy and every js/ and app_params write
+        # app copy (Luke, 24 Nov: players alive as steps): every game before APP_CUT; written to app_params and as one block in js/sim-tables.js
+        S2, bA2, bK2, info = fit_all(APP_CUT, False)
+        CR = {"cutoff": APP_CUT, "source": f"research/memory/m9_fit_credit.py, gol.gg timelines before {APP_CUT} ({info['fights']['fit']} fights)",
+              "players": S2["v2"].table(), "assist": dict(zip(A_NAMES["v2"], np.round(bA2["v2"], 4).tolist())),
+              "kill_side": dict(zip(K_NAMES["steps"], np.round(bK2["steps"], 4).tolist()))}
+        R["app copy (fitted before 10 Nov)"] = {"fights": info["fights"], "assist": CR["assist"], "kill_side": CR["kill_side"]}
+        run.save_json(APD / "participants_v2.json", {"cutoff": APP_CUT, "players": CR["players"], "assist": CR["assist"], "killer": PK["killer"], "victim": PK["victim"]})
+        run.save_json(APD / "killside_alive.json", {"cutoff": APP_CUT, "coef": CR["kill_side"]})
+        JS = config.ROOT / "js" / "sim-tables.js"
+        START, END = "/* kill credit tables: BUILT BY research/memory/m9_fit_credit.py, never edit by hand */", "/* end kill credit tables */"
+        block = f"{START}\nwindow.SIM_TABLES.credit = {json.dumps(CR, separators=(',', ':'))};\n{END}\n"
+        js = JS.read_text(encoding="utf-8"); js = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", js, flags=re.S).rstrip("\n") + "\n" + block
+        tmp = JS.with_suffix(".tmp"); tmp.write_text(js, encoding="utf-8"); tmp.replace(JS)
     run.save_json(OUT / "m9_fit_credit.json", R)
     print(json.dumps(R, indent=1))

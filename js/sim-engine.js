@@ -338,6 +338,68 @@ class Sim {
       for(let mm = Math.floor(tf / 60); mm <= Math.floor(Math.max(ta, t1) / 60); mm++){ winM[w].add(mm); winAny.add(mm); }
       if(SR) spans[w].push([tf, Math.max(ta, t1)]);
       if(rec){ rec.took = took; windows.push(rec); } };
+    /* Nexus push v1 (3 Dec, v59; research/memory/nexus-push-plan.md, tables SIM_TABLES.nexus_push built by research/memory/m60_push_tables.py
+       from m56_push_app_fit.py and m58_push_kills.py; on by default, Luke: new versions go into the app switched on). After every won fight
+       with an enemy T3 down at its last kill, a push is drawn with the fitted chance (label A1: the winners' Nexus falls in the chain of
+       events from the last kill; inputs at the last kill: nexus towers down, inhibitors down, losers and winners alive, seconds until the
+       first and the last loser is back, gold lead, v1, Baron / Elder buff, from 25, from 35). A push takes what stands before the Nexus
+       (an inhibitor if none is down, the nexus towers standing), then the Nexus, each a real take time later (the window's take-time
+       tables, at or after the previous take); a take not possible at its drawn second re-decides from there; nothing with all 5 dead;
+       at most 8 steps. No push: the fight window as v58. push_kills "v1": before each take, each side's kills in the stretch since the
+       last one are drawn from the fitted Poisson count (log push length, defenders and attackers alive at the last kill, defenders back
+       so far), at uniform seconds, credited as any kill (box score, gold, respawn, play-by-play). cal.nexus_push = "off" plays v58
+       exactly; cal.push_kills = "off" pushes with no kills. Needs the fight window and structure rules. */
+    const PUSH = (FW && SR && g0(cal, "nexus_push", "v1") === "v1" && window.SIM_TABLES.nexus_push) ? window.SIM_TABLES.nexus_push : null, pushLog = [];
+    const pushRun = (w, tf, t1) => {
+      if(fwAvail(w, t1)[1] == null) return false;
+      const o = 1 - w, sg = sd(w), C = PUSH.check;
+      const ownA = 5 - respawn[w].filter(r => r > t1).length, enA = 5 - respawn[o].filter(r => r > t1).length;
+      const back = respawn[o].filter(r => r > t1).sort((a, b) => a - b), fb = back.length ? back[0] - t1 : 0, ab = back.length ? back[back.length - 1] - t1 : 0;
+      const nxd = 2 - nxStanding(w, t1), inh = [0, 1, 2].filter(li => inhibDown(w, li, t1)).length;
+      const x = C.intercept + C["1 nexus tower down"] * (nxd === 1) + C["2 nexus towers down"] * (nxd === 2) + C["inhibitors down"] * inh + C["losers alive"] * enA + C["winners alive"] * ownA
+        + C.per_10s_until_first_back * fb / 10 + C.per_10s_until_all_back * ab / 10 + C.per_1k_lead * clamp(sg * gd / 1000, -15, 15) + C.per_v1_logit * sg * z
+        + C.baron_buff * (baronUntil[w] > t1) + C.elder_buff * (elderUntil[w] > t1) + C["from 25"] * (t1 >= 1500) + C["from 35"] * (t1 >= 2100);
+      const pp = sig(x), go = rng.random() < pp, L = {t1, w, p: pp, push: go, la: enA, took: [], end: null};
+      if(log) pushLog.push(L);
+      if(!go) return false;
+      let ta = t1, kT = t1; L.kills = [0, 0];
+      const PK = g0(cal, "push_kills", "v1") === "v1" ? PUSH.kills : null, backs = respawn[o].filter(r => r > t1);
+      const MU = (C, Lx) => Math.exp(C.intercept + C["log push length (s/10 + 1)"] * Math.log(Lx / 10 + 1) + C["defenders alive at t1"] * enA + C.returners * backs.filter(r => r < t1 + Lx).length + C["attackers alive at t1"] * ownA);
+      const pushKills = (a, b) => { if(!PK || b <= a) return; const evs = [];
+        for(const [s, C] of [[w, PK.att], [o, PK.def]]){ const n = rng.poisson(Math.max(0, MU(C, b - t1) - MU(C, a - t1))); for(let i = 0; i < n; i++) evs.push([rng.uniform(a, b), s]); }
+        evs.sort((x, y) => x[0] - y[0]);
+        for(let [t, s] of evs){ const vs = 1 - s;
+          if(cur > 0 && t <= cur){ t = EG ? gapAfter("kill", s) : cur + 1; if(t >= b) continue; }
+          const aliveV = [0, 1, 2, 3, 4].filter(i => respawn[vs][i] <= t), aliveK = [0, 1, 2, 3, 4].filter(i => respawn[s][i] <= t);
+          if(!aliveV.length || !aliveK.length) continue;
+          const v = rng.pick(aliveV, norm(aliveV.map(i => this.dw[i]))), k = rng.pick(aliveK, norm(aliveK.map(i => this.kw[i])));
+          const ast = aliveK.filter(i => i !== k && rng.random() < this.ap[i]);
+          K[s][k]++; D[vs][v]++; ast.forEach(i => A[s][i]++); if(!ast.length) SOLO[s][k]++;
+          addGold(s, val.kill); net += sd(s);
+          const tq = at(t, "kill", s, true); respawn[vs][v] = tq + deathWait(v, tq); DI.push([vs, tq, respawn[vs][v], v]); killLog.push([tq, s, k, v, ast]);
+          note(tq, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid - 1}); L.kills[s === w ? 0 : 1]++; } };
+      for(let j = 0; j < 8 && winner == null; j++){
+        const dn = [0, 1, 2].some(li => inhibDown(w, li, ta)), k = !dn ? "inhib" : nxStanding(w, ta) > 0 ? "nxt" : "nexus";
+        if(k === "inhib" && ![0, 1, 2].some(li => seg[w][li] >= 15 && t3T[w][li] <= ta && inhibBack[w][li] <= ta)){ L.end = "no inhibitor to take"; break; }
+        const d = (5 - respawn[w].filter(r => r > ta).length) - (5 - respawn[o].filter(r => r > ta).length);
+        const TQ = FW.take_q[k] || {}, q = TQ[d >= 3 ? "ahead 3+" : d >= 1 ? "ahead 1-2" : "even or behind"] || TQ.pooled || FW.take_q.all;
+        const lo = qcdf(q, 0); let tk = ta + quant(q, lo + rng.random() * (1 - lo));
+        pushKills(kT, tk); kT = Math.max(kT, tk);
+        if(TR && allDeadAt(w, tk)){ L.end = "all dead"; break; }
+        const dnT = [0, 1, 2].some(li => inhibDown(w, li, tk));
+        if(k === "nxt" && !(dnT && nxLeft(w, tk) > 0)){ ta = tk; continue; }
+        if(k === "inhib" && ![0, 1, 2].some(li => seg[w][li] >= 15 && t3T[w][li] <= tk && inhibBack[w][li] <= tk)){ ta = tk; continue; }
+        if(k === "nexus"){ if(!(dnT && nxStanding(w, tk) === 0)){ ta = tk; continue; }
+          if(cur > 0 && tk <= cur){ tk = EG ? gapAfter("structure", w) : cur + 1; if(nxStanding(w, tk) > 0 || ![0, 1, 2].some(li => inhibDown(w, li, tk))){ ta = tk; continue; } }
+          L.took.push(k); fwTake(k, w, at(tk, "structure", w, true)); L.end = "Nexus"; ta = tk; break; }
+        L.took.push(k); fwTake(k, w, at(tk, "structure", w, true), ta); ta = Math.max(ta, tk);
+      }
+      if(L.end == null) L.end = "8 steps";
+      L.len = ta - t1;
+      for(let mm = Math.floor(tf / 60); mm <= Math.floor(Math.max(ta, t1) / 60); mm++){ winM[w].add(mm); winAny.add(mm); }
+      spans[w].push([tf, Math.max(ta, t1)]);
+      if(log) windows.push({f: fid - 1, t0: Math.floor(tf), t1: Math.floor(t1), w: ["blue", "red"][w], push: true, took: L.took});
+      return true; };
     /* follow-up fights v1 (29 Nov, v57; research/memory/fight-start-plan.md, fitted by research/memory/m39_fight_follow_app.py, tables
        SIM_TABLES.follow; on by default, Luke: new versions go into the app switched on). Every 10 s slice from minute 14, at least 20 s
        after the last kill, with one side more players dead: a fitted chance that a fight starts in it (today's count inputs + the dead
@@ -459,7 +521,7 @@ class Sim {
             addGold(s, val.kill);
             if(LL && LL.ev && m < 15){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
             net += sd(s); setd(first, "blood", s);
-            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
+            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v], v]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
             fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
             continue;
           }
@@ -483,7 +545,7 @@ class Sim {
             if(LL && LL.ev){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
             inv[s].add(k); ast.forEach(i => inv[s].add(i)); inv[o].add(v); [k, v, ...ast].forEach(i => { if(LANEID[i] >= 0) lanesIn.add(LANEID[i]); });
             net += sd(s); setd(first, "blood", s);
-            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
+            const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v], v]); lastKT = tk; } killLog.push([tk, s, k, v, ast]);
             fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
             continue;
           }
@@ -498,14 +560,14 @@ class Sim {
           addGold(s, val.kill);
           if(earlyLL && LL.ev){ const g = sd(s), E = LL.ev; gold[k] += g * E.own_kill[k]; gold[v] -= g * E.own_death[v]; ast.forEach(i => { gold[i] += g * E.own_assist[i]; }); }
           net += sd(s); setd(first, "blood", s);
-          const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v]]); lastKT = tk; } killLog.push([tk, s, k, v]);
+          const tk = at(killT(j), "kill", s, true); if(MT){ respawn[o][v] = tk + deathWait(v, tk); DI.push([o, tk, respawn[o][v], v]); lastKT = tk; } killLog.push([tk, s, k, v]);
           fk[s]++; note(tk, s, "kill", `${ROLES[k]} kills ${ROLES[v]}` + (ast.length ? "" : " (solo)"), {k, v, ast, f: fid});
         }
         /* the fight's record for the play-by-play (13 Nov; no random draws): kills each side, the fight type drawn, gold lead going in */
         if(log && (fk[0] || fk[1])) fights.push({t: Math.floor(tf), f: fid, b: fk[0], r: fk[1], type: ftype, gd});
         if(MT && fk[0] !== fk[1]) lastFight = {w: fk[0] > fk[1] ? 0 : 1, t: lastKT, t0: tf};
         fid++;
-        if(FW && fk[0] !== fk[1]){ fwRun(lastFight.w, tf, lastKT); if(winner != null) break; }   /* fight window v1 */
+        if(FW && fk[0] !== fk[1]){ if(!(PUSH && pushRun(lastFight.w, tf, lastKT))) fwRun(lastFight.w, tf, lastKT); if(winner != null) break; }   /* Nexus push v1, else fight window v1 */
       }
       if(winner != null) break;   /* fight window v1: the Nexus fell in a window (never set here when it is off) */
       /* monsters */
@@ -691,7 +753,7 @@ class Sim {
       first: Object.fromEntries(Object.entries(first).map(([k, v]) => [k, ["blue", "red"][v]])), first_t: Object.fromEntries(Object.entries(ftime).map(([k, v]) => [k, Math.floor(v)])),
       roles5: kd.roles5 || nan5, g15: gdAt[15] != null ? gdAt[15] : NaN, gd: gdAt, roles15: kd.roles15 || nan5, roles10: kd.roles10 || nan5,
       kd15: kd.kd15 || ROLES.map((r, i) => (K[0][i] - D[0][i]) - (K[1][i] - D[1][i])), first_tower_lane: firstLane.tower || "",
-      capped, steps: log ? steps.sort((a, b) => a.t - b.t) : [], fights, ...(FW && log ? {windows} : {})};
+      capped, ...(log ? {DI, PL: pushLog} : {}), steps: log ? steps.sort((a, b) => a.t - b.t) : [], fights, ...(FW && log ? {windows} : {})};
   }
 }
 /* ---- app bridge (sim session 4, 13 Nov): the sim's inputs from js/sim-tables.js, as research/sim4/s4_tables.py builds them ----

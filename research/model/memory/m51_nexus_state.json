@@ -1,0 +1,217 @@
+{
+ "source": "research/memory/m51_nexus_state.py (1 Dec 2026 AEST)",
+ "deaths matched to the file's XP": [
+  17192,
+  17665
+ ],
+ "all games": {
+  "games": 620,
+  "losers alive at the Nexus (share 0..5)": [
+   0.239,
+   0.295,
+   0.252,
+   0.135,
+   0.065,
+   0.015
+  ],
+  "Nexus with all 5 losers alive (share)": 0.015,
+  "Nexus in a won-fight window (share)": 0.915,
+  "losers all back since the winners' last won fight (share)": 0.029,
+  "s since the winners' last won fight (q10, 25, 50, 75, 90)": [
+   6.0,
+   9.0,
+   16.0,
+   32.0,
+   44.0
+  ],
+  "Nexus open s before it fell (q10, 25, 50, 75, 90)": [
+   6.0,
+   7.0,
+   9.0,
+   13.0,
+   17.0
+  ],
+  "Nexus open over 60 / 120 / 180 s (share)": [
+   0.015,
+   0.008,
+   0.0
+  ],
+  "open s with all 5 losers alive, games with any (share | q50 of those)": [
+   0.061,
+   [
+    1.0,
+    2.0,
+    4.5,
+    25.8,
+    71.3
+   ]
+  ],
+  "Nexus open earlier without falling: games with any (share | q50 s of those | share over 60 s)": [
+   0.01,
+   [
+    1.5,
+    2.2,
+    6.5,
+    25.0,
+    47.5
+   ],
+   0.002
+  ]
+ },
+ "split train": {
+  "games": 380,
+  "losers alive at the Nexus (share 0..5)": [
+   0.237,
+   0.297,
+   0.237,
+   0.145,
+   0.066,
+   0.018
+  ],
+  "Nexus with all 5 losers alive (share)": 0.018,
+  "Nexus in a won-fight window (share)": 0.903,
+  "losers all back since the winners' last won fight (share)": 0.032,
+  "s since the winners' last won fight (q10, 25, 50, 75, 90)": [
+   6.0,
+   9.0,
+   18.0,
+   33.2,
+   44.0
+  ],
+  "Nexus open s before it fell (q10, 25, 50, 75, 90)": [
+   6.0,
+   7.0,
+   9.0,
+   14.0,
+   17.1
+  ],
+  "Nexus open over 60 / 120 / 180 s (share)": [
+   0.016,
+   0.011,
+   0.0
+  ],
+  "open s with all 5 losers alive, games with any (share | q50 of those)": [
+   0.068,
+   [
+    1.0,
+    2.0,
+    4.5,
+    12.5,
+    73.0
+   ]
+  ],
+  "Nexus open earlier without falling: games with any (share | q50 s of those | share over 60 s)": [
+   0.013,
+   [
+    2.4,
+    3.0,
+    10.0,
+    30.0,
+    51.0
+   ],
+   0.003
+  ]
+ },
+ "split test": {
+  "games": 149,
+  "losers alive at the Nexus (share 0..5)": [
+   0.268,
+   0.289,
+   0.268,
+   0.121,
+   0.054,
+   0.0
+  ],
+  "Nexus with all 5 losers alive (share)": 0.0,
+  "Nexus in a won-fight window (share)": 0.946,
+  "losers all back since the winners' last won fight (share)": 0.013,
+  "s since the winners' last won fight (q10, 25, 50, 75, 90)": [
+   6.0,
+   8.0,
+   15.0,
+   28.0,
+   38.0
+  ],
+  "Nexus open s before it fell (q10, 25, 50, 75, 90)": [
+   6.0,
+   7.0,
+   9.0,
+   11.0,
+   16.0
+  ],
+  "Nexus open over 60 / 120 / 180 s (share)": [
+   0.007,
+   0.0,
+   0.0
+  ],
+  "open s with all 5 losers alive, games with any (share | q50 of those)": [
+   0.04,
+   [
+    1.5,
+    2.2,
+    3.5,
+    23.5,
+    32.0
+   ]
+  ],
+  "Nexus open earlier without falling: games with any (share | q50 s of those | share over 60 s)": [
+   0.007,
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ]
+ },
+ "split worlds": {
+  "games": 91,
+  "losers alive at the Nexus (share 0..5)": [
+   0.198,
+   0.297,
+   0.286,
+   0.121,
+   0.077,
+   0.022
+  ],
+  "Nexus with all 5 losers alive (share)": 0.022,
+  "Nexus in a won-fight window (share)": 0.912,
+  "losers all back since the winners' last won fight (share)": 0.044,
+  "s since the winners' last won fight (q10, 25, 50, 75, 90)": [
+   6.0,
+   8.0,
+   13.0,
+   34.5,
+   44.0
+  ],
+  "Nexus open s before it fell (q10, 25, 50, 75, 90)": [
+   6.0,
+   7.0,
+   8.0,
+   10.0,
+   14.0
+  ],
+  "Nexus open over 60 / 120 / 180 s (share)": [
+   0.022,
+   0.011,
+   0.0
+  ],
+  "open s with all 5 losers alive, games with any (share | q50 of those)": [
+   0.066,
+   [
+    2.0,
+    4.0,
+    7.5,
+    34.2,
+    54.5
+   ]
+  ],
+  "Nexus open earlier without falling: games with any (share | q50 s of those | share over 60 s)": [
+   0.0,
+   null,
+   0.0
+  ]
+ }
+}

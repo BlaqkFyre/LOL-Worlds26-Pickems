@@ -1,0 +1,156 @@
+{
+ "name": "sim4_research_tables",
+ "started_utc": "2026-12-02T10:32:38",
+ "script": {
+  "path": "research/sim4/s4_research_tables.py",
+  "sha256": "efe8290907a80e414e535444d25c8cf6edb60f72f73ce28a8162f62a64812dd8",
+  "git_commit": "9f8bd3f",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "cutoff": "2026-11-10",
+  "memory_cutoff": "2026-10-27",
+  "cal_run": "ek/w_fp_fdt/test3_results.json"
+ },
+ "inputs": [
+  {
+   "path": "js/sim-tables.js",
+   "bytes": 143456,
+   "modified": "2026-12-02T15:51:15",
+   "sha256": "eea6d63e8746f34d05f84d6725b85065a9039803330504d54348b41f64adbaf4"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-11-10/fit/lanelevel_fit.json",
+   "bytes": 6948,
+   "modified": "2026-11-12T17:48:40",
+   "sha256": "85c454bf88ca190fc4441b4ec8492b46e8308e9eefda5dac6d9c0489e8c4c288"
+  },
+  {
+   "path": "research/local/sim4/ek.zip",
+   "bytes": 176860542,
+   "modified": "2026-11-14T13:47:38",
+   "sha256": "dad73679b0fb5185c921d40b5086d622497f9090360bd77bc682e267c7609f93"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-11-10/fit/params3.json",
+   "bytes": 21760,
+   "modified": "2026-11-11T18:31:33",
+   "sha256": "39a2b2bd81f8a7265527e59fcc34437ea33275a7cfe8564abf65d2bfe02b8919"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-11-10/fit/fighttypes_s4.json",
+   "bytes": 7325,
+   "modified": "2026-12-02T20:33:25",
+   "sha256": "5a796812ce7c95297c64d35a9a4355b95a81bf4a640269396258ce097c2d7964"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-11-10/fit/participants.json",
+   "bytes": 10116,
+   "modified": "2026-12-02T20:34:05",
+   "sha256": "edaa7c152f4bad2acd12cb749fe5486588f43446c7261be8ae02c30390098208"
+  },
+  {
+   "path": "research/local/sim3/wf_hl/2026-11-10/fit/firstdragon.json",
+   "bytes": 1300,
+   "modified": "2026-12-02T20:34:12",
+   "sha256": "3f52caa4399e8839279205e15e7a43a4a92ebc1fe88f2bbc8675969000353b93"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m9_fit_credit.json",
+   "bytes": 20144,
+   "modified": "2026-12-02T20:21:57",
+   "sha256": "4adcbf651c3025a052969abf4cecc15dbe02d8e51155c8237f6d480ca4b800d8"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m12_fit_timing.json",
+   "bytes": 22802,
+   "modified": "2026-12-02T20:22:19",
+   "sha256": "cfc0b9d50f603a1e1bd70a03078bbec4245a3e6538b96c3b7f3c8d9e5cc7efc2"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m14_push_timing.json",
+   "bytes": 3001,
+   "modified": "2026-12-02T20:23:08",
+   "sha256": "98c03ecce785ccc41a24af841fb6e46cfb089a5559d2ca927b18d4ce9e88d81c"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m21_fight_window.json",
+   "bytes": 20408,
+   "modified": "2026-12-02T20:40:54",
+   "sha256": "f3dab421b09d19f5e09fd230c4bce188f8d292c2c111c2b0ed64849428484e34"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m26_outside_tables.json",
+   "bytes": 20212,
+   "modified": "2026-12-02T20:50:13",
+   "sha256": "9594bf30a35a1ddd424c2376554265fdb538bf4827d361c26d5b9f933ca045e2"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m37_fight_follow.json",
+   "bytes": 5620,
+   "modified": "2026-12-02T20:59:22",
+   "sha256": "85868b8a6b64caebdf3f18a6710ce6fa4745d79a5ad4b55e467991500666ca08"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m39_fight_follow_app.json",
+   "bytes": 2710,
+   "modified": "2026-12-02T21:08:16",
+   "sha256": "5d338c7a59150a04c0105e77bf6053918c32cce682f9f46e25b8c1a8de2d9974"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m42_open_base_fit.json",
+   "bytes": 9564,
+   "modified": "2026-12-02T21:17:12",
+   "sha256": "1a8544769f9f5da7fb14db1f8de0ed43362897525721baf50f7c7fcaf39ff24b"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m55_push_check.json",
+   "bytes": 15356,
+   "modified": "2026-12-02T21:24:57",
+   "sha256": "5402e04952d9c47401f0de996668bdf99d5af03f6d2c6c43115130a8b56e9043"
+  },
+  {
+   "path": "research/local/wf_memory/2026-10-27/m58_push_kills.json",
+   "bytes": 2850,
+   "modified": "2026-12-02T21:32:30",
+   "sha256": "4c3db84cad1e932406af466e6bf3f2351a511c6f4dad42e2c36065e7556e548f"
+  }
+ ],
+ "record": "20261202T103238Z_sim4_research_tables.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 0.3,
+ "results": {
+  "shape differences": {
+   "P": 2,
+   "cal.default": 0,
+   "memory": 0,
+   "credit": 0,
+   "timing": 0,
+   "push": 0,
+   "window": 1,
+   "follow": 0,
+   "open": 0
+  },
+  "differs in value": {
+   "memory": true,
+   "credit": true,
+   "timing": true,
+   "push": true,
+   "window": true,
+   "follow": true,
+   "open": true
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/local/sim4/wf/2026-11-10/sim-tables.js",
+   "sha256": "a93be2f516266dc1df0b1f39e751ab75559af230cdb3d6b8fdf2189961893dfa"
+  },
+  {
+   "path": "research/local/sim4/wf/2026-11-10/tables_check.json",
+   "sha256": "d57ef226496b67ab30478c8b26ed1d4594c51587a78e85c3020dca0e78272523"
+  }
+ ],
+ "not_written_because_failed": []
+}
