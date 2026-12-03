@@ -1,0 +1,741 @@
+{
+ "source": "research/memory/m64_take_gaps.py (3 Dec 2026 AEST)",
+ "chain_s": 60,
+ "games": 640,
+ "Worlds games": 94,
+ "inhibitor details seen": [
+  "INHIB BOT",
+  "INHIB MID",
+  "INHIB TOP"
+ ],
+ "real, every matched game": {
+  "other": {
+   "pairs": 2764,
+   "per game": 4.319,
+   "s q10..q90": [
+    3.0,
+    6.0,
+    12.0,
+    33.0,
+    49.7
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.173,
+    0.416,
+    0.618
+   ]
+  },
+  "same lane, next structure": {
+   "pairs": 1225,
+   "per game": 1.914,
+   "s q10..q90": [
+    3.0,
+    4.0,
+    8.0,
+    16.0,
+    30.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.294,
+    0.55,
+    0.798
+   ]
+  },
+  "nexus tower > nexus tower": {
+   "pairs": 579,
+   "per game": 0.905,
+   "s q10..q90": [
+    1.0,
+    3.0,
+    4.0,
+    6.5,
+    13.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.591,
+    0.85,
+    0.964
+   ]
+  },
+  "inhibitor > nexus tower": {
+   "pairs": 574,
+   "per game": 0.897,
+   "s q10..q90": [
+    5.0,
+    7.0,
+    9.0,
+    13.0,
+    20.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.056,
+    0.559,
+    0.892
+   ]
+  },
+  "nexus tower > Nexus": {
+   "pairs": 570,
+   "per game": 0.891,
+   "s q10..q90": [
+    7.0,
+    8.0,
+    10.0,
+    12.0,
+    16.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.467,
+    0.951
+   ]
+  },
+  "dragon > outer": {
+   "pairs": 482,
+   "per game": 0.753,
+   "s q10..q90": [
+    7.0,
+    17.0,
+    28.0,
+    41.0,
+    53.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.066,
+    0.139,
+    0.317
+   ]
+  },
+  "outer > dragon": {
+   "pairs": 379,
+   "per game": 0.592,
+   "s q10..q90": [
+    7.0,
+    16.0,
+    30.0,
+    44.0,
+    55.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.071,
+    0.132,
+    0.309
+   ]
+  },
+  "base, other lane": {
+   "pairs": 311,
+   "per game": 0.486,
+   "s q10..q90": [
+    1.0,
+    3.0,
+    6.0,
+    13.0,
+    23.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.379,
+    0.653,
+    0.862
+   ]
+  },
+  "Baron > outer": {
+   "pairs": 289,
+   "per game": 0.452,
+   "s q10..q90": [
+    13.0,
+    22.0,
+    40.0,
+    50.0,
+    57.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.038,
+    0.073,
+    0.194
+   ]
+  },
+  "outer > Baron": {
+   "pairs": 133,
+   "per game": 0.208,
+   "s q10..q90": [
+    7.2,
+    16.0,
+    27.0,
+    36.0,
+    51.8
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.045,
+    0.158,
+    0.331
+   ]
+  },
+  "dragon > base": {
+   "pairs": 99,
+   "per game": 0.155,
+   "s q10..q90": [
+    10.0,
+    19.5,
+    31.0,
+    43.0,
+    50.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.061,
+    0.091,
+    0.253
+   ]
+  },
+  "Baron > base": {
+   "pairs": 89,
+   "per game": 0.139,
+   "s q10..q90": [
+    20.8,
+    27.0,
+    33.0,
+    47.0,
+    56.2
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.034,
+    0.056,
+    0.09
+   ]
+  },
+  "base > dragon": {
+   "pairs": 64,
+   "per game": 0.1,
+   "s q10..q90": [
+    6.3,
+    13.8,
+    28.0,
+    41.0,
+    55.4
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.078,
+    0.172,
+    0.281
+   ]
+  },
+  "inhibitor > Nexus": {
+   "pairs": 27,
+   "per game": 0.042,
+   "s q10..q90": [
+    5.6,
+    6.0,
+    8.0,
+    14.0,
+    18.8
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.037,
+    0.556,
+    0.889
+   ]
+  },
+  "base > Baron": {
+   "pairs": 25,
+   "per game": 0.039,
+   "s q10..q90": [
+    4.8,
+    24.0,
+    34.0,
+    49.0,
+    54.2
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.12,
+    0.16,
+    0.24
+   ]
+  }
+ },
+ "real, Worlds": {
+  "other": {
+   "pairs": 386,
+   "per game": 4.106,
+   "s q10..q90": [
+    3.0,
+    6.0,
+    11.0,
+    31.8,
+    50.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.181,
+    0.42,
+    0.609
+   ]
+  },
+  "same lane, next structure": {
+   "pairs": 182,
+   "per game": 1.936,
+   "s q10..q90": [
+    3.0,
+    4.0,
+    7.0,
+    17.0,
+    29.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.313,
+    0.566,
+    0.797
+   ]
+  },
+  "nexus tower > nexus tower": {
+   "pairs": 89,
+   "per game": 0.947,
+   "s q10..q90": [
+    1.8,
+    3.0,
+    4.0,
+    8.0,
+    15.2
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.528,
+    0.831,
+    0.966
+   ]
+  },
+  "nexus tower > Nexus": {
+   "pairs": 87,
+   "per game": 0.926,
+   "s q10..q90": [
+    7.0,
+    8.0,
+    9.0,
+    11.0,
+    15.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.529,
+    0.966
+   ]
+  },
+  "dragon > outer": {
+   "pairs": 85,
+   "per game": 0.904,
+   "s q10..q90": [
+    6.4,
+    15.0,
+    29.0,
+    40.0,
+    50.6
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.047,
+    0.176,
+    0.329
+   ]
+  },
+  "inhibitor > nexus tower": {
+   "pairs": 75,
+   "per game": 0.798,
+   "s q10..q90": [
+    5.4,
+    7.0,
+    8.0,
+    11.5,
+    19.2
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.067,
+    0.64,
+    0.893
+   ]
+  },
+  "outer > dragon": {
+   "pairs": 47,
+   "per game": 0.5,
+   "s q10..q90": [
+    6.4,
+    19.0,
+    26.0,
+    40.5,
+    49.2
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.106,
+    0.149,
+    0.277
+   ]
+  },
+  "Baron > outer": {
+   "pairs": 45,
+   "per game": 0.479,
+   "s q10..q90": [
+    17.6,
+    31.0,
+    44.0,
+    56.0,
+    59.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.044,
+    0.111
+   ]
+  },
+  "base, other lane": {
+   "pairs": 34,
+   "per game": 0.362,
+   "s q10..q90": [
+    2.0,
+    3.0,
+    5.0,
+    16.0,
+    23.1
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.471,
+    0.676,
+    0.853
+   ]
+  },
+  "outer > Baron": {
+   "pairs": 20,
+   "per game": 0.213,
+   "s q10..q90": [
+    7.8,
+    9.8,
+    25.0,
+    32.2,
+    53.3
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.25,
+    0.35
+   ]
+  },
+  "dragon > base": {
+   "pairs": 20,
+   "per game": 0.213,
+   "s q10..q90": [
+    2.9,
+    12.0,
+    29.0,
+    32.2,
+    34.9
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.15,
+    0.15,
+    0.3
+   ]
+  },
+  "Baron > base": {
+   "pairs": 11,
+   "per game": 0.117,
+   "s q10..q90": [
+    30.0,
+    32.5,
+    36.0,
+    46.0,
+    47.0
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "base > dragon": {
+   "pairs": 10,
+   "per game": 0.106,
+   "s q10..q90": [
+    13.9,
+    22.8,
+    28.0,
+    43.2,
+    59.1
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.0,
+    0.2
+   ]
+  },
+  "inhibitor > Nexus": {
+   "pairs": 2,
+   "per game": 0.021,
+   "s q10..q90": [
+    8.9,
+    10.2,
+    12.5,
+    14.8,
+    16.1
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.0,
+    0.5,
+    1.0
+   ]
+  },
+  "base > Baron": {
+   "pairs": 2,
+   "per game": 0.021,
+   "s q10..q90": [
+    6.3,
+    11.2,
+    19.5,
+    27.8,
+    32.7
+   ],
+   "share under 5 / 10 / 20 s": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "sim (research/memory/m64_take_gaps_sim.js, 72 Worlds drafts x 50 seeds, served tab)": {
+  "v62": {
+   "other": {
+    "pairs": 10434,
+    "per game": 2.898,
+    "s q10..q90": [
+     3,
+     8,
+     20,
+     38,
+     51
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.15,
+     0.318,
+     0.5
+    ]
+   },
+   "same lane, next structure": {
+    "pairs": 4340,
+    "per game": 1.206,
+    "s q10..q90": [
+     3,
+     6,
+     12,
+     26,
+     44
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.201,
+     0.427,
+     0.661
+    ]
+   },
+   "nexus tower > Nexus": {
+    "pairs": 3395,
+    "per game": 0.943,
+    "s q10..q90": [
+     5,
+     7,
+     8,
+     11,
+     15
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.022,
+     0.653,
+     0.943
+    ]
+   },
+   "nexus tower > nexus tower": {
+    "pairs": 3204,
+    "per game": 0.89,
+    "s q10..q90": [
+     2,
+     4,
+     7,
+     12,
+     23
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.311,
+     0.674,
+     0.878
+    ]
+   },
+   "inhibitor > nexus tower": {
+    "pairs": 2606,
+    "per game": 0.724,
+    "s q10..q90": [
+     2,
+     5,
+     8,
+     18,
+     36
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.246,
+     0.559,
+     0.766
+    ]
+   },
+   "dragon > outer": {
+    "pairs": 2495,
+    "per game": 0.693,
+    "s q10..q90": [
+     5,
+     13,
+     27,
+     43,
+     54
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.089,
+     0.19,
+     0.366
+    ]
+   },
+   "outer > dragon": {
+    "pairs": 1686,
+    "per game": 0.468,
+    "s q10..q90": [
+     6,
+     15,
+     30,
+     46,
+     54
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.071,
+     0.157,
+     0.331
+    ]
+   },
+   "Baron > outer": {
+    "pairs": 1273,
+    "per game": 0.354,
+    "s q10..q90": [
+     3,
+     11,
+     26,
+     42,
+     53
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.131,
+     0.216,
+     0.398
+    ]
+   },
+   "base, other lane": {
+    "pairs": 1007,
+    "per game": 0.28,
+    "s q10..q90": [
+     3,
+     6,
+     13,
+     29,
+     45
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.201,
+     0.394,
+     0.623
+    ]
+   },
+   "outer > Baron": {
+    "pairs": 1000,
+    "per game": 0.278,
+    "s q10..q90": [
+     4,
+     8,
+     19,
+     32,
+     47
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.12,
+     0.274,
+     0.511
+    ]
+   },
+   "dragon > base": {
+    "pairs": 852,
+    "per game": 0.237,
+    "s q10..q90": [
+     5,
+     11,
+     25,
+     41.3,
+     52
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.099,
+     0.221,
+     0.412
+    ]
+   },
+   "base > dragon": {
+    "pairs": 705,
+    "per game": 0.196,
+    "s q10..q90": [
+     6,
+     15,
+     27,
+     44,
+     52
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.07,
+     0.15,
+     0.332
+    ]
+   },
+   "Baron > base": {
+    "pairs": 687,
+    "per game": 0.191,
+    "s q10..q90": [
+     3,
+     8,
+     20,
+     37,
+     51
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.135,
+     0.274,
+     0.491
+    ]
+   },
+   "base > Baron": {
+    "pairs": 651,
+    "per game": 0.181,
+    "s q10..q90": [
+     6,
+     16,
+     26,
+     36,
+     43
+    ],
+    "share under 5 / 10 / 20 s": [
+     0.06,
+     0.16,
+     0.347
+    ]
+   },
+   "inhibitor > Nexus": {
+    "pairs": 44,
+    "per game": 0.012,
+    "s q10..q90": [
+     6,
+     8,
+     9,
+     13.3,
+     26.7
+    ],
+    "share under 5 / 10 / 20 s": [
+     0,
+     0.545,
+     0.841
+    ]
+   }
+  },
+  "v61 (dragon_rift off)": "identical to v62 in every class (the rift fix changes dragon labels only)",
+  "note": "real = 640 timeline games, all leagues; sim = Worlds drafts, so per-game counts differ in mix; compare the gap shapes first"
+ }
+}

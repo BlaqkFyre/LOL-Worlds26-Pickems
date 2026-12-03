@@ -1,0 +1,51 @@
+{
+ "name": "memory_take_gaps",
+ "started_utc": "2026-12-03T05:30:46",
+ "script": {
+  "path": "research/memory/m64_take_gaps.py",
+  "sha256": "bc88aa561b8c5ee7e48df265c95c56cf72f1f92a3e87340ad1c6d64eb75a35d2",
+  "git_commit": "25577c0",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "chain_s": 60
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  }
+ ],
+ "record": "20261203T053048Z_memory_take_gaps.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 2.1,
+ "results": {
+  "base > Baron pairs, share under 10 s": [
+   0.12,
+   0.16,
+   0.24
+  ]
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m64_take_gaps.json",
+   "sha256": "1f961184aeb622d9c43fdb76523a1593810127883ba46da2f439ae6013e4477d"
+  }
+ ],
+ "not_written_because_failed": []
+}

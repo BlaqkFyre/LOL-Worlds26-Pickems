@@ -1,0 +1,28 @@
+{
+ "source": "v62 check, run in a served tab (3 Dec 2026 AEST): the engine after the dragon rift fix (js/sim-engine.js dragon_rift \"v1\")",
+ "replay (72 Worlds drafts x 20 seeds; fingerprint of winner, length, kills, steps, box score)": {
+  "default": {
+   "v62 on": "cb2982b9",
+   "dragon_rift off": "cfbac92a (= m62's v61 on)",
+   "+ push_kills v1": "162e755 (= m60's v59)",
+   "+ nexus_push off": "d62e645f (= v58)"
+  },
+  "alt": {
+   "v62 on": "49a9deb2",
+   "dragon_rift off": "5a242ef5 (= m62's v61 on)",
+   "+ push_kills v1": "55fdd133 (= m60's v59)",
+   "+ nexus_push off": "c961fd3b (= v58)"
+  }
+ },
+ "v62 v v61, 1,440 games (72 x 20, default cal)": {
+  "same winner": 1440,
+  "same play apart from dragon and soul labels (length, kills, box score, every step)": 1440,
+  "dragon labels differ": 729
+ },
+ "rift rule (third dragon new, later = third), games with 3+ dragons": {
+  "v62": "1382 of 1382",
+  "v61 (third new)": "895 of 1382",
+  "real (m63, major leagues)": "2709 of 2713"
+ },
+ "who-wins tests": "not rerun: play and winners are identical to v61 by construction (the element draw uses the same one random number either way and the element has no effect on play), checked on the 1,440 games above"
+}

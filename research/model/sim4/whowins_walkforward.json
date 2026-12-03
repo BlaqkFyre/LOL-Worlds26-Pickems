@@ -219,5 +219,125 @@
    0.0017
   ]
  },
- "v59 run (3 Dec 2026 AEST)": "s4_walkforward.js, all 11 weeks in one tab (2,039 s), weekly tables rebuilt with m60's research Nexus push block at each memory cutoff; v58 = nexus_push off. v46 and v58 gave their 2 Dec scores, paired differences and weekly gains exactly"
+ "v59 run (3 Dec 2026 AEST)": "s4_walkforward.js, all 11 weeks in one tab (2,039 s), weekly tables rebuilt with m60's research Nexus push block at each memory cutoff; v58 = nexus_push off. v46 and v58 gave their 2 Dec scores, paired differences and weekly gains exactly",
+ "v61 run (3 Dec 2026 AEST)": {
+  "source": "s4_walkforward.js with window.WF_VERS = [v59, v61], all 11 weeks in one tab (1,717 s); v59 = push_kills \"v1\", v61 = every setting on (push kills v2)",
+  "v59 reproduced": "from 1 Sep 0.6248, Worlds 0.6051, knockouts 0.5360: the v59 scores above",
+  "log loss, Brier, favourite: v59 | v61": {
+   "from 1 Sep (321)": [
+    [
+     0.6248,
+     0.2179,
+     0.664
+    ],
+    [
+     0.6247,
+     0.2178,
+     0.664
+    ]
+   ],
+   "Worlds (94)": [
+    [
+     0.6051,
+     0.21,
+     0.67
+    ],
+    [
+     0.6049,
+     0.21,
+     0.67
+    ]
+   ],
+   "Worlds knockouts (21)": [
+    [
+     0.536,
+     0.1791,
+     0.714
+    ],
+    [
+     0.536,
+     0.1791,
+     0.714
+    ]
+   ],
+   "from 1 Sep, not Worlds (227)": [
+    [
+     0.6329,
+     0.2211,
+     0.661
+    ],
+    [
+     0.6329,
+     0.2211,
+     0.661
+    ]
+   ],
+   "v1": "0.6348 | 0.6173 | 0.5224 | 0.642"
+  },
+  "paired, v61 minus v59 (mean log loss per game, standard error)": {
+   "from 1 Sep": [
+    -0.0001,
+    0.0001
+   ],
+   "Worlds": [
+    -0.0003,
+    0.0003
+   ],
+   "Worlds knockouts": [
+    0,
+    0
+   ],
+   "from 1 Sep, not Worlds": [
+    0,
+    0.0001
+   ]
+  },
+  "weekly gains v59 | v61": {
+   "2026-09-01": [
+    1.639,
+    1.639
+   ],
+   "2026-09-08": [
+    1.492,
+    1.492
+   ],
+   "2026-09-15": [
+    1.581,
+    1.581
+   ],
+   "2026-09-22": [
+    1.587,
+    1.587
+   ],
+   "2026-09-29": [
+    1.486,
+    1.485
+   ],
+   "2026-10-06": [
+    1.577,
+    1.576
+   ],
+   "2026-10-13": [
+    1.394,
+    1.406
+   ],
+   "2026-10-20": [
+    1.63,
+    1.63
+   ],
+   "2026-10-27": [
+    1.423,
+    1.423
+   ],
+   "2026-11-03": [
+    1.55,
+    1.55
+   ],
+   "2026-11-10": [
+    1.47,
+    1.488
+   ]
+  },
+  "games whose blue win chance differs": "41 of 321 (weekly gains differ slightly in 4 weeks)"
+ }
 }

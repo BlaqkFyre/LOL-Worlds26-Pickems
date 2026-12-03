@@ -1,0 +1,37 @@
+{
+ "name": "memory_dragon_rift",
+ "started_utc": "2026-12-03T05:28:15",
+ "script": {
+  "path": "research/memory/m63_dragon_rift.py",
+  "sha256": "71853d2b07b7a25ca7f9cc77b0922ec5aeef1f3c0e59d5eec1aa899f61971eb9",
+  "git_commit": "25577c0",
+  "uncommitted_edits": true
+ },
+ "params": {},
+ "inputs": [
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  }
+ ],
+ "record": "20261203T052817Z_memory_dragon_rift.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 1.9,
+ "results": {
+  "every league: rule check": {
+   "fits: third new, later = third": 9411,
+   "does not fit": 5,
+   "only two elements (rift = one of the first two)": 3
+  }
+ },
+ "outputs": [
+  {
+   "path": "research/model/memory/m63_dragon_rift.json",
+   "sha256": "03d9805c7b416c059b819d1595aaa8c7eb09915fcfe4e54d9e6886a71915a029"
+  }
+ ],
+ "not_written_because_failed": []
+}

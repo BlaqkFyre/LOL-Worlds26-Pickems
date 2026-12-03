@@ -704,13 +704,18 @@ function dataGame(o,I,seed){const T=SIM_TABLES,E=SIM_ENGINE,ids={blue:I.b,red:I.
   /* play-by-play from the sim's events: every kill named (killer and victim; assists stay in the box score), a fight's kills on one line */
   const nm=(s,i)=>{const R=ROLES[i];return `${S[s].P[R].pl.n} (${S[s].P[R].c})`},tn=s=>team(ids[s]).name,byF={},seen=new Set(),dn={blue:0,red:0};let fb=false;
   o.steps.forEach(e=>{if(e.kind==="kill")(byF[e.f]=byF[e.f]||[]).push(e)});
+  /* v61: kills inside a Nexus push carry the fight's id (the engine files them under the fight before the push); the fight's own kills
+     are the first b + r of its record (steps are in time order and push kills come after the fight's last kill), the rest get their
+     own "Nexus push" line at their own time. Before v61 they were listed, and scored, inside the fight's line. */
+  const key=new Map();g.fights.forEach(F=>{const ks=byF[F[7]],n=F[5]+F[6];if(ks&&ks.length>n){byF["push"+F[7]]=ks.slice(n);byF[F[7]]=ks.slice(0,n);ks.slice(n).forEach(e=>key.set(e,"push"+F[7]))}});
   const one=x=>`${nm(x.side,x.k)} kills ${nm(opp(x.side),x.v)}${x.ast&&!x.ast.length?" (solo)":""}`;
   g.ev=[];
   o.steps.forEach(e=>{let s=e.side,txt;
-    if(e.kind==="kill"){if(seen.has(e.f))return;seen.add(e.f);const ks=byF[e.f],F=g.fights.find(x=>x[7]===e.f);
+    if(e.kind==="kill"){const f=key.get(e)??e.f;if(seen.has(f))return;seen.add(f);const ks=byF[f],F=key.has(e)?null:g.fights.find(x=>x[7]===f);
       if(ks.length===1)txt=one(e);
       else{const b=ks.filter(x=>x.side==="blue").length,r=ks.length-b;s=b>r?"blue":r>b?"red":"";
-        txt=`${F?F[2]:"Fight"}: ${s?`${tn(s)} win ${Math.max(b,r)}–${Math.min(b,r)}`:`even trade ${b}–${r}`} · ${ks.map(one).join("; ")}`}
+        txt=key.has(e)?`Nexus push, kills ${s?`${tn(s)} ${Math.max(b,r)}–${Math.min(b,r)}`:`even ${b}–${r}`} · ${ks.map(one).join("; ")}`
+          :`${F?F[2]:"Fight"}: ${s?`${tn(s)} win ${Math.max(b,r)}–${Math.min(b,r)}`:`even trade ${b}–${r}`} · ${ks.map(one).join("; ")}`}
       if(!fb){txt+=" — first blood";fb=true}}
     else if(e.kind==="dragon"){dn[s]++;const ty=e.text.replace(" dragon","");txt=`${tn(s)} take the ${DRAG_NAME[ty]||ty} dragon (${dn[s]})`}
     else if(e.kind==="soul"){const ty=e.text.replace(" soul","");txt=`${tn(s)} claim the ${DRAG_NAME[ty]||ty} soul`}
@@ -766,12 +771,17 @@ function simView(){
     <div class="ctrls">${DS.tour?`<button class="btn primary" data-act="tnext">${DS.tour.next}</button>`:DS.series?(seriesDone()?`<button class="btn primary" data-act="sview">See the series result</button>`:`<button class="btn primary" data-act="snext">Continue to game ${DS.series.games.length+1}</button>`):""}<button class="btn" data-act="gcopy" title="Copies this game as text (draft, score, box score, play-by-play, seed) to paste into a chat">Copy game data</button></div><div class="gcopybox"></div></div>`;
 }
 /* the game as plain text for pasting into a chat (Luke, 14 Nov): version, sim, seed (the data sim replays from it), draft, score, box score, play-by-play */
+/* app version stamp (v61, Luke 3 Dec: "ensure version number is seen somewhere in the app when in draft and series review"): V + the
+   cache version read from core.js's ?v= tag + BUILD_DATE (d.m.yy). Bump BUILD_DATE with the cache version. Shown in Champ select,
+   every series panel and both text exports. */
+const BUILD_DATE="3.12.26";
+function appVer(){const m=((document.querySelector('script[src*="core.js"]')||{}).src||"").match(/v=(\d+)/);return `V${m?m[1]:"?"}.${BUILD_DATE}`}
 function gameText(){if(!DS.sim)return "";const {g,bwin}=DS.sim,bid=idOnSide("blue"),rid=idOnSide("red"),T=s=>team(s==="blue"?bid:rid).id,wT=T(g.winner);
-  const ver=((document.querySelector('script[src*="core.js"]')||{}).src||"").match(/v=(\d+)/),mode=g.data?{data:"data model","data-alt":"data model, simpler fights"}[simMode()]:"classic";
+  const mode=g.data?{data:"data model","data-alt":"data model, simpler fights"}[simMode()]:"classic";
   const clk=x=>`${Math.floor(x/60)}:${String(Math.round(x)%60).padStart(2,"0")}`,k1=d=>Math.abs(d)<50?"even":`${T(d>0?"blue":"red")} +${(Math.abs(d)/1000).toFixed(1)}k`;
   const pct=(p,s)=>`${T(p>=.5?"blue":"red")} ${Math.round(Math.max(p,1-p)*100)}%`,fw={blue:g.fights.filter(f=>f[1]==="blue").length,red:g.fights.filter(f=>f[1]==="red").length};
   const ctx=DS.tour?(()=>{const m=typeof M==="function"?M(DS.tour.mid):null;return m?`Worlds run, ${m.id}, game ${m.games.length} of Bo${m.bo}`:"Worlds run"})():DS.series?`Champ Select series, Bo${DS.series.bo}${DS.series.fearless?" Fearless":""}, game ${DS.series.games.length}`:"single game";
-  const L=[`Pick'Em Lab simulated game · v${ver?ver[1]:"?"} · ${mode}${g.seed!=null?` · seed ${g.seed}`:""}`,ctx,
+  const L=[`Pick'Em Lab simulated game · ${appVer()} · ${mode}${g.seed!=null?` · seed ${g.seed}`:""}`,ctx,
     `${T("blue")} (blue) v ${T("red")} (red): ${wT} win in ${g.time}:${String(g.sec).padStart(2,"0")}`,
     `Odds: ${g.data?`before draft ${pct(g.v1p)} · `:""}this draft ${pct(bwin)}`,
     `Score ${T("blue")}-${T("red")}: kills ${g.k.blue}-${g.k.red} · towers ${g.tw.blue}-${g.tw.red} · dragons ${g.dr.blue}-${g.dr.red}${g.soul?` (soul ${T(g.soul)})`:""} · Barons ${g.ba.blue}-${g.ba.red} · fights won ${fw.blue}-${fw.red}`];
@@ -801,12 +811,12 @@ function seriesTexts(S){return S.ctx==="cs"?((DS.series&&DS.series.games===S.gam
 function seriesOf(ctx,mid){if(ctx==="cs"){const D=DS.series;return D?{bo:D.bo,fearless:D.fearless,a:D.me,b:D.opp,games:D.games,ctx:"cs"}:null}
   const m=typeof M==="function"?M(mid):null;return m?{bo:m.bo,fearless:true,a:m.a,b:m.b,games:m.games,ctx:"tour",mid:m.id}:null}
 function seriesText(S){const A=S.a,B=S.b,G=S.games,W=id=>G.filter(g=>g.winner===id).length,wa=W(A),wb=W(B),need=Math.ceil(S.bo/2),done=wa>=need||wb>=need,TX=seriesTexts(S);
-  const ver=((document.querySelector('script[src*="core.js"]')||{}).src||"").match(/v=(\d+)/),mode={data:"data model","data-alt":"data model, simpler fights",classic:"classic"}[simMode()]||simMode();
+  const mode={data:"data model","data-alt":"data model, simpler fights",classic:"classic"}[simMode()]||simMode();
   const mm=g=>`${g.time}:${String(g.sec).padStart(2,"0")}`,sd=(g,id)=>g.blue===id?"blue":"red",sum=f=>G.reduce((t,g)=>t+f(g),0);
   const m=S.ctx==="tour"&&typeof M==="function"?M(S.mid):null,ctx=S.ctx==="cs"?"Champ Select series":`Worlds run${m?`, ${m.id}${typeof stageName==="function"?` (${stageName(m)})`:""}`:""}`;
   const P={[A]:seriesPlayers(A,S),[B]:seriesPlayers(B,S)},all=[...P[A].map(o=>({...o,id:A})),...P[B].map(o=>({...o,id:B}))].sort((x,y)=>y.pts-x.pts||y.avg-x.avg);
   const winner=done?(wa>wb?A:B):null,mvp=done?all.filter(o=>o.id===winner)[0]:null;
-  const L=[`# Pick'Em Lab series: ${A} ${wa}–${wb} ${B}`,"",`v${ver?ver[1]:"?"} · ${mode} · Bo${S.bo}${S.fearless&&S.bo>1?" Fearless":""} · ${ctx} · saved ${new Date().toLocaleDateString("en-CA")}`,"",
+  const L=[`# Pick'Em Lab series: ${A} ${wa}–${wb} ${B}`,"",`${appVer()} · ${mode} · Bo${S.bo}${S.fearless&&S.bo>1?" Fearless":""} · ${ctx} · saved ${new Date().toLocaleDateString("en-CA")}`,"",
     done?`**Result:** ${team(winner).name} win ${Math.max(wa,wb)}–${Math.min(wa,wb)}`:`**In progress:** ${A} ${wa}–${wb} ${B} (first to ${need})`];
   if(mvp)L.push(`**Series MVP:** ${mvp.pl.n} (${winner} ${mvp.r}) · ${mvp.pts} POG points · KDA ${mvp.kda.toFixed(1)} · average rating ${mvp.avg.toFixed(1)} · ${[...new Set(mvp.champs.map(c=>c[0]))].join(", ")}`);
   L.push("","## Games","","| Game | Blue | Red | Winner | Time | Kills | Winner's odds | Player of the Game | Play-by-play |","|---|---|---|---|---|---|---|---|---|");
@@ -931,7 +941,7 @@ function seriesPanel(S){
     <div class="stwo">${ptable(A)}${ptable(B)}</div>
     <div class="stwo"><div class="srace"><span class="eyebrow">Series MVP race · POG points</span>${race.map((o,i)=>`<div class="rc"><span class="notes">#${i+1}</span><span>${teamTag(o.id)} <b>${esc(o.pl.n)}</b></span><span class="rbar"><b style="width:${o.pts/maxP*100}%"></b></span><span class="num">${o.pts} <small>· ${o.avg.toFixed(1)}</small></span></div>`).join("")}<span class="notes small">100 points per Player of the Game; ties go to the higher average rating. The Series MVP comes from the winning team.</span></div>
       <div><span class="eyebrow">Series so far</span><div class="sfacts">${facts.map(([k,v])=>`<span><b>${k}</b>${esc(v)}</span>`).join("")}</div></div></div>
-    ${(()=>{const n=seriesTexts(S).filter(Boolean).length;return `<div class="sexport"><div class="ctrls"><button class="btn" data-sx="copy" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Copies the series as text: games, scoreboards, MVP and each game's play-by-play">Copy series</button><button class="btn" data-sx="dl" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Saves the same text as a .md file to share">Download series</button><span class="notes small">${done?"The whole series":"The series so far"}: scoreboards, MVP and every game's text (play-by-play kept for ${n} of ${S.games.length} game${S.games.length===1?"":"s"}; games simmed by the AI keep their box score only). Kept until the page is reloaded.</span></div><div class="gcopybox"></div></div>`})()}
+    ${(()=>{const n=seriesTexts(S).filter(Boolean).length;return `<div class="sexport"><div class="ctrls"><button class="btn" data-sx="copy" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Copies the series as text: games, scoreboards, MVP and each game's play-by-play">Copy series</button><button class="btn" data-sx="dl" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Saves the same text as a .md file to share">Download series</button><span class="aver" title="App and sim version: cache version . build date">${appVer()}</span><span class="notes small">${done?"The whole series":"The series so far"}: scoreboards, MVP and every game's text (play-by-play kept for ${n} of ${S.games.length} game${S.games.length===1?"":"s"}; games simmed by the AI keep their box score only). Kept until the page is reloaded.</span></div><div class="gcopybox"></div></div>`})()}
   </div>`}
 
 function renderDraft(){
@@ -950,7 +960,7 @@ function renderDraft(){
   const track=SEQ.map((x,j)=>{const sd=actorId(x[0])===DS.me?DS.side:sideOf(DS.opp),s=DS.steps[j],L=x[1]==="ban"?"B":"P";return `<span class="tk ${sd} ${x[1]==="ban"?"kb":"kp"} ${j<i?"done":""} ${j===i?"now":""}" title="${stepLabel(j)}${s?": "+esc(s.c):""}"><span class="tkb">${s?icon(s.c,28):L}</span><small>${L}${j+1}</small></span>`}).join("");
   const aiWaiting=DS.ai&&!done&&actor!==DS.me;
   v.innerHTML=`<div class="panel" style="display:grid;gap:14px">
-    <div><h2>Champ select</h2><p class="notes" style="margin:4px 0 0">Competitive draft order. Blue side picks first as standard; switch only if a team used First Selection to take red side with first pick.</p></div>
+    <div><h2>Champ select <span class="aver" title="App and sim version: cache version . build date">${appVer()}</span></h2><p class="notes" style="margin:4px 0 0">Competitive draft order. Blue side picks first as standard; switch only if a team used First Selection to take red side with first pick.</p></div>
     ${DS.tour?tourDraftHeader():""}
     ${!DS.tour&&DS.series?`<div class="ctrls"><span class="notes"><b>Game ${DS.series.games.length+(DS.sim?0:1)}</b> of ${DS.series.bo===1?"a Bo1":"a Bo"+DS.series.bo} · ${esc(DS.me)} on ${DS.side} · ${DS.series.ai?"AI drafts "+esc(DS.opp):"you draft both sides"}${DS.series.fearless?` · ${DS.locked.length} champions locked (Fearless)`:""}</span>${DS.sim?"":`<button class="btn" data-act="undo"${i?"":" disabled"}>Undo</button><button class="btn" data-act="reset">Restart this draft</button>`}<button class="btn" data-act="snew">New series</button></div>`:""}
     ${DS.tour&&!done?`<div class="ctrls"><button class="btn" data-act="undo"${i?"":" disabled"}>Undo</button></div>`:""}

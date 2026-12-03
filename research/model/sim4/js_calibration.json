@@ -10,6 +10,8 @@
   "v58": {"settings_off": [], "gain": 1.487, "seconds": 57,
           "history (round, gain, slope, intercept)": [[0, 1.0, 0.74, 0.104], [1, 1.273, 0.885, 0.145], [2, 1.404, 0.997, 0.101], [3, 1.407, 0.998, 0.121], [4, 1.41, 0.974, 0.11], [5, 1.44, 1.005, 0.114], [6, 1.434, 0.955, 0.151], [7, 1.487, 0.993, 0.118]]},
   "v59": {"settings_off": [], "gain": 1.554, "seconds": 43, "added": "3 Dec 2026 AEST (Nexus push, nexus_push and push_kills on; tables with m60's research block). The same run, with v58 now meaning nexus_push \"off\", gave v46 and v58 again round for round (gains and slopes above)",
+          "history (round, gain, slope, intercept)": [[0, 1.0, 0.709, 0.1], [1, 1.317, 0.894, 0.141], [2, 1.44, 0.913, 0.141], [3, 1.548, 1.014, 0.092], [4, 1.531, 0.982, 0.089], [5, 1.553, 1.009, 0.101], [6, 1.542, 0.99, 0.151], [7, 1.554, 0.985, 0.113]]},
+  "v61": {"settings_off": [], "gain": 1.554, "seconds": 49, "added": "3 Dec 2026 AEST (push kills v2, the MU(0) fix; CAL_VERS [v59, v61], v59 now meaning push_kills \"v1\": v59 gave its history above again exactly). v61 equals v59 round for round: every push ends at the Nexus, so the kills inside it never change the winner",
           "history (round, gain, slope, intercept)": [[0, 1.0, 0.709, 0.1], [1, 1.317, 0.894, 0.141], [2, 1.44, 0.913, 0.141], [3, 1.548, 1.014, 0.092], [4, 1.531, 0.982, 0.089], [5, 1.553, 1.009, 0.101], [6, 1.542, 0.99, 0.151], [7, 1.554, 0.985, 0.113]]}
  },
  "13 Nov Python (ek.zip ek/w_fp_fdt, same options as v46)": {"gain": 1.563,

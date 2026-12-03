@@ -6,7 +6,8 @@
      result (s3_test.py stops before its last update). fight_eps stays 1.0 (s3_test.py step A, fitted on real fights, not on the sim).
      With lane-level play on there is no lane_k / lane_mu to tune (s3_test.py skips them).
    Versions: "v46" = every setting since v51 off (must give the 13 Nov round-by-round history exactly: ek.zip ek/w_fp_fdt), "v58" =
-   every setting since v51 on but the v59 Nexus push (nexus_push "off"), "v59" = every setting on (3 Dec: the app from v59). Pasted into a tab of the app served locally; returns the history (saved by hand to
+   every setting since v51 on but the v59 Nexus push (nexus_push "off"), "v59" = every setting on with push_kills "v1" (the app v59-v60),
+   "v61" = every setting on (3 Dec: push_kills "v2", the MU(0) fix). window.CAL_VERS (a list of names) runs a subset. Pasted into a tab of the app served locally; returns the history (saved by hand to
    research/model/sim4/js_calibration.json). The app's own SIM_TABLES are put back at the end. */
 (async () => {
   const APP = window.SIM_TABLES;
@@ -16,7 +17,7 @@
   try {
     const OFF = {game_memory: "off", kill_credit: "off", opening: "off", event_gap: "off", push_chain: "off", fight_window: "off", structure_rules: "off",
                  fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off"};
-    const VERS = {v46: OFF, v58: {nexus_push: "off"}, v59: {}}, tr = H.train300, G = H.games;
+    const ALL = {v46: OFF, v58: {nexus_push: "off"}, v59: {push_kills: "v1"}, v61: {}}, VERS = window.CAL_VERS ? Object.fromEntries(window.CAL_VERS.map(v => [v, ALL[v]])) : ALL, tr = H.train300, G = H.games;
     const slope = (z, y) => { let b0 = 0, b1 = 0;   /* logistic fit, Newton, ridge 1e-6 (as s3_test.py logit_slope) */
       for(let it = 0; it < 30; it++){ let g0 = 0, g1 = 0, h00 = 1e-6, h01 = 0, h11 = 1e-6;
         for(let i = 0; i < z.length; i++){ const p = 1 / (1 + Math.exp(-(b0 + b1 * z[i]))), w = p * (1 - p); g0 += y[i] - p; g1 += (y[i] - p) * z[i]; h00 += w; h01 += w * z[i]; h11 += w * z[i] * z[i]; }

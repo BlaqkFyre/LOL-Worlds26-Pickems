@@ -6,7 +6,9 @@
      favourite right, calibration bands, v1 and a coin flip beside them, mean gap and correlation with v1; plus, per pair of versions,
      the paired log-loss difference per game (mean and its standard error).
    Versions: v46 settings (every setting since v51 off, gain 1.601), v58 (every setting on but nexus_push, gain 1.487) and v59 (every
-   setting on, 3 Dec); gains from window.WW_GAINS (s4_calibrate.js), else the 2 Dec values for v46 and v58.
+   setting on with push_kills "v1", 3 Dec) and v61 (every setting on: push_kills "v2"); gains from window.WW_GAINS (s4_calibrate.js), else
+   the saved values for v46, v58 and v59. window.WW_VERS (a list) plays a subset; window.WW_PRIOR (a saved per_game) fills the versions not played,
+   so the paired differences can use them (same seeds and tables, so the same numbers as playing them again).
    Runs in a tab of the app served locally, yielding between games; progress in window.__ww, result in window.__wwResult (copied by
    hand to research/model/sim4/whowins_fixed.json). The app's own SIM_TABLES are put back at the end. */
 (async () => {
@@ -16,9 +18,11 @@
   new Function(src)(); const T = window.SIM_TABLES; window.SIM_TABLES = APP;
   const OFF = {game_memory: "off", kill_credit: "off", opening: "off", event_gap: "off", push_chain: "off", fight_window: "off", structure_rules: "off",
                fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off"};
-  const GN = window.WW_GAINS || {v46: 1.601, v58: 1.487}, VERS = {v46: [OFF, GN.v46], v58: [{nexus_push: "off"}, GN.v58], ...(GN.v59 ? {v59: [{}, GN.v59]} : {})}, G = H.games, test = H.test, P = {};
+  const GN = Object.assign({v46: 1.601, v58: 1.487, v59: 1.554}, window.WW_GAINS || {}), ALLV = {v46: [OFF, GN.v46], v58: [{nexus_push: "off"}, GN.v58], v59: [{push_kills: "v1"}, GN.v59], ...(GN.v61 ? {v61: [{}, GN.v61]} : {})};
+  const PLAY = window.WW_VERS || Object.keys(ALLV), PRIOR = window.WW_PRIOR || null, VERS = Object.fromEntries(Object.keys(ALLV).filter(v => PLAY.includes(v) || (PRIOR && Object.values(PRIOR)[0][v] != null)).map(v => [v, ALLV[v]])), G = H.games, test = H.test, P = {};
+  if(PRIOR) for(const v of Object.keys(VERS)) if(!PLAY.includes(v)){ P[v] = {}; for(const g of test) P[v][g] = PRIOR[g][v]; }
   const t0 = performance.now();
-  for(const [v, [off, gain]] of Object.entries(VERS)){
+  for(const [v, [off, gain]] of Object.entries(VERS)){ if(!PLAY.includes(v)) continue;
     const cal = Object.assign({}, T.cal.default, off, {gain}); P[v] = {};
     window.SIM_TABLES = T; const S = new SIM_ENGINE.Sim(T.P, cal); window.SIM_TABLES = APP;
     for(let i = 0; i < test.length; i++){
@@ -45,9 +49,9 @@
     [`${b} v ${a}, mean abs gap in blue win chance`]: r4(gids.reduce((s, g) => s + Math.abs(P[b][g] - P[a][g]), 0) / n)}; };
   const sets = {"from 1 Sep (all held-out)": test, "Worlds": test.filter(g => G[g].league === "WLDs"), "from 1 Sep, not Worlds": test.filter(g => G[g].league !== "WLDs")};
   const R = {source: "research/sim4/s4_whowins.js (2 Dec 2026 AEST)", tables_cutoff: T.cutoff, sims_per_game: N, seconds: Math.round((performance.now() - t0) / 1000),
-             versions: Object.fromEntries(Object.entries(VERS).map(([v, [off, gain]]) => [v, {settings_off: Object.keys(off), gain}])),
+             versions: Object.fromEntries(Object.entries(VERS).map(([v, [off, gain]]) => [v, {settings_off: Object.keys(off), gain, played: PLAY.includes(v) ? "this run" : "from WW_PRIOR"}])),
              scores: Object.fromEntries(Object.entries(sets).map(([k, gids]) => [k, Object.fromEntries(Object.keys(VERS).map(v => [v, who(gids, v)]))])),
-             paired: Object.fromEntries(Object.entries(sets).map(([k, gids]) => [k, Object.assign(pair(gids, "v46", "v58"), VERS.v59 ? pair(gids, "v58", "v59") : {})])),
+             paired: Object.fromEntries(Object.entries(sets).map(([k, gids]) => [k, Object.assign({}, VERS.v46 && VERS.v58 ? pair(gids, "v46", "v58") : {}, VERS.v58 && VERS.v59 ? pair(gids, "v58", "v59") : {}, VERS.v59 && VERS.v61 ? pair(gids, "v59", "v61") : {})])),
              per_game: Object.fromEntries(test.map(g => [g, {league: G[g].league, day: G[g].day, y: G[g].y, p_v1: G[g].p_v1, ...Object.fromEntries(Object.keys(VERS).map(v => [v, P[v][g]]))}]))};
   window.__wwResult = R; return "done";
 })();

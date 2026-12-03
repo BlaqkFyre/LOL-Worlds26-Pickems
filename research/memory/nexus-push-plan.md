@@ -204,3 +204,38 @@ What ships is the m59 test copy's "push + kills", unchanged: the m56 check (A1 /
   - a BLG v DK Bo5 through Champ Select, with export;
   - desktop and 375 px, console clean.
   - At 375 px the winners panel overflows (roster grid). This predates v59 and is not fixed.
+
+## v61: push kills v2, the MU(0) fix (3 Dec 2026 AEST; Luke: "Yes, plan it", "yes build"; not committed)
+
+**Why (m61, `m61_push_kills_check.js`):** a bookkeeping copy of the v59 engine (replays it exactly, 162e755) logged every push in 72 Worlds drafts x 50 seeds (3,221 pushes). The attackers' gap to real (0.617 v 0.882 per push) splits into:
+- **MU(0) never drawn: 0.159.** The first stretch drew MU(b) − MU(0), so a push's kills summed to MU(L) − MU(0), not the fit's MU(L). The loss grows with defenders alive at t1 (0.40 a push with 4 alive).
+- **The sim's push inputs: 0.108.** The fit gives the sim's own pushes 0.774, not 0.882 (push length or returners; not checked which).
+- **Drops: 0.03** (no victim alive); none moved past a take.
+- Defenders: 0.141 v 0.222, of which MU(0) 0.018 and the inputs 0.054.
+
+**Change:** `js/sim-engine.js` `push_kills: "v2"` (on): the first stretch draws MU(b), so a push's kills add up to MU(L). "v1" replays v59, "off" pushes with no kills. Nothing refitted; no table changed.
+
+**App check (`m62_push_kills_app_check.js`, `research/model/memory/m62_push_kills_app_check.json`):**
+- **Replay:** `push_kills` "v1" = m60's v59 (162e755 / 55fdd133); `nexus_push` "off" = v58 (d62e645f / c961fd3b). v59's rules and shape equal m59's test copy exactly. 0 rule breaks in v61.
+- **v61 v v59:** attackers' kills per push 0.744 v 0.617 (real 0.882); defenders' 0.159 v 0.141 (real 0.222); attackers' 0/1/2/3+ 0.608 / 0.209 / 0.089 / 0.095 (real 0.703 / 0.072 / 0.074 / 0.152). The fit's MU(L) not drawn: 0 (was 0.159).
+- **Games:** kills 27.83 v 27.70; 45+ min 8.9% v 9.0%; blue win 58.6% both.
+- **Defenders alive at the Nexus, 4–5:** 15.1% v 18.4% (feed 18.7%). The extra kills take v61 below the feed.
+- **Luke's BLG v DK games 1 and 2:** the same in v61 as v59 (game 2's push draws 2–1 again).
+
+**Held-out who-wins, 1,000 sims a game:**
+- **Calibration:** v61 gives v59's round-by-round history exactly (gain 1.554).
+- **Fixed test:** v59 reproduced its saved scores; v61 equal to it (from 1 Sep 0.6280, Worlds 0.6076; paired v61 − v59 0.0000). 2 of 321 games differ, by one sim in 1,000.
+- **Walk-forward:** v59 reproduced its saved scores; v61 from 1 Sep 0.6247 (v59 0.6248), Worlds 0.6049 (0.6051), knockouts 0.5360 (0.5360); paired v61 − v59 −0.0001 (SE 0.0001).
+- **Why it can't move:** every push ends at the Nexus, so the kills inside it change the box score, not the winner.
+
+**Still open:** the input gap (0.108 / 0.054), kill timing (sim median 0.63 of the push v 0.75 real) and the 3+ tail (the Poisson's shape was never checked on real pushes).
+
+## v62: push kills on their own line, dragon rift rule (3 Dec 2026 AEST; Luke: "research 1 2 3 and fix what you can"; not committed)
+
+From Luke's AL v HLE Bo3 export (v60):
+1. **A player killed twice in one fight line (G1 37:38).** Push kills carry the fight's id (`f: fid - 1`), so the play-by-play listed and scored them inside the fight before the push. **Fixed in the display** (`js/core.js` `dataGame`): a fight's own kills are the first b + r of its record; the rest get a "Nexus push, kills ..." line at their own time. The engine is unchanged (no fingerprint moves). Checked: 300 games of one draft, 58 push lines, no fight line with a player killed twice; across 39,875 deaths in 1,440 games nobody dies before respawning (the push lines that kill a player twice are real respawns inside a long push).
+2. **Takes far apart within seconds (G3: top and mid inhibitor towers 4 s apart, Baron 6 s later).** Measured, not fixed (`m64_take_gaps.py` / `m64_take_gaps_sim.js`):
+   - Real games do this more than it looked: base structures in two lanes fall a median 6 s apart (38% under 5 s); the next tower in a lane falls under 10 s after the last 55% of the time; 4 of 25 base > Baron pairs are under 10 s.
+   - Where the sim is off: Baron > base falls under 10 s 27% of the time v 6% real (median 20 s v 33 s); Baron > outer tower 22% v 7%; base > Baron happens 0.18 a game v 0.04 real; an inhibitor to a nexus tower under 5 s 25% v 6%; two nexus towers median 7 s v 4 s. The take times come from one table per objective (`take_q`, by players-alive edge), not by what was taken just before.
+   - Fix (not built): fit the take-time quantiles by the previous take's class as well (the pairs above), from the same timelines, then replay and test as usual.
+3. **Dragon elements broke the rift rule.** Real games (`m63_dragon_rift.py`, Oracle's Elixir): the third dragon is a new element and every later one matches it in 2,709 of 2,713 major-league games with 3+ dragons (Worlds 98 of 98). The engine drew the rift element from all six (v61: 895 of 1,382 games fit). **Fixed:** `dragon_rift: "v1"` (on) draws it from the four not yet seen, by the same first-two shares (real rift shares are near even, 0.159–0.171); "off" replays v61. The element has no effect on play in this sim, so v62's play equals v61's apart from dragon labels (1,440 of 1,440 games: same winner, length, kills, box score, every other step); the who-wins tests were not rerun for that reason. Record: `research/model/memory/m65_v62_check.json`.

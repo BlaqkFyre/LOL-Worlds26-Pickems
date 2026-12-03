@@ -1,0 +1,91 @@
+{
+ "source": "research/memory/m63_dragon_rift.py (3 Dec 2026 AEST)",
+ "file games (team rows)": 9920,
+ "every league": {
+  "games with types known": 9750,
+  "games with 3+ elemental dragons": 9416,
+  "rule check": {
+   "fits: third new, later = third": 9411,
+   "does not fit": 5,
+   "only two elements (rift = one of the first two)": 3
+  },
+  "patterns (count)": {
+   "E=4: [2, 1, 1]": 4088,
+   "E=5: [3, 1, 1]": 2731,
+   "E=3: [1, 1, 1]": 1473,
+   "E=6: [4, 1, 1]": 927,
+   "E=7: [5, 1, 1]": 192,
+   "E=3: [2, 1]": 2,
+   "E=10: [6, 2, 2]": 1,
+   "E=4: [3, 1]": 1,
+   "E=3: [3]": 1
+  },
+  "rift element share, E >= 4 games that fit (n)": [
+   {
+    "infernals": 0.171,
+    "hextechs": 0.169,
+    "chemtechs": 0.168,
+    "oceans": 0.166,
+    "mountains": 0.165,
+    "clouds": 0.16
+   },
+   7938
+  ]
+ },
+ "major leagues and Worlds": {
+  "games with types known": 2759,
+  "games with 3+ elemental dragons": 2713,
+  "rule check": {
+   "fits: third new, later = third": 2709,
+   "does not fit": 4,
+   "only two elements (rift = one of the first two)": 2
+  },
+  "patterns (count)": {
+   "E=4: [2, 1, 1]": 1136,
+   "E=5: [3, 1, 1]": 906,
+   "E=6: [4, 1, 1]": 323,
+   "E=3: [1, 1, 1]": 276,
+   "E=7: [5, 1, 1]": 68,
+   "E=3: [2, 1]": 1,
+   "E=10: [6, 2, 2]": 1,
+   "E=4: [3, 1]": 1,
+   "E=3: [3]": 1
+  },
+  "rift element share, E >= 4 games that fit (n)": [
+   {
+    "hextechs": 0.171,
+    "infernals": 0.17,
+    "chemtechs": 0.169,
+    "clouds": 0.168,
+    "mountains": 0.163,
+    "oceans": 0.159
+   },
+   2433
+  ]
+ },
+ "Worlds (from 1 Oct)": {
+  "games with types known": 98,
+  "games with 3+ elemental dragons": 98,
+  "rule check": {
+   "fits: third new, later = third": 98
+  },
+  "patterns (count)": {
+   "E=5: [3, 1, 1]": 40,
+   "E=4: [2, 1, 1]": 29,
+   "E=6: [4, 1, 1]": 11,
+   "E=3: [1, 1, 1]": 11,
+   "E=7: [5, 1, 1]": 7
+  },
+  "rift element share, E >= 4 games that fit (n)": [
+   {
+    "infernals": 0.299,
+    "mountains": 0.172,
+    "chemtechs": 0.149,
+    "hextechs": 0.149,
+    "oceans": 0.115,
+    "clouds": 0.115
+   },
+   87
+  ]
+ }
+}

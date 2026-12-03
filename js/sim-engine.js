@@ -258,6 +258,10 @@ class Sim {
     const nxt = {dragon: SPAWN.dragon, grub: SPAWN.grub, herald: SPAWN.herald, baron: SPAWN.baron};
     const takenOnce = {grub: false, herald: false};
     let elderMode = false, soulType = null; const dragSeq = [];
+    /* dragon rift v1 (v62, research/memory/m63_dragon_rift.py; Luke: "research 1 2 3 and fix what you can"): the rift element (third
+       dragon on) is a new element, never one of the first two (real games: 2,709 of 2,713 major-league games with 3+ dragons fit), drawn
+       from the other four by the same first-two shares. cal.dragon_rift = "off" draws it from all six as before (replays v61). */
+    const RIFT = g0(cal, "dragon_rift", "v1") === "v1";
     const steps = [], gdAt = {}, kd = {}, killLog = [], fights = []; let fid = 0; let winner = null, tEnd = null, prevNf = 0, net = 0, prevNet = 0, gd = 0, m = 0;
     const val = P.gold;
     const sd = s => s === 0 ? 1 : -1;
@@ -283,7 +287,7 @@ class Sim {
     const fwTake = (k, s, tt, ta) => {
       if(k === "dragon"){ let ty;
         if(dragSeq.length < 2){ const opts = this.dtypes.map((t, i) => i).filter(i => !dragSeq.includes(this.dtypes[i])); ty = this.dtypes[rng.pick(opts, norm(opts.map(i => this.dprob[i])))]; }
-        else { if(soulType == null){ soulType = this.dtypes[rng.pick(this.dtypes.map((t, i) => i), this.dprob)]; } ty = soulType; }
+        else { if(soulType == null){ soulType = this.dtypes[RIFT ? (ro => rng.pick(ro, norm(ro.map(i => this.dprob[i]))))(this.dtypes.map((t, i) => i).filter(i => !dragSeq.includes(this.dtypes[i]))) : rng.pick(this.dtypes.map((t, i) => i), this.dprob)]; } ty = soulType; }
         dragSeq.push(ty); drag[s].push(ty); addGold(s, val.dragon_n);
         setd(first, "dragon", s); setd(ftime, "dragon", tt); note(tt, s, "dragon", `${ty} dragon`);
         if(drag[s].length >= 4 && !elderMode){ soul[s] = ty; elderMode = true; note(tt, s, "soul", `${ty} soul`); }
@@ -348,7 +352,9 @@ class Sim {
        at most 8 steps. No push: the fight window as v58. push_kills "v1": before each take, each side's kills in the stretch since the
        last one are drawn from the fitted Poisson count (log push length, defenders and attackers alive at the last kill, defenders back
        so far), at uniform seconds, credited as any kill (box score, gold, respawn, play-by-play). cal.nexus_push = "off" plays v58
-       exactly; cal.push_kills = "off" pushes with no kills. Needs the fight window and structure rules. */
+       exactly; cal.push_kills = "off" pushes with no kills. Needs the fight window and structure rules.
+       push_kills "v2" (v61, on; research/memory/m61_push_kills_check.js): the first stretch draws MU(b), not MU(b) - MU(0), so a
+       push's kills add up to the fit's MU(L) (v1 never drew MU(0): 0.16 attackers' kills per push). push_kills "v1" replays v59. */
     const PUSH = (FW && SR && g0(cal, "nexus_push", "v1") === "v1" && window.SIM_TABLES.nexus_push) ? window.SIM_TABLES.nexus_push : null, pushLog = [];
     const pushRun = (w, tf, t1) => {
       if(fwAvail(w, t1)[1] == null) return false;
@@ -363,10 +369,10 @@ class Sim {
       if(log) pushLog.push(L);
       if(!go) return false;
       let ta = t1, kT = t1; L.kills = [0, 0];
-      const PK = g0(cal, "push_kills", "v1") === "v1" ? PUSH.kills : null, backs = respawn[o].filter(r => r > t1);
+      const PKV = g0(cal, "push_kills", "v2"), PK = (PKV === "v1" || PKV === "v2") ? PUSH.kills : null, backs = respawn[o].filter(r => r > t1);
       const MU = (C, Lx) => Math.exp(C.intercept + C["log push length (s/10 + 1)"] * Math.log(Lx / 10 + 1) + C["defenders alive at t1"] * enA + C.returners * backs.filter(r => r < t1 + Lx).length + C["attackers alive at t1"] * ownA);
       const pushKills = (a, b) => { if(!PK || b <= a) return; const evs = [];
-        for(const [s, C] of [[w, PK.att], [o, PK.def]]){ const n = rng.poisson(Math.max(0, MU(C, b - t1) - MU(C, a - t1))); for(let i = 0; i < n; i++) evs.push([rng.uniform(a, b), s]); }
+        for(const [s, C] of [[w, PK.att], [o, PK.def]]){ const n = rng.poisson(Math.max(0, MU(C, b - t1) - (PKV === "v2" && a <= t1 ? 0 : MU(C, a - t1)))); for(let i = 0; i < n; i++) evs.push([rng.uniform(a, b), s]); }
         evs.sort((x, y) => x[0] - y[0]);
         for(let [t, s] of evs){ const vs = 1 - s;
           if(cur > 0 && t <= cur){ t = EG ? gapAfter("kill", s) : cur + 1; if(t >= b) continue; }
@@ -595,7 +601,7 @@ class Sim {
           else {
             let ty;
             if(dragSeq.length < 2){ const opts = this.dtypes.map((t, i) => i).filter(i => !dragSeq.includes(this.dtypes[i])); ty = this.dtypes[rng.pick(opts, norm(opts.map(i => this.dprob[i])))]; }
-            else { if(soulType == null){ soulType = this.dtypes[rng.pick(this.dtypes.map((t, i) => i), this.dprob)]; } ty = soulType; }
+            else { if(soulType == null){ soulType = this.dtypes[RIFT ? (ro => rng.pick(ro, norm(ro.map(i => this.dprob[i]))))(this.dtypes.map((t, i) => i).filter(i => !dragSeq.includes(this.dtypes[i]))) : rng.pick(this.dtypes.map((t, i) => i), this.dprob)]; } ty = soulType; }
             dragSeq.push(ty); drag[s].push(ty); addGold(s, val.dragon_n);
             setd(first, "dragon", s); setd(ftime, "dragon", tt); note(tt, s, "dragon", `${ty} dragon`);
             if(drag[s].length >= 4 && !elderMode){ soul[s] = ty; elderMode = true; note(tt, s, "soul", `${ty} soul`); }

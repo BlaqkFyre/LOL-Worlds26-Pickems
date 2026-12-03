@@ -560,5 +560,66 @@
    0.0088
   ]
  },
- "v59 run (3 Dec 2026 AEST)": "s4_whowins.js with window.WW_GAINS from s4_calibrate.js (v46 1.601, v58 1.487, v59 1.554), tables rebuilt with m60's research Nexus push block; 744 s. v46 and v58 gave their 2 Dec scores exactly (log loss, Brier, favourite, paired v58 minus v46)"
+ "v59 run (3 Dec 2026 AEST)": "s4_whowins.js with window.WW_GAINS from s4_calibrate.js (v46 1.601, v58 1.487, v59 1.554), tables rebuilt with m60's research Nexus push block; 744 s. v46 and v58 gave their 2 Dec scores exactly (log loss, Brier, favourite, paired v58 minus v46)",
+ "v61 run (3 Dec 2026 AEST)": {
+  "source": "s4_whowins.js with window.WW_VERS = [v59, v61] and WW_GAINS v59 1.554, v61 1.554 (s4_calibrate.js, CAL_VERS [v59, v61]: v61 gave v59's round-by-round history exactly); v59 = push_kills \"v1\"; 511 s",
+  "v59 reproduced": "log loss, Brier and favourite equal the v59 scores above in all three sets",
+  "log loss, Brier, favourite: v59 | v61": {
+   "from 1 Sep (all held-out, 321)": [
+    [
+     0.628,
+     0.2194,
+     0.651
+    ],
+    [
+     0.628,
+     0.2194,
+     0.651
+    ]
+   ],
+   "Worlds (94)": [
+    [
+     0.6076,
+     0.2115,
+     0.649
+    ],
+    [
+     0.6076,
+     0.2115,
+     0.649
+    ]
+   ],
+   "from 1 Sep, not Worlds (227)": [
+    [
+     0.6364,
+     0.2227,
+     0.652
+    ],
+    [
+     0.6364,
+     0.2227,
+     0.652
+    ]
+   ]
+  },
+  "paired, v61 minus v59 (mean log loss per game, standard error, mean abs gap in blue win chance)": {
+   "from 1 Sep (all held-out)": [
+    0,
+    0,
+    0
+   ],
+   "Worlds": [
+    0,
+    0,
+    0
+   ],
+   "from 1 Sep, not Worlds": [
+    0,
+    0,
+    0
+   ]
+  },
+  "games whose blue win chance differs": "2 of 321, by one sim in 1,000 each: 13499-13499_game_3 (LPL) 0.514 v 0.513, LOLTMNT01_470883 (LCS) 0.503 v 0.502",
+  "why": "every push ends at the Nexus (m62: how pushes ended, Nexus share 1), so the kills inside it change the box score, not the winner"
+ }
 }
