@@ -17,7 +17,7 @@ _Live state only. Rules, start/end-of-session steps and the code map are in `CLA
 
 ## What's next
 
-**START NEXT SESSION WITH (3 Dec): v59 (Nexus push) committed and pushed (`d9ca248`). v60 committed (not pushed yet): the 375 px winners-panel overflow is fixed (`.win` gets `grid-template-columns:minmax(0,1fr)`, so its one column can't grow past the panel). The app sim is now also the research sim (route 2): `research/sim4/s4_calibrate.js`, `s4_whowins.js` and `s4_walkforward.js` run the held-out who-wins tests in a served tab.**
+**START NEXT SESSION WITH (3 Dec): v59 (Nexus push) committed and pushed (`d9ca248`). v60 committed and pushed (`cde1d7c`): the 375 px winners-panel overflow is fixed (`.win` gets `grid-template-columns:minmax(0,1fr)`, so its one column can't grow past the panel). The app sim is now also the research sim (route 2): `research/sim4/s4_calibrate.js`, `s4_whowins.js` and `s4_walkforward.js` run the held-out who-wins tests in a served tab.**
 
 **Earlier (29 Nov, v58 pushed): v58 = open-base finishing (A + B, `open_window` / `open_fights`) + take rules (`take_rules`: no monster before it spawns, nothing taken with all 5 dead); off replays v57. Checked with m50 (replay exact v57/v56/v55/v54, 0 rule breaks v 207 in v57, 45+ min 17.5% -> 14.3%, blue win unchanged); NOT re-checked for v58: a full AI tournament run and a played series export (do first). Open: kill shape (lost drawn kills, `kill-shape-plan.md`), kill participation, Draft Clash follow-ups.**
 
@@ -159,7 +159,7 @@ Decided 29 Oct (details in `research/sim-plan.md`):
     - desktop and 375 px, console clean.
   - **Clean-up:** test run cleared (localhost storage back to `lolw26-dd`), tabs closed, server stopped, `.claude/launch.json` deleted.
 - **v60 (3 Dec, after the v59 push):** winners panel at 375 px fixed in `css/styles.css` (`.win` one `minmax(0,1fr)` column). Checked in a new tab: at 375 px every child fits the panel in all 7 Worlds modes and light mode, no page side-scroll; desktop unchanged (5 roster columns); console clean; test run and theme keys cleared, server stopped, tabs closed, `launch.json` deleted.
-- **Cache:** v60 (committed, not pushed yet; v59 committed `d9ca248` and pushed). Before the v59 commit, also uncommitted: m51–m60 research, the cutoff edits to the memory scripts, the sim4 scripts and results, plan docs and run records.
+- **Cache:** v60 (committed and pushed `cde1d7c`; v59 committed `d9ca248` and pushed). Before the v59 commit, also uncommitted: m51–m60 research, the cutoff edits to the memory scripts, the sim4 scripts and results, plan docs and run records.
 
 ### Session (29 Nov 2026, AEST) — v56 committed and pushed; base research m28–m38; v57 follow-up fights built (not committed)
 - **v57 built** (Luke: "Plan A + F2", "Yes, build it"): m39 fits (port checks exact), `SIM_TABLES.follow`, engine `fight_follow`, cache v57. Changed from the plan after the check: today's fight count kept (the refit removed covered fights twice). F2 fitted with the alive steps comes out near zero. Checked with m40 (replay exact v56 / v55 / v54, 0 rule breaks, 45+ 22.9% → 17.5%) and the page (full AI run, a played Bo1 and its export, desktop and 375 px, console clean); cleanup done.
