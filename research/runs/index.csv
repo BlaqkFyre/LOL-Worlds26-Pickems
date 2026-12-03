@@ -190,3 +190,10 @@ run,name,status,seconds,script,git_commit,uncommitted_edits,outputs
 20261202T231004Z_sim4_research_tables.json,sim4_research_tables,ok,0.2,research/sim4/s4_research_tables.py,9f8bd3f,True,research/local/sim4/wf/2026-11-10/sim-tables.js research/local/sim4/wf/2026-11-10/tables_check.json
 20261203T052817Z_memory_dragon_rift.json,memory_dragon_rift,ok,1.9,research/memory/m63_dragon_rift.py,25577c0,True,research/model/memory/m63_dragon_rift.json
 20261203T053048Z_memory_take_gaps.json,memory_take_gaps,ok,2.1,research/memory/m64_take_gaps.py,25577c0,True,research/model/memory/m64_take_gaps.json
+20261203T062522Z_pog_ratings_real.json,pog_ratings_real,ok,0.9,research/pog/m66_ratings_real.py,2b5855d,True,research/model/pog/m66_ratings.json
+20261203T064511Z_pog_rating_options.json,pog_rating_options,ok,0.7,research/pog/m67_rating_options.py,2b5855d,True,research/model/pog/m67_rating_options.json
+20261203T102205Z_pog_assists_real.json,pog_assists_real,failed,1.0,research/pog/m68_assists_real.py,2b5855d,True,
+20261203T102211Z_pog_assists_real.json,pog_assists_real,failed,1.0,research/pog/m68_assists_real.py,2b5855d,True,
+20261203T102220Z_pog_assists_real.json,pog_assists_real,ok,2.2,research/pog/m68_assists_real.py,2b5855d,True,research/model/pog/m68_assists.json
+20261203T102231Z_pog_assists_real.json,pog_assists_real,ok,2.0,research/pog/m68_assists_real.py,2b5855d,True,research/model/pog/m68_assists.json
+20261203T103500Z_pog_vision_tables.json,pog_vision_tables,ok,0.6,research/pog/m69_vision_tables.py,2b5855d,True,research/model/pog/m69_vision.json

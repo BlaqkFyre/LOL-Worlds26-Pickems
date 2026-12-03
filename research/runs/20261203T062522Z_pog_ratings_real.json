@@ -1,0 +1,41 @@
+{
+ "name": "pog_ratings_real",
+ "started_utc": "2026-12-03T06:25:21",
+ "script": {
+  "path": "research/pog/m66_ratings_real.py",
+  "sha256": "8b1da1aaf2ee3a7af262e0b42c245f0c2c6915f7f8cfe7af1edb64071842cc0a",
+  "git_commit": "2b5855d",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "from": "2026-09-01"
+ },
+ "inputs": [
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "js/sim-tables.js",
+   "bytes": 144382,
+   "modified": "2026-12-03T09:42:59",
+   "sha256": "a3987389cfb441799d326978c826fe864659291cd0e6b51f473c7108b75672fb"
+  }
+ ],
+ "record": "20261203T062522Z_pog_ratings_real.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 0.9,
+ "results": {
+  "bot won app mean": 6.24
+ },
+ "outputs": [
+  {
+   "path": "research/model/pog/m66_ratings.json",
+   "sha256": "c51b4e89878be2e7b02852f9f7fd786e4ed4c761c372acd63e5c5593198f873f"
+  }
+ ],
+ "not_written_because_failed": []
+}

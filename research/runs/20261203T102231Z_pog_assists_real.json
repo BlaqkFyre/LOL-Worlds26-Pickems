@@ -1,0 +1,76 @@
+{
+ "name": "pog_assists_real",
+ "started_utc": "2026-12-03T10:22:29",
+ "script": {
+  "path": "research/pog/m68_assists_real.py",
+  "sha256": "2ad839fad7fca0b17851ba0a9e1e941857a01603ab19255af266ce8f83c62a6f",
+  "git_commit": "2b5855d",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "bands": [
+   [
+    0,
+    10
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    20,
+    25
+   ],
+   [
+    25,
+    30
+   ],
+   [
+    30,
+    35
+   ],
+   [
+    35,
+    99
+   ]
+  ]
+ },
+ "inputs": [
+  {
+   "path": "research/model/sim3/tl_match.csv",
+   "bytes": 76659,
+   "modified": "2026-11-12T11:03:54",
+   "sha256": "7a104fddb4568343a71e0ef8e57237aa084e7ed3e00c7ac5a968fb7ec742d1e3"
+  },
+  {
+   "path": "research/local/sim3/tl_events.csv",
+   "bytes": 2977783,
+   "modified": "2026-11-12T11:01:46",
+   "sha256": "004117cfb7a232ce7937a15e26d2f985daa67e28843471bac1b4564993cfd2fc"
+  },
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  }
+ ],
+ "record": "20261203T102231Z_pog_assists_real.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 2.0,
+ "results": {
+  "Worlds 20-25 assists per kill": 2.636
+ },
+ "outputs": [
+  {
+   "path": "research/model/pog/m68_assists.json",
+   "sha256": "680e803ff67104ece4a36263af8371d24e8880edeb226320127dec2c4030e24e"
+  }
+ ],
+ "not_written_because_failed": []
+}

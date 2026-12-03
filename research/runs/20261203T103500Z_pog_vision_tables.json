@@ -1,0 +1,38 @@
+{
+ "name": "pog_vision_tables",
+ "started_utc": "2026-12-03T10:34:59",
+ "script": {
+  "path": "research/pog/m69_vision_tables.py",
+  "sha256": "5320f25dc8c0bf85053d70b9274719fcf88622dee555d3ade55919437f374164",
+  "git_commit": "2b5855d",
+  "uncommitted_edits": true
+ },
+ "params": {
+  "cutoff": "2026-11-10"
+ },
+ "inputs": [
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  }
+ ],
+ "record": "20261203T103500Z_pog_vision_tables.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 0.6,
+ "results": {
+  "bot won | lost mean": [
+   1.41,
+   1.267
+  ]
+ },
+ "outputs": [
+  {
+   "path": "research/model/pog/m69_vision.json",
+   "sha256": "e6c42b2f4ca52b867e1dd3549870b33cd8d767bdd5486864674b582093b55430"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -1,0 +1,98 @@
+{
+ "source": "research/pog/m69_vision_tables.py (3 Dec 2026 AEST)",
+ "app block": {
+  "cutoff": "2026-11-10",
+  "source": "m69_vision_tables.py: Oracle's Elixir vspm, major leagues before 2026-11-10, by role and result",
+  "top": {
+   "won": {
+    "mean": 1.364,
+    "sd": 0.298
+   },
+   "lost": {
+    "mean": 1.302,
+    "sd": 0.303
+   }
+  },
+  "jng": {
+   "won": {
+    "mean": 1.874,
+    "sd": 0.377
+   },
+   "lost": {
+    "mean": 1.719,
+    "sd": 0.377
+   }
+  },
+  "mid": {
+   "won": {
+    "mean": 1.384,
+    "sd": 0.326
+   },
+   "lost": {
+    "mean": 1.286,
+    "sd": 0.325
+   }
+  },
+  "bot": {
+   "won": {
+    "mean": 1.41,
+    "sd": 0.361
+   },
+   "lost": {
+    "mean": 1.267,
+    "sd": 0.354
+   }
+  },
+  "sup": {
+   "won": {
+    "mean": 4.309,
+    "sd": 0.613
+   },
+   "lost": {
+    "mean": 4.118,
+    "sd": 0.642
+   }
+  }
+ },
+ "player-games": {
+  "top won": 2866,
+  "top lost": 2866,
+  "jng won": 2866,
+  "jng lost": 2866,
+  "mid won": 2866,
+  "mid lost": 2866,
+  "bot won": 2866,
+  "bot lost": 2866,
+  "sup won": 2866,
+  "sup lost": 2866
+ },
+ "old table (one mean per role, s3_params box)": {
+  "top": 1.333,
+  "jng": 1.796,
+  "mid": 1.336,
+  "bot": 1.339,
+  "sup": 4.213
+ },
+ "Worlds 2026 for comparison (won | lost)": {
+  "top": [
+   1.419,
+   1.368
+  ],
+  "jng": [
+   1.957,
+   1.768
+  ],
+  "mid": [
+   1.452,
+   1.376
+  ],
+  "bot": [
+   1.582,
+   1.396
+  ],
+  "sup": [
+   4.263,
+   4.204
+  ]
+ }
+}

@@ -16,8 +16,8 @@
   new Function(src)(); const T = window.SIM_TABLES;
   try {
     const OFF = {game_memory: "off", kill_credit: "off", opening: "off", event_gap: "off", push_chain: "off", fight_window: "off", structure_rules: "off",
-                 fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off"};
-    const ALL = {v46: OFF, v58: {nexus_push: "off"}, v59: {push_kills: "v1"}, v61: {}}, VERS = window.CAL_VERS ? Object.fromEntries(window.CAL_VERS.map(v => [v, ALL[v]])) : ALL, tr = H.train300, G = H.games;
+                 fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off", fp_alive: "off", push_assists: "off", vision: "off"};
+    const V64OFF = {fp_alive: "off", push_assists: "off", vision: "off"}, ALL = {v46: OFF, v58: {nexus_push: "off", ...V64OFF}, v59: {push_kills: "v1", ...V64OFF}, v61: {...V64OFF}, v64: {}}, VERS = window.CAL_VERS ? Object.fromEntries(window.CAL_VERS.map(v => [v, ALL[v]])) : ALL, tr = H.train300, G = H.games;
     const slope = (z, y) => { let b0 = 0, b1 = 0;   /* logistic fit, Newton, ridge 1e-6 (as s3_test.py logit_slope) */
       for(let it = 0; it < 30; it++){ let g0 = 0, g1 = 0, h00 = 1e-6, h01 = 0, h11 = 1e-6;
         for(let i = 0; i < z.length; i++){ const p = 1 / (1 + Math.exp(-(b0 + b1 * z[i]))), w = p * (1 - p); g0 += y[i] - p; g1 += (y[i] - p) * z[i]; h00 += w; h01 += w * z[i]; h11 += w * z[i] * z[i]; }

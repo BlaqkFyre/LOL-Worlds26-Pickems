@@ -1,0 +1,578 @@
+{
+ "source": "research/pog/m68_assists_real.py (3 Dec 2026 AEST)",
+ "real, every matched game": {
+  "0-10 min": {
+   "kills": 2533,
+   "assists per kill": 1.547,
+   "no-assist share": 0.129,
+   "involvement per team kill": {
+    "top": 0.314,
+    "jng": 0.649,
+    "mid": 0.497,
+    "bot": 0.45,
+    "sup": 0.636
+   },
+   "kills dropped (role not matched)": 21
+  },
+  "10-15 min": {
+   "kills": 2228,
+   "assists per kill": 1.895,
+   "no-assist share": 0.082,
+   "involvement per team kill": {
+    "top": 0.395,
+    "jng": 0.724,
+    "mid": 0.584,
+    "bot": 0.528,
+    "sup": 0.663
+   },
+   "kills dropped (role not matched)": 4
+  },
+  "15-20 min": {
+   "kills": 2656,
+   "assists per kill": 2.293,
+   "no-assist share": 0.055,
+   "involvement per team kill": {
+    "top": 0.537,
+    "jng": 0.729,
+    "mid": 0.655,
+    "bot": 0.64,
+    "sup": 0.732
+   },
+   "kills dropped (role not matched)": 5
+  },
+  "20-25 min": {
+   "kills": 3319,
+   "assists per kill": 2.54,
+   "no-assist share": 0.041,
+   "involvement per team kill": {
+    "top": 0.616,
+    "jng": 0.724,
+    "mid": 0.719,
+    "bot": 0.713,
+    "sup": 0.768
+   },
+   "kills dropped (role not matched)": 1
+  },
+  "25-30 min": {
+   "kills": 3275,
+   "assists per kill": 2.613,
+   "no-assist share": 0.037,
+   "involvement per team kill": {
+    "top": 0.627,
+    "jng": 0.723,
+    "mid": 0.73,
+    "bot": 0.745,
+    "sup": 0.787
+   },
+   "kills dropped (role not matched)": 3
+  },
+  "30-35 min": {
+   "kills": 2289,
+   "assists per kill": 2.707,
+   "no-assist share": 0.035,
+   "involvement per team kill": {
+    "top": 0.658,
+    "jng": 0.732,
+    "mid": 0.724,
+    "bot": 0.776,
+    "sup": 0.817
+   },
+   "kills dropped (role not matched)": 4
+  },
+  "35- min": {
+   "kills": 1325,
+   "assists per kill": 2.696,
+   "no-assist share": 0.048,
+   "involvement per team kill": {
+    "top": 0.642,
+    "jng": 0.713,
+    "mid": 0.737,
+    "bot": 0.794,
+    "sup": 0.81
+   },
+   "kills dropped (role not matched)": 2
+  }
+ },
+ "real, Worlds": {
+  "0-10 min": {
+   "kills": 377,
+   "assists per kill": 1.472,
+   "no-assist share": 0.141,
+   "involvement per team kill": {
+    "top": 0.302,
+    "jng": 0.589,
+    "mid": 0.419,
+    "bot": 0.531,
+    "sup": 0.631
+   },
+   "kills dropped (role not matched)": 4
+  },
+  "10-15 min": {
+   "kills": 252,
+   "assists per kill": 1.754,
+   "no-assist share": 0.083,
+   "involvement per team kill": {
+    "top": 0.413,
+    "jng": 0.726,
+    "mid": 0.544,
+    "bot": 0.468,
+    "sup": 0.603
+   },
+   "kills dropped (role not matched)": 1
+  },
+  "15-20 min": {
+   "kills": 398,
+   "assists per kill": 2.457,
+   "no-assist share": 0.033,
+   "involvement per team kill": {
+    "top": 0.543,
+    "jng": 0.764,
+    "mid": 0.706,
+    "bot": 0.643,
+    "sup": 0.802
+   },
+   "kills dropped (role not matched)": 1
+  },
+  "20-25 min": {
+   "kills": 508,
+   "assists per kill": 2.636,
+   "no-assist share": 0.03,
+   "involvement per team kill": {
+    "top": 0.632,
+    "jng": 0.754,
+    "mid": 0.76,
+    "bot": 0.713,
+    "sup": 0.778
+   },
+   "kills dropped (role not matched)": 0
+  },
+  "25-30 min": {
+   "kills": 418,
+   "assists per kill": 2.62,
+   "no-assist share": 0.026,
+   "involvement per team kill": {
+    "top": 0.617,
+    "jng": 0.732,
+    "mid": 0.739,
+    "bot": 0.746,
+    "sup": 0.785
+   },
+   "kills dropped (role not matched)": 2
+  },
+  "30-35 min": {
+   "kills": 277,
+   "assists per kill": 2.708,
+   "no-assist share": 0.043,
+   "involvement per team kill": {
+    "top": 0.606,
+    "jng": 0.744,
+    "mid": 0.722,
+    "bot": 0.787,
+    "sup": 0.848
+   },
+   "kills dropped (role not matched)": 0
+  },
+  "35- min": {
+   "kills": 219,
+   "assists per kill": 2.712,
+   "no-assist share": 0.068,
+   "involvement per team kill": {
+    "top": 0.63,
+    "jng": 0.767,
+    "mid": 0.689,
+    "bot": 0.804,
+    "sup": 0.822
+   },
+   "kills dropped (role not matched)": 0
+  }
+ },
+ "sim": {
+  "source": "research/pog/m68_assists_sim.js (3 Dec 2026 AEST), 72 Worlds drafts x 50 seeds, default cal (v63), served tab",
+  "by band": {
+   "0-10 min": {
+    "kills": 13469,
+    "assists per kill": 1.513,
+    "no-assist share": 0.138,
+    "involvement per team kill": {
+     "top": 0.31,
+     "jng": 0.643,
+     "mid": 0.487,
+     "bot": 0.441,
+     "sup": 0.632
+    }
+   },
+   "10-15 min": {
+    "kills": 12023,
+    "assists per kill": 1.807,
+    "no-assist share": 0.099,
+    "involvement per team kill": {
+     "top": 0.391,
+     "jng": 0.704,
+     "mid": 0.548,
+     "bot": 0.512,
+     "sup": 0.653
+    }
+   },
+   "15-20 min": {
+    "kills": 14632,
+    "assists per kill": 2.257,
+    "no-assist share": 0.052,
+    "involvement per team kill": {
+     "top": 0.529,
+     "jng": 0.704,
+     "mid": 0.646,
+     "bot": 0.642,
+     "sup": 0.736
+    }
+   },
+   "20-25 min": {
+    "kills": 16999,
+    "assists per kill": 2.321,
+    "no-assist share": 0.048,
+    "involvement per team kill": {
+     "top": 0.56,
+     "jng": 0.706,
+     "mid": 0.656,
+     "bot": 0.657,
+     "sup": 0.743
+    }
+   },
+   "25-30 min": {
+    "kills": 16943,
+    "assists per kill": 2.435,
+    "no-assist share": 0.037,
+    "involvement per team kill": {
+     "top": 0.588,
+     "jng": 0.692,
+     "mid": 0.681,
+     "bot": 0.711,
+     "sup": 0.763
+    }
+   },
+   "30-35 min": {
+    "kills": 12616,
+    "assists per kill": 2.442,
+    "no-assist share": 0.039,
+    "involvement per team kill": {
+     "top": 0.582,
+     "jng": 0.69,
+     "mid": 0.685,
+     "bot": 0.713,
+     "sup": 0.772
+    }
+   },
+   "35- min": {
+    "kills": 13506,
+    "assists per kill": 2.432,
+    "no-assist share": 0.039,
+    "involvement per team kill": {
+     "top": 0.591,
+     "jng": 0.687,
+     "mid": 0.682,
+     "bot": 0.708,
+     "sup": 0.764
+    }
+   }
+  }
+ },
+ "diagnostics (served tab, typed in from the tab's output; 3 Dec)": {
+  "kill paths, 72 x 20 (band | path: kills, share of band, assists per kill, ADC involvement)": {
+   "0-15 | fight players (KC2)": [
+    10085,
+    1,
+    1.65,
+    0.473
+   ],
+   "15-20 | fight players (KC2)": [
+    5766,
+    0.998,
+    2.26,
+    0.639
+   ],
+   "15-20 | push": [
+    9,
+    0.002,
+    1.78,
+    0.778
+   ],
+   "20-25 | fight players (KC2)": [
+    6557,
+    0.982,
+    2.33,
+    0.663
+   ],
+   "20-25 | push": [
+    122,
+    0.018,
+    2.0,
+    0.639
+   ],
+   "25-30 | fight players (KC2)": [
+    6547,
+    0.959,
+    2.45,
+    0.714
+   ],
+   "25-30 | push": [
+    277,
+    0.041,
+    2.0,
+    0.646
+   ],
+   "30- | fight players (KC2)": [
+    9785,
+    0.931,
+    2.47,
+    0.722
+   ],
+   "30- | push": [
+    727,
+    0.069,
+    1.87,
+    0.601
+   ],
+   "replay": "the path-tagged copy gave the app's games (72 of 72 checked)"
+  },
+  "fights (kills under 20 s apart): sim, 72 x 50": {
+   "0-15": {
+    "kills/fight": 1.69,
+    "kill share by size 1,2,3-4,5-6,7+": [
+     0.372,
+     0.219,
+     0.297,
+     0.102,
+     0.01
+    ],
+    "apk by size": [
+     1.42,
+     1.52,
+     1.88,
+     2.12,
+     1.91
+    ]
+   },
+   "15-20": {
+    "kills/fight": 2.03,
+    "kill share by size 1,2,3-4,5-6,7+": [
+     0.276,
+     0.155,
+     0.312,
+     0.236,
+     0.021
+    ],
+    "apk by size": [
+     1.97,
+     2.1,
+     2.38,
+     2.55,
+     2.27
+    ]
+   },
+   "20-25": {
+    "kills/fight": 2.33,
+    "kill share by size 1,2,3-4,5-6,7+": [
+     0.198,
+     0.141,
+     0.344,
+     0.283,
+     0.034
+    ],
+    "apk by size": [
+     1.97,
+     2.13,
+     2.41,
+     2.57,
+     2.24
+    ]
+   },
+   "25-30": {
+    "kills/fight": 2.71,
+    "kill share by size 1,2,3-4,5-6,7+": [
+     0.136,
+     0.116,
+     0.347,
+     0.355,
+     0.045
+    ],
+    "apk by size": [
+     2.15,
+     2.26,
+     2.44,
+     2.61,
+     2.29
+    ]
+   },
+   "30-99": {
+    "kills/fight": 2.83,
+    "kill share by size 1,2,3-4,5-6,7+": [
+     0.116,
+     0.124,
+     0.342,
+     0.373,
+     0.044
+    ],
+    "apk by size": [
+     2.18,
+     2.23,
+     2.42,
+     2.62,
+     2.28
+    ]
+   }
+  },
+  "fights: real, every matched timeline game (FIGHT_GAP 20)": {
+   "0-15": {
+    "kills/fight": 1.66,
+    "kill share by size": [
+     0.384,
+     0.238,
+     0.271,
+     0.089,
+     0.019
+    ],
+    "apk by size": [
+     1.42,
+     1.65,
+     1.94,
+     2.24,
+     2.07
+    ]
+   },
+   "15-20": {
+    "kills/fight": 1.99,
+    "kill share by size": [
+     0.276,
+     0.188,
+     0.321,
+     0.177,
+     0.038
+    ],
+    "apk by size": [
+     1.86,
+     2.23,
+     2.5,
+     2.62,
+     2.37
+    ]
+   },
+   "20-25": {
+    "kills/fight": 2.46,
+    "kill share by size": [
+     0.183,
+     0.138,
+     0.306,
+     0.278,
+     0.095
+    ],
+    "apk by size": [
+     2.13,
+     2.48,
+     2.71,
+     2.68,
+     2.52
+    ]
+   },
+   "25-30": {
+    "kills/fight": 2.75,
+    "kill share by size": [
+     0.135,
+     0.126,
+     0.336,
+     0.296,
+     0.108
+    ],
+    "apk by size": [
+     2.19,
+     2.56,
+     2.71,
+     2.74,
+     2.53
+    ]
+   },
+   "30-99": {
+    "kills/fight": 2.91,
+    "kill share by size": [
+     0.116,
+     0.117,
+     0.318,
+     0.373,
+     0.076
+    ],
+    "apk by size": [
+     2.32,
+     2.57,
+     2.8,
+     2.8,
+     2.64
+    ]
+   }
+  },
+  "players drawn into a fight per side (sim) v players seen per side (real, killer / assist / victim)": {
+   "20-25": [
+    3.08,
+    3.2
+   ],
+   "25-30": [
+    3.4,
+    3.43
+   ],
+   "30-35": [
+    3.53,
+    3.52
+   ],
+   "35-40": [
+    3.61,
+    3.58
+   ]
+  },
+  "sim: drawn fight players still dead at the fight's start (per side | share)": {
+   "15-20": [
+    0.07,
+    0.024
+   ],
+   "20-25": [
+    0.1,
+    0.032
+   ],
+   "25-30": [
+    0.16,
+    0.046
+   ],
+   "30-35": [
+    0.19,
+    0.054
+   ],
+   "35-40": [
+    0.23,
+    0.063
+   ]
+  },
+  "vision a minute, Worlds 2026 (98 games) won | lost v the sim's one table mean": {
+   "top": [
+    1.42,
+    1.37,
+    1.333
+   ],
+   "jng": [
+    1.96,
+    1.77,
+    1.796
+   ],
+   "mid": [
+    1.45,
+    1.38,
+    1.336
+   ],
+   "bot": [
+    1.58,
+    1.4,
+    1.339
+   ],
+   "sup": [
+    4.26,
+    4.2,
+    4.213
+   ]
+  }
+ }
+}

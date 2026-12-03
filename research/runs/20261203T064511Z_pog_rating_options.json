@@ -1,0 +1,49 @@
+{
+ "name": "pog_rating_options",
+ "started_utc": "2026-12-03T06:45:10",
+ "script": {
+  "path": "research/pog/m67_rating_options.py",
+  "sha256": "bdf6a6e2b8bcdf47baddcb4de6e752ab768376019ff0fe921dd94c3cc9db9e1c",
+  "git_commit": "2b5855d",
+  "uncommitted_edits": true
+ },
+ "params": {},
+ "inputs": [
+  {
+   "path": "research/2026_LoL_esports_match_data_from_OraclesElixir.csv",
+   "bytes": 79691012,
+   "modified": "2026-11-17T13:14:28",
+   "sha256": "26d03d57b013cb903a5a48a507e3fdd4bfa765459591c6b7a7eec0f79fcc0f08"
+  },
+  {
+   "path": "js/sim-tables.js",
+   "bytes": 144382,
+   "modified": "2026-12-03T09:42:59",
+   "sha256": "a3987389cfb441799d326978c826fe864659291cd0e6b51f473c7108b75672fb"
+  },
+  {
+   "path": "research/local/pog/pog_games_matched.csv",
+   "bytes": 2195694,
+   "modified": "2026-11-07T09:38:52",
+   "sha256": "8b7b13e58d4f3f8c9c6be99a60ae6d30b3b8d3b8401c558547dfdbe4b7314eef"
+  }
+ ],
+ "record": "20261203T064511Z_pog_rating_options.json",
+ "status": "ok",
+ "error": null,
+ "seconds": 0.7,
+ "results": {
+  "award winner = top-rated winner, A | B | C": [
+   0.585,
+   0.512,
+   0.541
+  ]
+ },
+ "outputs": [
+  {
+   "path": "research/model/pog/m67_rating_options.json",
+   "sha256": "1307aad571c76b6a749da1dab32e4d862c2f485f3530f6609fc51c04eebf3f66"
+  }
+ ],
+ "not_written_because_failed": []
+}

@@ -339,5 +339,123 @@
    ]
   },
   "games whose blue win chance differs": "41 of 321 (weekly gains differ slightly in 4 weeks)"
+ },
+ "v64 run (3 Dec 2026 AEST)": {
+  "source": "s4_walkforward.js with WF_VERS [v61, v64], all 11 weeks in one tab (2,431 s); v61 = fp_alive, push_assists and vision off (the play of v61-v63)",
+  "v61 reproduced": "from 1 Sep 0.6247, Worlds 0.6049, knockouts 0.5360: the v61 scores above",
+  "log loss, Brier, favourite: v61 | v64": {
+   "from 1 Sep (321)": [
+    [
+     0.6247,
+     0.2178,
+     0.664
+    ],
+    [
+     0.6251,
+     0.2179,
+     0.667
+    ]
+   ],
+   "Worlds (94)": [
+    [
+     0.6049,
+     0.21,
+     0.67
+    ],
+    [
+     0.6039,
+     0.2094,
+     0.67
+    ]
+   ],
+   "Worlds knockouts (21)": [
+    [
+     0.536,
+     0.1791,
+     0.714
+    ],
+    [
+     0.5385,
+     0.1794,
+     0.762
+    ]
+   ],
+   "from 1 Sep, not Worlds (227)": [
+    [
+     0.6329,
+     0.2211,
+     0.661
+    ],
+    [
+     0.6339,
+     0.2214,
+     0.665
+    ]
+   ]
+  },
+  "paired, v64 minus v61 (mean log loss per game, standard error)": {
+   "from 1 Sep": [
+    0.0004,
+    0.0017
+   ],
+   "Worlds": [
+    -0.0009,
+    0.0036
+   ],
+   "Worlds knockouts": [
+    0.0025,
+    0.0062
+   ],
+   "from 1 Sep, not Worlds": [
+    0.001,
+    0.0019
+   ]
+  },
+  "weekly gains v61 | v64": {
+   "2026-09-01": [
+    1.639,
+    1.56
+   ],
+   "2026-09-08": [
+    1.492,
+    1.466
+   ],
+   "2026-09-15": [
+    1.581,
+    1.588
+   ],
+   "2026-09-22": [
+    1.587,
+    1.601
+   ],
+   "2026-09-29": [
+    1.485,
+    1.51
+   ],
+   "2026-10-06": [
+    1.576,
+    1.56
+   ],
+   "2026-10-13": [
+    1.406,
+    1.451
+   ],
+   "2026-10-20": [
+    1.63,
+    1.574
+   ],
+   "2026-10-27": [
+    1.423,
+    1.434
+   ],
+   "2026-11-03": [
+    1.55,
+    1.518
+   ],
+   "2026-11-10": [
+    1.488,
+    1.493
+   ]
+  }
  }
 }

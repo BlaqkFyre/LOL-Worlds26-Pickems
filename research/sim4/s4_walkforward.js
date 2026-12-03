@@ -15,8 +15,8 @@
   const APP = window.SIM_TABLES, N = window.WF_N || 1000, t0 = performance.now();
   const WEEKS = window.WF_WEEKS || ["2026-09-01",   /* window.WF_WEEKS: a subset (the parts' per-game rows are merged for scoring) */ "2026-09-08", "2026-09-15", "2026-09-22", "2026-09-29", "2026-10-06", "2026-10-13", "2026-10-20", "2026-10-27", "2026-11-03", "2026-11-10"];
   const OFF = {game_memory: "off", kill_credit: "off", opening: "off", event_gap: "off", push_chain: "off", fight_window: "off", structure_rules: "off",
-               fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off"};
-  const ALLV = {v46: OFF, v58: {nexus_push: "off"}, v59: {push_kills: "v1"}, v61: {}}, PLAY = window.WF_VERS || Object.keys(ALLV), PRIOR = window.WF_PRIOR || null;
+               fight_follow: "off", open_window: "off", open_fights: "off", take_rules: "off", nexus_push: "off", fp_alive: "off", push_assists: "off", vision: "off"};
+  const V64OFF = {fp_alive: "off", push_assists: "off", vision: "off"}, ALLV = {v46: OFF, v58: {nexus_push: "off", ...V64OFF}, v59: {push_kills: "v1", ...V64OFF}, v61: {...V64OFF}, v64: {}}, PLAY = window.WF_VERS || Object.keys(ALLV), PRIOR = window.WF_PRIOR || null;
   const VERS = Object.fromEntries(Object.keys(ALLV).filter(v => PLAY.includes(v) || (PRIOR && Object.values(PRIOR)[0][v] != null)).map(v => [v, ALLV[v]]));
   const yieldNow = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
   const slope = (z, y) => { let b0 = 0, b1 = 0;
@@ -62,7 +62,7 @@
     scores[k] = {v1: f(gs.map(g => ROWS[g].p_v1), y), ...Object.fromEntries(Object.keys(VERS).map(v => [v, f(gs.map(g => PRED[g][v]), y)]))};
     const pr = (a, b) => { const d = gs.map(g => ll(PRED[g][b], ROWS[g].y) - ll(PRED[g][a], ROWS[g].y)), n = d.length, m = d.reduce((s, x) => s + x, 0) / n, sd = Math.sqrt(d.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, n - 1));
       return {[`${b} minus ${a}, mean log loss per game`]: r4(m), [`${b} minus ${a}, standard error`]: r4(sd / Math.sqrt(n))}; };
-    paired[k] = Object.assign({}, VERS.v46 && VERS.v58 ? pr("v46", "v58") : {}, VERS.v58 && VERS.v59 ? pr("v58", "v59") : {}, VERS.v59 && VERS.v61 ? pr("v59", "v61") : {}); }
+    paired[k] = Object.assign({}, VERS.v46 && VERS.v58 ? pr("v46", "v58") : {}, VERS.v58 && VERS.v59 ? pr("v58", "v59") : {}, VERS.v59 && VERS.v61 ? pr("v59", "v61") : {}, VERS.v61 && VERS.v64 ? pr("v61", "v64") : {}); }
   window.__wfResult = {source: "research/sim4/s4_walkforward.js (2 Dec 2026 AEST)", sims_per_game: N, seconds: Math.round((performance.now() - t0) / 1000),
     played: PLAY, weeks: CAL, scores, paired, per_game: Object.fromEntries(gids.map(g => [g, {...ROWS[g], ...PRED[g]}]))};
   window.__wf = "done"; return "done";

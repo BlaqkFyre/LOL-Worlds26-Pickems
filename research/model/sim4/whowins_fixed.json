@@ -621,5 +621,64 @@
   },
   "games whose blue win chance differs": "2 of 321, by one sim in 1,000 each: 13499-13499_game_3 (LPL) 0.514 v 0.513, LOLTMNT01_470883 (LCS) 0.503 v 0.502",
   "why": "every push ends at the Nexus (m62: how pushes ended, Nexus share 1), so the kills inside it change the box score, not the winner"
+ },
+ "v64 run (3 Dec 2026 AEST)": {
+  "source": "s4_whowins.js with WW_VERS [v61, v64], WW_GAINS v61 1.554, v64 1.538 (s4_calibrate.js); v61 = fp_alive, push_assists and vision off (the play of v61-v63); 750 s",
+  "v61 reproduced": "0.6280 / 0.6076 / 0.6364: the v61 scores above",
+  "log loss, Brier, favourite: v61 | v64": {
+   "from 1 Sep (321)": [
+    [
+     0.628,
+     0.2194,
+     0.651
+    ],
+    [
+     0.6263,
+     0.2186,
+     0.667
+    ]
+   ],
+   "Worlds (94)": [
+    [
+     0.6076,
+     0.2115,
+     0.649
+    ],
+    [
+     0.6065,
+     0.2111,
+     0.67
+    ]
+   ],
+   "from 1 Sep, not Worlds (227)": [
+    [
+     0.6364,
+     0.2227,
+     0.652
+    ],
+    [
+     0.6345,
+     0.2217,
+     0.665
+    ]
+   ]
+  },
+  "paired, v64 minus v61 (mean log loss per game, standard error, mean abs gap in blue win chance)": {
+   "from 1 Sep (all held-out)": [
+    -0.0017,
+    0.0015,
+    0.0108
+   ],
+   "Worlds": [
+    -0.0011,
+    0.0025,
+    0.0101
+   ],
+   "from 1 Sep, not Worlds": [
+    -0.0019,
+    0.0018,
+    0.0111
+   ]
+  }
  }
 }

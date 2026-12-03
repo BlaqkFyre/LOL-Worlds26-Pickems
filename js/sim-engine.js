@@ -244,6 +244,18 @@ class Sim {
        first kill) and having died. cal.kill_credit = "off" plays v51 exactly (for replay checks). */
     const KC2 = (FPon && MT && g0(cal, "kill_credit", "v2") === "v2") ? this.credit2() : null;
     const SZN = ["1", "2", "3-4", "5-6", "7+"], szOf = n_ => n_ === 1 ? 0 : n_ === 2 ? 1 : n_ <= 4 ? 2 : n_ <= 6 ? 3 : 4;
+    /* v64 (3 Dec; Luke: "Keep A, fix sim ADCs", "Yes, build v64"; research/pog/m66-m68): the sim's late fights gave fewer assists than
+       real ones (assists per kill after minute 20: 2.3-2.4 v 2.5-2.7), so winning ADCs' kill participation and ratings came out low.
+       fp_alive "v1": a fight's players are drawn only among those alive at its start (real fight players are alive by definition; the
+       old draw put 3-6% still-dead players into late fights, then dropped them). push_assists "v2": kills inside a Nexus push take their
+       assists from the fitted assist model (kill credit v2: window, role, lanes, size = kills in that stretch, defenders as side B, died
+       earlier / already in a kill this push) instead of the flat per-role chance. vision "v2": vision a minute by role and result
+       (SIM_TABLES.vision, research/pog/m69_vision_tables.py). Each "off" replays v63. */
+    const FPA = FPon && g0(cal, "fp_alive", "v1") === "v1", PA = !!KC2 && g0(cal, "push_assists", "v2") === "v2";
+    const VIS = g0(cal, "vision", "v2") === "v2" && window.SIM_TABLES && window.SIM_TABLES.vision ? window.SIM_TABLES.vision : null;
+    const pickAlive = (FPd, pr, s_, o_, dead_) => { const okS = FPd.subs.map(q => q.every(i => !dead_[s_].has(i))), okO = FPd.subs.map(q => q.every(i => !dead_[o_].has(i))), id = [], wt = [];
+      FPd.idx.forEach((ci, q) => { if(okS[Math.floor(ci / 31)] && okO[ci % 31]){ id.push(ci); wt.push(pr[q]); } });
+      return id.length && wt.some(x => x > 0) ? rng.pick(id, norm(wt)) : rng.pick(FPd.idx, pr); };
     const aliveStep = d_ => { const c = Math.max(-3, Math.min(3, d_)); return c === 0 ? 0 : (FF ? FF.ks : KC2.ks)["alive_diff " + (c > 0 ? "+" : "") + c]; };   /* follow-up fights v1: refitted with the fight edge */
     /* the game's first dragon has its own fitted taker (opt-in, 13 Nov; research/sim4/s4_firstdragon.py) */
     const FDT = (g0(cal, "first_dragon_taker", "off") === "on" && P.taker_first_dragon) ? P.taker_first_dragon[TIM ? "timing" : "side"] : null;
@@ -371,6 +383,11 @@ class Sim {
       let ta = t1, kT = t1; L.kills = [0, 0];
       const PKV = g0(cal, "push_kills", "v2"), PK = (PKV === "v1" || PKV === "v2") ? PUSH.kills : null, backs = respawn[o].filter(r => r > t1);
       const MU = (C, Lx) => Math.exp(C.intercept + C["log push length (s/10 + 1)"] * Math.log(Lx / 10 + 1) + C["defenders alive at t1"] * enA + C.returners * backs.filter(r => r < t1 + Lx).length + C["attackers alive at t1"] * ownA);
+      const pDied = [new Set(), new Set()], pInv = [new Set(), new Set()], WNP = ["0-4", "5-9", "10-14", "15-24", "25+"];
+      const pushAst = (s, k, v, t, nb, aliveK) => { const fb = KC2.a, mm = t / 60, wn_ = WNP[mm < 5 ? 0 : mm < 10 ? 1 : mm < 15 ? 2 : mm < 25 ? 3 : 4], sz = szOf(Math.max(1, nb));
+        return [0, 1, 2, 3, 4].filter(i => i !== k && (aliveK.includes(i) || pDied[s].has(i)) && rng.random() < sig(fb["window " + wn_] + (i ? fb["role " + ROLES[i]] : 0)
+          + fb.same_lane_as_killer * (LANEID[i] >= 0 && LANEID[i] === LANEID[k]) + fb.same_lane_as_victim * (LANEID[i] >= 0 && LANEID[i] === LANEID[v])
+          + (sz ? fb["size " + SZN[sz]] : 0) + fb.side_B * (s !== w) + fb.died_earlier_in_fight * pDied[s].has(i) + fb.already_in_a_kill * pInv[s].has(i))); };
       const pushKills = (a, b) => { if(!PK || b <= a) return; const evs = [];
         for(const [s, C] of [[w, PK.att], [o, PK.def]]){ const n = rng.poisson(Math.max(0, MU(C, b - t1) - (PKV === "v2" && a <= t1 ? 0 : MU(C, a - t1)))); for(let i = 0; i < n; i++) evs.push([rng.uniform(a, b), s]); }
         evs.sort((x, y) => x[0] - y[0]);
@@ -379,7 +396,8 @@ class Sim {
           const aliveV = [0, 1, 2, 3, 4].filter(i => respawn[vs][i] <= t), aliveK = [0, 1, 2, 3, 4].filter(i => respawn[s][i] <= t);
           if(!aliveV.length || !aliveK.length) continue;
           const v = rng.pick(aliveV, norm(aliveV.map(i => this.dw[i]))), k = rng.pick(aliveK, norm(aliveK.map(i => this.kw[i])));
-          const ast = aliveK.filter(i => i !== k && rng.random() < this.ap[i]);
+          const ast = PA ? pushAst(s, k, v, t, evs.length, aliveK) : aliveK.filter(i => i !== k && rng.random() < this.ap[i]);
+          if(PA){ pDied[vs].add(v); pInv[s].add(k); ast.forEach(i => pInv[s].add(i)); }
           K[s][k]++; D[vs][v]++; ast.forEach(i => A[s][i]++); if(!ast.length) SOLO[s][k]++;
           addGold(s, val.kill); net += sd(s);
           const tq = at(t, "kill", s, true); respawn[vs][v] = tq + deathWait(v, tq); DI.push([vs, tq, respawn[vs][v], v]); killLog.push([tq, s, k, v, ast]);
@@ -503,9 +521,9 @@ class Sim {
           if(FPon){  /* fight players: drawn with the first kill (side A = that kill's side), then every kill among them */
             const FPd = this.FP, fpw = m < 5 ? 0 : m < 10 ? 1 : m < 15 ? 2 : m < 25 ? 3 : 4, nbf = n === 1 ? 0 : n === 2 ? 1 : 2;
             if(j === 0){
-              if(KC2){ const nb2 = n === 1 ? 0 : n === 2 ? 1 : n <= 4 ? 2 : 3, ci = rng.pick(FPd.idx, KC2.probs[fpw * KC2.ng + nb2]);
+              if(KC2){ const nb2 = n === 1 ? 0 : n === 2 ? 1 : n <= 4 ? 2 : 3, ci = FPA ? pickAlive(FPd, KC2.probs[fpw * KC2.ng + nb2], s, o, dead) : rng.pick(FPd.idx, KC2.probs[fpw * KC2.ng + nb2]);
                 part = {}; part[s] = FPd.subs[Math.floor(ci / 31)]; part[o] = FPd.subs[ci % 31]; sideA = s; }
-              else { const ci = rng.pick(FPd.idx, FPd.probs[fpw * 3 + nbf]); part = {}; part[s] = FPd.subs[Math.floor(ci / 31)]; part[o] = FPd.subs[ci % 31]; } }
+              else { const ci = FPA ? pickAlive(FPd, FPd.probs[fpw * 3 + nbf], s, o, dead) : rng.pick(FPd.idx, FPd.probs[fpw * 3 + nbf]); part = {}; part[s] = FPd.subs[Math.floor(ci / 31)]; part[o] = FPd.subs[ci % 31]; } }
             const ck = part[s].filter(i => !dead[s].has(i)), cv = part[o].filter(i => !dead[o].has(i));
             if(!ck.length || !cv.length) continue;
             const wn_ = FPd.WN[fpw];
@@ -753,7 +771,7 @@ class Sim {
       const r15 = kd.roles15 || farm.map((f, i) => f + gold[i]);
       ROLES.forEach((r, i) => { const b = P.box[r];
         ps[side][r] = {k: K[s][i], d: D[s][i], a: A[s][i], kp: Math.round(kp[i] * 1000) / 1000, dmgS: Math.round(dm[i] * 1000) / 1000,
-          csd: Math.round(sg * b.cs_per_1k_gold_15 * r15[i] / 1000), vis: Math.floor(Math.max(0, rng.normal(b.vspm_mean, b.vspm_sd)) * mins), solo: SOLO[s][i]}; }); });
+          csd: Math.round(sg * b.cs_per_1k_gold_15 * r15[i] / 1000), vis: Math.floor(Math.max(0, VIS ? rng.normal(VIS[r][s === winner ? "won" : "lost"].mean, VIS[r][s === winner ? "won" : "lost"].sd) : rng.normal(b.vspm_mean, b.vspm_sd)) * mins), solo: SOLO[s][i]}; }); });
     const nan5 = [NaN, NaN, NaN, NaN, NaN];
     return {winner: ["blue", "red"][winner], sec, kills: tk, ps, dr: drag, soul, elders: elderN, ba: barons, grubs, heralds, towers, inhibs,
       first: Object.fromEntries(Object.entries(first).map(([k, v]) => [k, ["blue", "red"][v]])), first_t: Object.fromEntries(Object.entries(ftime).map(([k, v]) => [k, Math.floor(v)])),
