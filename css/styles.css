@@ -425,6 +425,7 @@ em.g,.cc em.g{font-style:normal;color:var(--gold);font-weight:700}em.b,.cc em.b{
 .award.unlocked{border-color:var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--panel)),var(--panel))}
 /* app version stamp (v61): Champ select heading and series panels */
 .aver{display:inline-block;vertical-align:middle;font:600 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}
+.result .aver{font-size:11px;color:inherit;border-color:currentColor;opacity:.85;text-transform:none}
 /* winners screen */
 .win{position:relative;overflow:hidden;text-align:center;padding:26px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;border:1px solid var(--gold);background:radial-gradient(460px 240px at 50% 22%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),linear-gradient(180deg,var(--panel),var(--pan2))}
 .win .cup{width:120px;position:relative;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gold) 55%,transparent))}

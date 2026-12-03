@@ -555,7 +555,7 @@ function analysis(){
     <div class="notes"><b>Bans:</b> ${d.bans.map(b=>`${esc(b.c)} ${b.hit.length?"→ hit "+b.hit.map(o=>o.p.n).join(", "):b.pr?"(meta only)":"(no comfort or meta target)"}`).join("; ")}</div>
     <div class="notes"><b>Denied:</b> ${d.denied.length?d.denied.map(x=>`${esc(x.c)} from ${x.who.map(o=>o.p.n).join(", ")}`).join("; "):"none"}</div>
     ${d.lostComf.length?`<div class="notes"><b>Off their comfort:</b> ${d.lostComf.map(esc).join(", ")}</div>`:""}</div>`};
-  return `<div class="panel" style="display:grid;gap:12px"><h3 style="font-size:20px;text-transform:uppercase">Draft review</h3>
+  return `<div class="panel" style="display:grid;gap:12px"><h3 style="font-size:20px;text-transform:uppercase">Draft review ${verTag()}</h3>
     <div class="verdict"><div><span class="notes">Before draft</span><b>${Math.round(base*100)}%</b></div><div><span class="notes">After draft</span><b>${Math.round(withD*100)}%</b></div><div class="notes">${esc(team(DS.me).name)} win chance for this game. ${dm?"Before = the team-and-player model fitted to 2026 pro games (teams, leagues, players' skill estimates, side); after = 600 games of the data-built sim with these picks (champion lane values, comfort, champion strength, bot-lane synergy, draft styles).":"Before = team ratings only; after = 600 simulated games using these picks (comfort, meta strength, synergy)."}</div></div>
     <div class="board">${col(sideOf(DS.me)==="blue"?A:B)}${col(sideOf(DS.me)==="blue"?B:A)}</div>
     ${DS.tour?(DS.sim?"":`<div class="ctrls"><button class="btn primary" data-act="tplay">Play this game</button></div>`):DS.series&&!DS.sim?`<div class="ctrls"><button class="btn primary" data-act="splay">Play game ${DS.series.games.length+1}</button></div>`:""}
@@ -761,7 +761,7 @@ function simView(){
   if(upset){const ws=w,sg=v=>ws==="blue"?v:-v;const behind=g.fights.filter(f=>f[1]===ws&&sg(f[3])<=0);
     const f=behind.length?behind[behind.length-1]:last;
     if(!behind.length&&sg(g15)>=500)turn=`${esc(team(wid).name)} won the laning phase (+${(sg(g15)/1000).toFixed(1)}k gold at 15) and never gave the lead back, despite ${esc(team(wid===blueId?redId:blueId).name)}'s edge on paper.`;else turn=`${esc(team(wid).name)} turned it at ${mm(f[0],f)}: won the ${esc(f[2].toLowerCase())}${sg(f[3])<0?` from ${(Math.abs(f[3])/1000).toFixed(1)}k gold down`:""}${f!==last?` and the deciding fight at ${mm(last[0],last)}`:""}, despite ${esc(team(wid===blueId?redId:blueId).name)}'s edge on paper.`}
-  return `<div class="sim"><div class="result ${w}"><span class="eyebrow" style="color:inherit">Simulated game</span><b>${esc(team(wid).name)} win${upset?` <span class="upset">Upset</span>`:""}</b><span>${g.time}:${String(g.sec).padStart(2,"0")} · kills ${g.k.blue}–${g.k.red} · this draft wins for ${team(wid).id} in ${pct}% of simulations</span>${upset?`<span class="pogline">${turn}</span>`:""}${g.pog?`<span class="pogline">Player of the Game: <b>${esc(g.pog.n)}</b> (${esc(g.pog.c)}) · rating ${g.pog.rt.toFixed(1)} · ${esc(g.pog.why)}</span>`:""}</div>
+  return `<div class="sim"><div class="result ${w}"><span class="eyebrow" style="color:inherit">Simulated game ${verTag()}</span><b>${esc(team(wid).name)} win${upset?` <span class="upset">Upset</span>`:""}</b><span>${g.time}:${String(g.sec).padStart(2,"0")} · kills ${g.k.blue}–${g.k.red} · this draft wins for ${team(wid).id} in ${pct}% of simulations</span>${upset?`<span class="pogline">${turn}</span>`:""}${g.pog?`<span class="pogline">Player of the Game: <b>${esc(g.pog.n)}</b> (${esc(g.pog.c)}) · rating ${g.pog.rt.toFixed(1)} · ${esc(g.pog.why)}</span>`:""}</div>
     ${g.data?dataSum:`<div class="ctrls"><span class="notes">This game:</span>${lane("TOP")}${lane("MID")}${lane("BOT")}${story}</div>
     <div class="ctrls"><span class="notes">On paper:</span>${fx("Jungle early",g.B.jgl,g.R.jgl)}${fx("Objectives",g.B.obj,g.R.obj)}${fx("Teamfights",g.B.tf,g.R.tf)}${fx("Late game",g.B.late,g.R.late)}${sch(`Pre-game: ${tid(bwin>=.5?"blue":"red")} ${Math.round(Math.max(bwin,1-bwin)*100)}%`,bwin>=.5?"blue":"red")}</div>`}
     ${goldChart(g.gl,g.time)}
@@ -772,9 +772,10 @@ function simView(){
 }
 /* the game as plain text for pasting into a chat (Luke, 14 Nov): version, sim, seed (the data sim replays from it), draft, score, box score, play-by-play */
 /* app version stamp (v61, Luke 3 Dec: "ensure version number is seen somewhere in the app when in draft and series review"): V + the
-   cache version read from core.js's ?v= tag + BUILD_DATE (d.m.yy). Bump BUILD_DATE with the cache version. Shown in Champ select,
-   every series panel and both text exports. */
+   cache version read from core.js's ?v= tag + BUILD_DATE (d.m.yy). Bump BUILD_DATE with the cache version. Shown (verTag) in the
+   series setup and Champ select headings, the Draft review heading, the game result banner, every series panel and both text exports. */
 const BUILD_DATE="3.12.26";
+function verTag(){return `<span class="aver" title="App and sim version: cache version . build date">${appVer()}</span>`}
 function appVer(){const m=((document.querySelector('script[src*="core.js"]')||{}).src||"").match(/v=(\d+)/);return `V${m?m[1]:"?"}.${BUILD_DATE}`}
 function gameText(){if(!DS.sim)return "";const {g,bwin}=DS.sim,bid=idOnSide("blue"),rid=idOnSide("red"),T=s=>team(s==="blue"?bid:rid).id,wT=T(g.winner);
   const mode=g.data?{data:"data model","data-alt":"data model, simpler fights"}[simMode()]:"classic";
@@ -892,7 +893,7 @@ function seriesSetup(){
   const opts=sel=>TEAMS.map(t=>`<option value="${t.id}"${t.id===sel?" selected":""}>${esc(t.name)}</option>`).join("");
   const seg=(name,val,pairs)=>`<div class="seg" role="group" aria-label="${name}">${pairs.map(([k,l])=>`<button data-set="${name}" data-val="${k}" aria-pressed="${val===k}">${l}</button>`).join("")}</div>`;
   const bo=+DS.sbo;
-  return `<div class="panel ssetup"><div><span class="eyebrow">Start a series</span><h2>Champ select</h2><p class="notes" style="margin:4px 0 0">Draft a Bo1, Bo3 or Bo5 against any Worlds team. Competitive draft order; blue picks first. The series ends as soon as a team reaches ${bo===1?"1 win":bo===3?"2 wins":"3 wins"}.</p></div>
+  return `<div class="panel ssetup"><div><span class="eyebrow">Start a series</span><h2>Champ select ${verTag()}</h2><p class="notes" style="margin:4px 0 0">Draft a Bo1, Bo3 or Bo5 against any Worlds team. Competitive draft order; blue picks first. The series ends as soon as a team reaches ${bo===1?"1 win":bo===3?"2 wins":"3 wins"}.</p></div>
     <div class="sopts2"><label class="field"><span class="flabel">Your team</span><select id="dMe">${opts(DS.me)}</select></label><label class="field"><span class="flabel">Opponent</span><select id="dOpp">${opts(DS.opp)}</select></label></div>
     <div class="sopts3">
       <div class="field"><span class="flabel">Format</span>${seg("sbo",DS.sbo,[["1","Bo1"],["3","Bo3"],["5","Bo5"]])}<span class="notes small">Series ends at ${Math.ceil(bo/2)} win${bo>1?"s":""}.</span></div>
@@ -941,7 +942,7 @@ function seriesPanel(S){
     <div class="stwo">${ptable(A)}${ptable(B)}</div>
     <div class="stwo"><div class="srace"><span class="eyebrow">Series MVP race · POG points</span>${race.map((o,i)=>`<div class="rc"><span class="notes">#${i+1}</span><span>${teamTag(o.id)} <b>${esc(o.pl.n)}</b></span><span class="rbar"><b style="width:${o.pts/maxP*100}%"></b></span><span class="num">${o.pts} <small>· ${o.avg.toFixed(1)}</small></span></div>`).join("")}<span class="notes small">100 points per Player of the Game; ties go to the higher average rating. The Series MVP comes from the winning team.</span></div>
       <div><span class="eyebrow">Series so far</span><div class="sfacts">${facts.map(([k,v])=>`<span><b>${k}</b>${esc(v)}</span>`).join("")}</div></div></div>
-    ${(()=>{const n=seriesTexts(S).filter(Boolean).length;return `<div class="sexport"><div class="ctrls"><button class="btn" data-sx="copy" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Copies the series as text: games, scoreboards, MVP and each game's play-by-play">Copy series</button><button class="btn" data-sx="dl" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Saves the same text as a .md file to share">Download series</button><span class="aver" title="App and sim version: cache version . build date">${appVer()}</span><span class="notes small">${done?"The whole series":"The series so far"}: scoreboards, MVP and every game's text (play-by-play kept for ${n} of ${S.games.length} game${S.games.length===1?"":"s"}; games simmed by the AI keep their box score only). Kept until the page is reloaded.</span></div><div class="gcopybox"></div></div>`})()}
+    ${(()=>{const n=seriesTexts(S).filter(Boolean).length;return `<div class="sexport"><div class="ctrls"><button class="btn" data-sx="copy" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Copies the series as text: games, scoreboards, MVP and each game's play-by-play">Copy series</button><button class="btn" data-sx="dl" data-sctx="${S.ctx}" data-m="${esc(S.mid||"")}" title="Saves the same text as a .md file to share">Download series</button>${verTag()}<span class="notes small">${done?"The whole series":"The series so far"}: scoreboards, MVP and every game's text (play-by-play kept for ${n} of ${S.games.length} game${S.games.length===1?"":"s"}; games simmed by the AI keep their box score only). Kept until the page is reloaded.</span></div><div class="gcopybox"></div></div>`})()}
   </div>`}
 
 function renderDraft(){
@@ -960,7 +961,7 @@ function renderDraft(){
   const track=SEQ.map((x,j)=>{const sd=actorId(x[0])===DS.me?DS.side:sideOf(DS.opp),s=DS.steps[j],L=x[1]==="ban"?"B":"P";return `<span class="tk ${sd} ${x[1]==="ban"?"kb":"kp"} ${j<i?"done":""} ${j===i?"now":""}" title="${stepLabel(j)}${s?": "+esc(s.c):""}"><span class="tkb">${s?icon(s.c,28):L}</span><small>${L}${j+1}</small></span>`}).join("");
   const aiWaiting=DS.ai&&!done&&actor!==DS.me;
   v.innerHTML=`<div class="panel" style="display:grid;gap:14px">
-    <div><h2>Champ select <span class="aver" title="App and sim version: cache version . build date">${appVer()}</span></h2><p class="notes" style="margin:4px 0 0">Competitive draft order. Blue side picks first as standard; switch only if a team used First Selection to take red side with first pick.</p></div>
+    <div><h2>Champ select ${verTag()}</h2><p class="notes" style="margin:4px 0 0">Competitive draft order. Blue side picks first as standard; switch only if a team used First Selection to take red side with first pick.</p></div>
     ${DS.tour?tourDraftHeader():""}
     ${!DS.tour&&DS.series?`<div class="ctrls"><span class="notes"><b>Game ${DS.series.games.length+(DS.sim?0:1)}</b> of ${DS.series.bo===1?"a Bo1":"a Bo"+DS.series.bo} · ${esc(DS.me)} on ${DS.side} · ${DS.series.ai?"AI drafts "+esc(DS.opp):"you draft both sides"}${DS.series.fearless?` · ${DS.locked.length} champions locked (Fearless)`:""}</span>${DS.sim?"":`<button class="btn" data-act="undo"${i?"":" disabled"}>Undo</button><button class="btn" data-act="reset">Restart this draft</button>`}<button class="btn" data-act="snew">New series</button></div>`:""}
     ${DS.tour&&!done?`<div class="ctrls"><button class="btn" data-act="undo"${i?"":" disabled"}>Undo</button></div>`:""}
